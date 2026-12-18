@@ -20,7 +20,7 @@
   gtag('js', new Date());
 </script>
 <link rel="stylesheet" href="../styles.css">
-<style>.tpl .op{background:#fff;border:1px solid #DCE5FB;box-shadow:0 6px 24px rgba(11,31,92,.06)}.tpl .op h3{color:#0B1F5C;font-size:1.08rem}.tpl .op p,.tpl .op li{color:#44527A}.tpl .op .metric{color:#1F5BFF}.tpl .op a:not(.btn){color:#1F5BFF}@media(max-width:720px){.tpl .contact{grid-template-columns:1fr!important}.tpl .contact .btn{justify-self:start}}</style>
+<style>.tpl .op{background:#fff;border:1px solid #DCE5FB;box-shadow:0 6px 24px rgba(11,31,92,.06)}.tpl .op h3{color:#0B1F5C;font-size:1.08rem}.tpl .op p,.tpl .op li{color:#44527A}.tpl .op .metric{color:#1F5BFF}.tpl .op a:not(.btn){color:#1F5BFF}.sx-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}.sx-card{border:1px solid #DCE5FB;border-radius:18px;padding:26px;background:#fff;box-shadow:0 6px 24px rgba(11,31,92,.06)}.sx-card h2{color:#0B1F5C;font-size:1.5rem}.sx-card p{color:#44527A}.sx-card .metric{color:#1F5BFF}.sx .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:720px){.tpl .contact{grid-template-columns:1fr!important}.tpl .contact .btn{justify-self:start}.sx-grid,.sx .row2{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <header id="hdr">
@@ -45,11 +45,60 @@
 <section style="padding-top:10px">
  <div class="wrap">
   <div class="ops" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
-   <div class="op reveal" style="display:flex;flex-direction:column;gap:10px"><span class="metric">Finance · Gmail + Telegram</span><h3>Deposit alert → 4-bucket split</h3><p>When a deposit lands, you get a Telegram message telling you exactly how much goes to savings, taxes, operations and owner pay. Notification only: it never moves money.</p><ul style="margin:0;padding-left:18px;color:inherit;font-size:.95rem;line-height:1.55"><li>Reads your bank's alert emails in Gmail</li><li>Catches deposits, wires and big balance jumps (+$500)</li><li>Warns you when the balance is low</li><li>Edit the 4 buckets and percentages to fit you</li></ul><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px"><a class="btn" href="deposit-split-alert.json" download onclick="if(typeof gtag==='function')gtag('event','template_download',{template:'deposit-split-alert.json'})">Download .json</a><a class="btn ghost" href="https://youtu.be/MRdaXB4ksec" target="_blank" rel="noopener">Watch the build</a></div></div>
-   <div class="op reveal" style="display:flex;flex-direction:column;gap:10px"><span class="metric">Sales · Notion + Gmail</span><h3>Deposit gate: nothing ships before the deposit</h3><p>Checks your deals every 2 hours and emails one digest when something needs you: an order shipped without its deposit, a balance overdue, or a deal ready to ship.</p><ul style="margin:0;padding-left:18px;color:inherit;font-size:.95rem;line-height:1.55"><li>Runs on a Notion deals database (field list inside the file)</li><li>Default terms: 50% deposit for new buyers, 30% for proven ones</li><li>Stamps each row so you are never alerted twice</li><li>One short email instead of a pile of alerts</li></ul><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px"><a class="btn" href="deposit-gate.json" download onclick="if(typeof gtag==='function')gtag('event','template_download',{template:'deposit-gate.json'})">Download .json</a><a class="btn ghost" href="https://youtu.be/IByys1IdXIg" target="_blank" rel="noopener">Watch the build</a></div></div>
+   <div class="op reveal" style="display:flex;flex-direction:column;gap:10px"><span class="metric">Finance · Gmail + Telegram</span><h3>Deposit alert → 4-bucket split</h3><p>When a deposit lands, you get a Telegram message telling you exactly how much goes to savings, taxes, operations and owner pay. Notification only: it never moves money.</p><ul style="margin:0;padding-left:18px;color:inherit;font-size:.95rem;line-height:1.55"><li>Reads your bank's alert emails in Gmail</li><li>Catches deposits, wires and big balance jumps (+$500)</li><li>Warns you when the balance is low</li><li>Edit the 4 buckets and percentages to fit you</li></ul><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px"><a class="btn" href="deposit-split-alert.json" download onclick="if(typeof gtag==='function')gtag('event','template_download',{template:'deposit-split-alert.json'})">Download .json</a><a class="btn ghost" href="#setup" data-tpl="Deposit alert → 4-bucket split">Set it up for me, $350</a></div><p style="margin:0;font-size:.9rem"><a href="https://youtu.be/MRdaXB4ksec" target="_blank" rel="noopener">Watch the build</a> · <a href="../guides/n8n-bank-deposit-alert-telegram.html">Read the step-by-step guide</a></p></div>
+   <div class="op reveal" style="display:flex;flex-direction:column;gap:10px"><span class="metric">Sales · Notion + Gmail</span><h3>Deposit gate: nothing ships before the deposit</h3><p>Checks your deals every 2 hours and emails one digest when something needs you: an order shipped without its deposit, a balance overdue, or a deal ready to ship.</p><ul style="margin:0;padding-left:18px;color:inherit;font-size:.95rem;line-height:1.55"><li>Runs on a Notion deals database (field list inside the file)</li><li>Default terms: 50% deposit for new buyers, 30% for proven ones</li><li>Stamps each row so you are never alerted twice</li><li>One short email instead of a pile of alerts</li></ul><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px"><a class="btn" href="deposit-gate.json" download onclick="if(typeof gtag==='function')gtag('event','template_download',{template:'deposit-gate.json'})">Download .json</a><a class="btn ghost" href="#setup" data-tpl="Deposit gate: nothing ships before the deposit">Set it up for me, $350</a></div><p style="margin:0;font-size:.9rem"><a href="https://youtu.be/IByys1IdXIg" target="_blank" rel="noopener">Watch the build</a> · <a href="../guides/n8n-deposit-gate-notion.html">Read the step-by-step guide</a></p></div>
   </div>
  </div>
 </section>
+<section id="setup">
+ <div class="wrap">
+  <div class="sx-grid">
+   <div class="sx-card reveal">
+    <span class="metric">Done for you · $350 fixed</span>
+    <h2 style="margin:6px 0 8px">We set it up in your accounts</h2>
+    <p>We connect your bank alerts or Notion deals, adjust the rules to your business, test it with you and hand it over. One fixed price, no subscription. You pay only after we confirm your setup on a short call.</p>
+    <form class="form sx" data-kind="setup" novalidate>
+     <input type="checkbox" name="botcheck" style="display:none" tabindex="-1">
+     <label>Template</label><select name="template"><option>Deposit alert → 4-bucket split</option><option>Deposit gate: nothing ships before the deposit</option><option>Both templates</option></select>
+     <div class="row2"><div><label>Name</label><input name="name" required autocomplete="name"></div><div><label>Work email</label><input name="email" type="email" required autocomplete="email"></div></div>
+     <label>Anything we should know? (bank, tools, team size)</label><textarea name="message" rows="2"></textarea>
+     <button class="btn" type="submit">Request setup, $350</button><p class="fmsg" role="status" aria-live="polite"></p>
+    </form>
+   </div>
+   <div class="sx-card reveal d1" id="newsletter">
+    <span class="metric">Free · weekly</span>
+    <h2 style="margin:6px 0 8px">Get the new template every week</h2>
+    <p>One email a week with the newest real build and its free n8n file. No spam, unsubscribe any time by replying "stop".</p>
+    <form class="form sx" data-kind="newsletter" novalidate>
+     <input type="checkbox" name="botcheck" style="display:none" tabindex="-1">
+     <label>Email</label><input name="email" type="email" required autocomplete="email">
+     <button class="btn" type="submit">Send me new templates</button><p class="fmsg" role="status" aria-live="polite"></p>
+    </form>
+   </div>
+  </div>
+ </div>
+</section>
+<script>
+(function(){
+ var EP='https://api.web3forms.com/submit',KEY='b5040e5a-d156-432d-8f8b-97a16bf41978';
+ document.querySelectorAll('[data-tpl]').forEach(function(a){a.addEventListener('click',function(){var t=a.getAttribute('data-tpl');var sel=document.querySelector('form[data-kind=setup] select[name=template]');[].forEach.call(sel.options,function(o){if(o.text===t)sel.value=o.value});if(typeof gtag==='function')gtag('event','setup_click',{template:t})})});
+ document.querySelectorAll('form.sx').forEach(function(f){f.addEventListener('submit',function(ev){
+  ev.preventDefault();var kind=f.getAttribute('data-kind'),st=f.querySelector('.fmsg'),b=f.querySelector('button');
+  var em=f.elements.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){st.className='fmsg err';st.textContent='Please enter a valid email.';f.elements.email.focus();return}
+  if(f.elements.name&&!f.elements.name.value.trim()){f.elements.name.focus();return}
+  if(f.elements.botcheck.checked)return;
+  var d={access_key:KEY,from_name:'DigiClick AI website',email:em,replyto:em,botcheck:''};
+  if(kind==='setup'){d.name=f.elements.name.value.trim();d.template=f.elements.template.value;d.message=f.elements.message.value||'(none)';d.subject='Setup request ($350): '+d.template;}
+  else{d.name='Newsletter signup';d.subject='New template subscriber: '+em;d.message='Add '+em+' to the weekly template email list.';}
+  b.disabled=true;var bt=b.textContent;b.textContent='Sending…';st.className='fmsg';st.textContent='';
+  fetch(EP,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){
+   if(j.success===true||String(j.success)==='true'){st.className='fmsg ok';st.textContent=kind==='setup'?'Request received. We\'ll email '+em+' within 1 business day to book a short call.':'You\'re in. The next template goes to '+em+'.';f.reset();b.textContent='Sent';
+    if(typeof gtag==='function')gtag('event',kind==='setup'?'generate_lead':'sign_up',{method:kind});}
+   else throw 0;
+  }).catch(function(){b.disabled=false;b.textContent=bt;var mt='mailto:digiclickai@gmail.com?subject='+encodeURIComponent(d.subject)+'&body='+encodeURIComponent(d.message+'\n\n'+em);st.className='fmsg err';st.innerHTML='That didn\'t go through. Email us at <a href="'+mt+'">digiclickai@gmail.com</a>.';});
+ })});
+})();
+</script>
 <section class="alt">
  <div class="wrap">
   <span class="eyebrow reveal"><i></i> How to import</span>
@@ -85,7 +134,7 @@
    </div>
    <div><h4>Services</h4><ul><li><a href="../#services">Workflow automation</a></li><li><a href="../#services">AI agents &amp; chatbots</a></li><li><a href="../#services">CRM &amp; email systems</a></li><li><a href="../#services">Websites &amp; e-commerce</a></li><li><a href="../#services">SaaS &amp; platforms</a></li><li><a href="../#services">Brand development</a></li></ul></div>
    <div><h4>Work</h4><ul><li><a href="../work/midas.html">Midas Technical Solutions</a></li><li><a href="../work/nexus.html">Nexus Tech Hub</a></li><li><a href="../work/dare.html">Dare — social challenge app</a></li><li><a href="../work/">All work</a></li></ul></div>
-   <div><h4>Company</h4><ul><li><a href="../#process">How we work</a></li><li><a href="../#pricing">Packages</a></li><li><a href="../#about">About</a></li><li><a href="../#faq">FAQ</a></li></ul></div>
+   <div><h4>Company</h4><ul><li><a href="../#process">How we work</a></li><li><a href="../#pricing">Packages</a></li><li><a href="../#about">About</a></li><li><a href="../#faq">FAQ</a></li><li><a href="../guides/">Guides</a></li><li><a href="../templates/">Free templates</a></li></ul></div>
    <div><h4>Contact</h4><ul><li><a href="../#contact">Book a discovery call</a></li><li><a href="mailto:digiclickai@gmail.com">digiclickai@gmail.com</a></li><li><a href="https://www.linkedin.com/company/digiclick-ai/" target="_blank" rel="noopener">LinkedIn</a></li><li>Boulder, Colorado · Remote worldwide</li></ul></div>
   </div>
   <div class="fbottom"><span>© 2026 DigiClick AI L.L.C. All rights reserved.</span><span>Built and operated by DigiClick AI.</span></div>
