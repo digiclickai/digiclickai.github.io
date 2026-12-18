@@ -1,0 +1,216 @@
+{
+  "name": "Deposit gate: nothing ships before the deposit (DigiClick AI template)",
+  "nodes": [
+    {
+      "name": "Every 2 hours, 8am–8pm",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "17 8-20/2 * * *"
+            }
+          ]
+        }
+      },
+      "id": "9cbcb2fd-24ed-4f44-97ba-a9a52738288f"
+    },
+    {
+      "name": "Get deals with terms",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.notion.com/v1/databases/YOUR_NOTION_DATABASE_ID/query",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "notionApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"filter\":{\"property\":\"Terms\",\"select\":{\"is_not_empty\":true}},\"page_size\":100}",
+        "options": {}
+      },
+      "id": "36c52055-19d8-40e4-a5a0-6827e751cec9"
+    },
+    {
+      "name": "Check deposit gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const today=new Date().toLocaleString('sv-SE',{timeZone:'America/New_York'}).slice(0,10);\nconst v=function(p){if(!p)return null;const t=p.type;const x=p[t];if(t==='formula')return x[x.type];if(t==='title'||t==='rich_text')return (x||[]).map(function(r){return r.plain_text;}).join('');if(t==='select')return x?x.name:null;if(t==='date')return x?x.start:null;if(t==='number')return x;if(t==='checkbox')return x;return null;};\nconst fmt=function(n){return '$'+Number(n||0).toFixed(2);};\nconst alerts=[];const updates=[];\nfor(const it of $input.all()){\n  for(const pg of (it.json.results||[])){\n    const P=pg.properties; const terms=v(P['Terms']); if(!terms) continue;\n    const inv=v(P['Invoice #'])||pg.id, cust=v(P['Customer'])||'', amt=Number(v(P['Amount'])||0);\n    const req=Number(v(P['Required Deposit'])||0), dep=Number(v(P['Deposit Received'])||0), bal=Number(v(P['Balance Due'])||0);\n    const trk=(v(P['Tracking Number'])||'').trim(), dueBy=v(P['Balance Due By']), prev=v(P['Alert'])||'';\n    let key=null,msg=null;\n    if(trk&&dep<req){key='SHIPPED_WITHOUT_DEPOSIT';msg='SHIPPED WITHOUT FULL DEPOSIT: '+inv+' ('+cust+'). Terms '+terms+', required '+fmt(req)+', received '+fmt(dep)+'. Tracking '+trk+'.';}\n    else if(bal>0.009&&dueBy&&String(dueBy).slice(0,10)<today){key='BALANCE_OVERDUE';msg='BALANCE OVERDUE: '+inv+' ('+cust+'). '+fmt(bal)+' was due '+String(dueBy).slice(0,10)+'.';}\n    else if(!trk&&dep>=req&&req>0){key='READY_TO_SHIP';msg='DEPOSIT IN, OK TO SHIP: '+inv+' ('+cust+'). Received '+fmt(dep)+' of '+fmt(amt)+'; balance '+fmt(bal)+' due 3 business days after the buyer report.';}\n    else if(!trk&&dep<req){key='HOLD';msg=null;}\n    else if(trk&&bal<=0.009){key='PAID_IN_FULL';msg=null;}\n    else key='OK';\n    const stamp=key+' — '+today;\n    if(msg&&(prev.indexOf(key)!==0||(key==='BALANCE_OVERDUE'&&prev!==stamp))){alerts.push(msg);updates.push({json:{pageId:pg.id,alert:stamp+' — '+msg}});}\n    else if(!msg&&prev.indexOf(key)!==0){updates.push({json:{pageId:pg.id,alert:key+' — '+today}});}\n  }\n}\nconst digest=alerts.join('\\n\\n');\nreturn updates.map(function(u){return {json:{pageId:u.json.pageId,alert:u.json.alert,digest:digest,count:alerts.length}};});"
+      },
+      "id": "9b308444-e055-4539-bdae-2c3e9141a4c0"
+    },
+    {
+      "name": "Anything to flag?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4db74496-a8ca-4738-b385-b8efe5cd0b6e",
+              "leftValue": "={{ $json.count }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e941d297-7ab8-4463-8dc9-4f3135d69d5c"
+    },
+    {
+      "name": "Email digest (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        880,
+        200
+      ],
+      "parameters": {
+        "sendTo": "you@yourcompany.com",
+        "subject": "={{ '[Deposit gate] ' + $json.count + ' deal' + ($json.count>1?'s':'') + ' need attention' }}",
+        "emailType": "text",
+        "message": "={{ $json.digest + '\\n\\nRule: nothing ships until the deposit is in (50% new buyers, 30% proven). Balance due 3 business days after the buyer report.' }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "executeOnce": true,
+      "id": "e1431152-88ee-460c-bd99-777b398cc2e6"
+    },
+    {
+      "name": "Stamp row in Notion",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        420
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "update",
+        "pageId": {
+          "__rl": true,
+          "value": "={{ $json.pageId }}",
+          "mode": "id"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Alert|rich_text",
+              "textContent": "={{ $json.alert.slice(0,1900) }}"
+            },
+            {
+              "key": "Last Notification At|date",
+              "date": "={{ $now.toISO() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "onError": "continueRegularOutput",
+      "id": "a31bddb3-12ab-49f8-b5f0-bc410bdd3f93"
+    },
+    {
+      "id": "17e277e3-d912-42dd-9fe0-20607de72c09",
+      "name": "Setup notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -560
+      ],
+      "parameters": {
+        "content": "## Deposit gate: nothing ships before the deposit\nFree template from DigiClick AI (youtube.com/@digiclickai).\n\n**Notion database properties (exact names):**\nInvoice # (title), Customer (text), Amount (number), Terms (select), Required Deposit (number), Deposit Received (number), Balance Due (number), Balance Due By (date), Tracking Number (text), Alert (text), Last Notification At (date)\n\n**Setup**\n1. Share the database with your Notion integration and paste its ID in Get deals with terms.\n2. Connect Notion in both Notion nodes and Gmail in the email node; set your address.\n3. Schedule uses server time; set your timezone in workflow settings.\n\nAlerts: SHIPPED_WITHOUT_DEPOSIT, BALANCE_OVERDUE, READY_TO_SHIP. Rows get stamped so you are not alerted twice.",
+        "width": 560,
+        "height": 520,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "Every 2 hours, 8am–8pm": {
+      "main": [
+        [
+          {
+            "node": "Get deals with terms",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get deals with terms": {
+      "main": [
+        [
+          {
+            "node": "Check deposit gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check deposit gate": {
+      "main": [
+        [
+          {
+            "node": "Anything to flag?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Stamp row in Notion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anything to flag?": {
+      "main": [
+        [
+          {
+            "node": "Email digest (Gmail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York"
+  },
+  "pinData": {}
+}
