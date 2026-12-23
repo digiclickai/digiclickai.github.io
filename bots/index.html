@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DigiClick Bots — live trading & sports bot record | DigiClick AI</title>
-<meta name="description" content="DigiClick Quant and DigiClick Edge: our trading and sports bots, with every pick and trade posted in public. Live record, free Discord, Pro waitlist.">
+<meta name="description" content="DigiClick Quant and DigiClick Edge: our trading and sports bots, with every pick and trade posted in public. Live record, free Discord, Pro membership.">
 <meta property="og:title" content="DigiClick Bots — every result in public">
 <meta property="og:description" content="Live record of DigiClick Quant (futures) and DigiClick Edge (sports). Wins and losses, nothing deleted.">
 <meta property="og:image" content="https://digiclickai.github.io/work-nexus.jpg">
@@ -118,11 +118,11 @@
 <section id="join">
  <div class="wrap">
   <span class="eyebrow reveal"><i></i> Membership</span>
-  <h2 class="reveal">Watch for free now. Founding spots open when the record is proven.</h2>
-  <p class="sub reveal">We would rather show you months of results than sell you a promise. Join the waitlist and you'll get the founding-member price when Pro opens.</p>
+  <h2 class="reveal">Watch for free. Go Pro for the why behind every pick.</h2>
+  <p class="sub reveal">The full record stays free and public. Pro adds plain-English breakdowns and a private room. The record is still being built, so judge it yourself: start with the 7-day free trial and cancel anytime.</p>
   <div class="price-2">
    <div class="plan reveal"><h3>Free</h3><p class="price">$0</p><p class="for">Watch every pick and trade live.</p><ul><li>Discord: Edge picks and Quant trades</li><li>Weekly record card</li><li>FAQ and how-it-works</li></ul><a class="btn ghost" href="https://discord.gg/KGm4puyWR" target="_blank" rel="noopener">Join the Discord</a></div>
-   <div class="plan feature reveal d1"><h3>DigiClick Bots Pro <span class="soon" id="pro-tag">Waitlist</span></h3><p class="price">$25<span style="font-size:1rem;font-weight:500;color:var(--muted)">/month</span></p><p class="for">Opens once the record passes its gate.</p><ul><li>Instant pick and trade alerts</li><li>Full history and monthly reports</li><li>Founding price locked for life</li></ul><a class="btn" id="pro-btn" href="#waitlist">Join the waitlist</a></div>
+   <div class="plan feature reveal d1"><h3>DigiClick Bots Pro <span class="soon" id="pro-tag">Open</span></h3><p class="price">$25<span style="font-size:1rem;font-weight:500;color:var(--muted)">/month</span></p><p class="for">7-day free trial, then $25/month. Cancel anytime.</p><ul><li>"Why this pick" note on every Edge pick</li><li>Private Pro rooms on Discord and Telegram</li><li>Weekly report card and Quant recaps</li></ul><a class="btn" id="pro-btn" href="https://whop.com/digiclickai-github-io/digiclick-bots-pro/" target="_blank" rel="noopener">Start free trial</a></div>
   </div>
   <form class="form wl reveal" id="waitlist" novalidate>
    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
@@ -143,15 +143,15 @@
   <details><summary>Is this financial or betting advice?</summary><p>No. It is a public tracking record of what our bots do. Past results don't promise future ones. Sports content is for adults 21+; if gambling is a problem, call 1-800-GAMBLER.</p></details>
   <details><summary>Why are you showing losses?</summary><p>Because a record with only wins isn't a record. Every pick and trade is posted before the result and stays up, so you can judge the bots on everything they've done.</p></details>
   <details><summary>Do you place bets or trades for me?</summary><p>Never. We don't touch your accounts or your money, and we will never DM you asking for deposits, fees or logins. Anyone who does is not us.</p></details>
-  <details><summary>When does Pro open, and what does it cost?</summary><p>Pro is planned at $25 a month and opens only after the bots pass their gates (300+ sports picks with a clear edge; 60+ trades matching the backtest). Waitlist members get the founding price.</p></details>
+  <details><summary>What does Pro cost, and what do I get?</summary><p>$25 a month after a 7-day free trial, billed through Whop; cancel anytime from your Whop account. Pro adds a plain-English "why this pick" note on every Edge pick, private Pro rooms on Discord and Telegram, and weekly recaps. Picks are still labeled as tracking while the record builds (300+ sports picks, 60+ trades), and everything is information only, not advice.</p></details>
  </div>
 </section>
 <script>
 (function(){
  /* When payments go live, put the checkout link here (Stripe Payment Link or Gumroad). Empty = waitlist. */
- var PAY_URL='';
+ var PAY_URL='https://whop.com/digiclickai-github-io/digiclick-bots-pro/';
  var btn=document.getElementById('pro-btn'),wl=document.getElementById('waitlist');
- if(PAY_URL){btn.href=PAY_URL;btn.target='_blank';btn.rel='noopener';btn.textContent='Become a member';document.getElementById('pro-tag').textContent='Open';}
+ if(PAY_URL){btn.href=PAY_URL;btn.target='_blank';btn.rel='noopener';btn.textContent='Start free trial';document.getElementById('pro-tag').textContent='Open';}
  else btn.addEventListener('click',function(e){e.preventDefault();wl.classList.add('open','in');wl.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){document.getElementById('w-name').focus()},500)});
  if(location.hash==='#waitlist')wl.classList.add('open','in');
 
