@@ -1,0 +1,51 @@
+{
+  "updated_utc": "2026-12-22T20:07",
+  "edge": {
+    "picks": 33,
+    "graded": 23,
+    "wins": 9,
+    "losses": 14,
+    "units": 0.44,
+    "roi_per_pick": 0.019,
+    "clv_mean": 0.0129,
+    "clv_t": 0.8,
+    "gate_picks": 300,
+    "gate_t": 2.0,
+    "kalshi_lane": {
+      "picks": 4,
+      "graded": 2,
+      "wins": 0,
+      "losses": 2,
+      "units": -2.0,
+      "roi_per_pick": -1.0,
+      "clv_mean": -0.0029,
+      "clv_t": -0.1,
+      "gate_picks": 300,
+      "gate_t": 2.0
+    },
+    "updated_utc": "2026-12-22T13:01"
+  },
+  "quant_ibkr": {
+    "trades": null,
+    "wins": null,
+    "avg_r": null,
+    "profit_factor": null,
+    "gate_trades": 60,
+    "expected_r": 0.14,
+    "since": "2026-12-18",
+    "change_pct": -1.27,
+    "target_pct": 10.0,
+    "floor_pct": -10.0,
+    "last_session": "NY 2026-12-22",
+    "updated_utc": "2026-12-22T20:02"
+  },
+  "quant_ftmo": {
+    "closed_today": 5,
+    "pnl_today": 140.13,
+    "equity": 99487.96,
+    "change_pct": -0.51,
+    "target_pct": 10.0,
+    "floor_pct": -10.0,
+    "updated_utc": "2026-12-22T20:07"
+  }
+}
