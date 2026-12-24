@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-22T20:07",
+  "updated_utc": "2026-12-24T13:00+00:00",
   "edge": {
     "picks": 33,
     "graded": 23,
@@ -26,18 +26,18 @@
     "updated_utc": "2026-12-22T13:01"
   },
   "quant_ibkr": {
-    "trades": null,
-    "wins": null,
-    "avg_r": null,
-    "profit_factor": null,
+    "trades": 18,
+    "wins": 6,
+    "avg_r": -0.633,
+    "profit_factor": 0.16,
     "gate_trades": 60,
     "expected_r": 0.14,
     "since": "2026-12-18",
-    "change_pct": -1.27,
+    "change_pct": -3.73,
     "target_pct": 10.0,
     "floor_pct": -10.0,
-    "last_session": "NY 2026-12-22",
-    "updated_utc": "2026-12-22T20:02"
+    "last_session": "LDN 2026-12-24",
+    "updated_utc": "2026-12-24T13:00+00:00"
   },
   "quant_ftmo": {
     "closed_today": 5,
