@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T13:00+00:00",
+  "updated_utc": "2026-12-24T13:01+00:00",
   "edge": {
     "picks": 39,
     "graded": 26,
@@ -40,12 +40,12 @@
     "updated_utc": "2026-12-24T13:00+00:00"
   },
   "quant_ftmo": {
-    "closed_today": 5,
-    "pnl_today": 140.13,
-    "equity": 99487.96,
-    "change_pct": -0.51,
+    "closed_today": 4,
+    "pnl_today": -1464.41,
+    "equity": 97525.74,
+    "change_pct": -2.47,
     "target_pct": 10.0,
     "floor_pct": -10.0,
-    "updated_utc": "2026-12-22T20:07"
+    "updated_utc": "2026-12-24T13:01+00:00"
   }
 }
