@@ -94,7 +94,7 @@ details p,details ol,details ul{margin:0 0 28px;font-size:18px;line-height:1.6;c
 .art li{margin-bottom:8px}
 .art ol,.art ul{padding-left:24px}
 .art a{text-underline-offset:4px}
-.art pre{background:var(--ink);color:var(--sky);padding:20px 22px;border-radius:10px;overflow:auto;font-size:15px;line-height:1.55;scrollbar-width:none}
+.art pre{white-space:pre-wrap;word-break:break-word;background:var(--ink);color:var(--sky);padding:20px 22px;border-radius:10px;overflow:auto;font-size:15px;line-height:1.55;scrollbar-width:none}
 .art pre::-webkit-scrollbar{display:none}
 .art code{font-family:ui-monospace,Menlo,monospace;font-size:.88em}
 .art p code,.art li code{background:var(--sky);padding:2px 6px;border-radius:4px}
