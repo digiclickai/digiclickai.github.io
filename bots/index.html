@@ -63,7 +63,7 @@
   <span class="eyebrow"><i></i> Live record · updated by the bots</span>
   <h1 style="max-width:900px">DigiClick Bots: two bots, every result in public</h1>
   <p class="lead" style="max-width:760px"><b>DigiClick Quant</b> trades futures on practice accounts. <b>DigiClick Edge</b> finds sports prices that beat the market. Both post every move before it happens and every result after it, wins and losses, with nothing edited or deleted.</p>
-  <div class="ctas"><a class="btn" href="https://discord.gg/KGm4puyWR" target="_blank" rel="noopener">Watch free on Discord</a><a class="btn ghost" href="#record">See the live record</a></div>
+  <div class="ctas"><a class="btn" href="https://discord.gg/73qBbT6CNS" target="_blank" rel="noopener">Watch free on Discord</a><a class="btn ghost" href="#record">See the live record</a></div>
  </div>
 </section>
 
@@ -119,10 +119,10 @@
  <div class="wrap">
   <span class="eyebrow reveal"><i></i> Membership</span>
   <h2 class="reveal">Watch for free. Go Pro for the why behind every pick.</h2>
-  <p class="sub reveal">The full record stays free and public. Pro adds plain-English breakdowns and a private room. The record is still being built, so judge it yourself: start with the 7-day free trial and cancel anytime.</p>
+  <p class="sub reveal">The full record stays free and public. Pro adds plain-English breakdowns and a private room. The record is still being built, so Pro isn't open yet. Watch free on Discord and judge it yourself.</p>
   <div class="price-2">
-   <div class="plan reveal"><h3>Free</h3><p class="price">$0</p><p class="for">Watch every pick and trade live.</p><ul><li>Discord: Edge picks and Quant trades</li><li>Weekly record card</li><li>FAQ and how-it-works</li></ul><a class="btn ghost" href="https://discord.gg/KGm4puyWR" target="_blank" rel="noopener">Join the Discord</a></div>
-   <div class="plan feature reveal d1"><h3>DigiClick Bots Pro <span class="soon" id="pro-tag">Open</span></h3><p class="price">$25<span style="font-size:1rem;font-weight:500;color:var(--muted)">/month</span></p><p class="for">7-day free trial, then $25/month. Cancel anytime.</p><ul><li>"Why this pick" note on every Edge pick</li><li>Private Pro rooms on Discord and Telegram</li><li>Weekly report card and Quant recaps</li></ul><a class="btn" id="pro-btn" href="https://whop.com/digiclickai-github-io/digiclick-bots-pro/" target="_blank" rel="noopener">Start free trial</a></div>
+   <div class="plan reveal"><h3>Free</h3><p class="price">$0</p><p class="for">Watch every pick and trade live.</p><ul><li>Discord: Edge picks and Quant trades</li><li>Weekly record card</li><li>FAQ and how-it-works</li></ul><a class="btn ghost" href="https://discord.gg/73qBbT6CNS" target="_blank" rel="noopener">Join the Discord</a></div>
+   <div class="plan feature reveal d1"><h3>DigiClick Bots Pro <span class="soon" id="pro-tag">Not open yet</span></h3><p class="price">$25<span style="font-size:1rem;font-weight:500;color:var(--muted)">/month</span></p><p class="for">Planned price. Nothing to pay today; watch free on Discord until it opens.</p><ul><li>"Why this pick" note on every Edge pick</li><li>Private Pro rooms on Discord and Telegram</li><li>Weekly report card and Quant recaps</li></ul><a class="btn" id="pro-btn" href="https://discord.gg/73qBbT6CNS" target="_blank" rel="noopener">Watch free on Discord</a></div>
   </div>
   <form class="form wl reveal" id="waitlist" novalidate>
    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
@@ -143,16 +143,15 @@
   <details><summary>Is this financial or betting advice?</summary><p>No. It is a public tracking record of what our bots do. Past results don't promise future ones. Sports content is for adults 21+; if gambling is a problem, call 1-800-GAMBLER.</p></details>
   <details><summary>Why are you showing losses?</summary><p>Because a record with only wins isn't a record. Every pick and trade is posted before the result and stays up, so you can judge the bots on everything they've done.</p></details>
   <details><summary>Do you place bets or trades for me?</summary><p>Never. We don't touch your accounts or your money, and we will never DM you asking for deposits, fees or logins. Anyone who does is not us.</p></details>
-  <details><summary>What does Pro cost, and what do I get?</summary><p>$25 a month after a 7-day free trial, billed through Whop; cancel anytime from your Whop account. Pro adds a plain-English "why this pick" note on every Edge pick, private Pro rooms on Discord and Telegram, and weekly recaps. Picks are still labeled as tracking while the record builds (300+ sports picks, 60+ trades), and everything is information only, not advice.</p></details>
+  <details><summary>What does Pro cost, and what do I get?</summary><p>Pro isn't open yet. The planned price is $25 a month, billed through Whop. When it opens, Pro adds a plain-English "why this pick" note on every Edge pick, private Pro rooms on Discord and Telegram, and weekly recaps. Picks are still labeled as tracking while the record builds (300+ sports picks, 60+ trades), and everything is information only, not advice.</p></details>
  </div>
 </section>
 <script>
 (function(){
- /* When payments go live, put the checkout link here (Stripe Payment Link or Gumroad). Empty = waitlist. */
- var PAY_URL='https://whop.com/digiclickai-github-io/digiclick-bots-pro/';
+ /* Pro is not open yet: the button goes to the free Discord. When Pro opens, put the Whop checkout link here. */
+ var PAY_URL='';
  var btn=document.getElementById('pro-btn'),wl=document.getElementById('waitlist');
- if(PAY_URL){btn.href=PAY_URL;btn.target='_blank';btn.rel='noopener';btn.textContent='Start free trial';document.getElementById('pro-tag').textContent='Open';}
- else btn.addEventListener('click',function(e){e.preventDefault();wl.classList.add('open','in');wl.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){document.getElementById('w-name').focus()},500)});
+ if(PAY_URL){btn.href=PAY_URL;btn.textContent='Start free trial';document.getElementById('pro-tag').textContent='Open';}
  if(location.hash==='#waitlist')wl.classList.add('open','in');
 
  function pct(x,d){return (x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(d==null?2:d)+'%'}
@@ -177,7 +176,7 @@
    set('c-ftmo','day',(f.closed_today||0)+' trades, '+(f.pnl_today>=0?'+$':'−$')+Math.abs(f.pnl_today).toFixed(2));
    bar('c-ftmo',Math.max(0,f.change_pct)/f.target_pct);}
   document.getElementById('upd').textContent='Last updated '+when(R.updated_utc)+' (your time). Full live feed on Discord.';
- }).catch(function(){document.getElementById('upd').innerHTML='Couldn\'t load the record right now. The live feed is always on <a href="https://discord.gg/KGm4puyWR">Discord</a>.'});
+ }).catch(function(){document.getElementById('upd').innerHTML='Couldn\'t load the record right now. The live feed is always on <a href="https://discord.gg/73qBbT6CNS">Discord</a>.'});
 
  document.getElementById('waitlist').addEventListener('submit',function(ev){
   ev.preventDefault();var f=ev.target,st=document.getElementById('w-status'),b=document.getElementById('w-btn');
