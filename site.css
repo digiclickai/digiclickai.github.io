@@ -121,3 +121,19 @@ details p,details ol,details ul{margin:0 0 28px;font-size:18px;line-height:1.6;c
 @media (max-width:1080px){.navl{display:none}.split,.half{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.rows>div{grid-template-columns:1fr;gap:10px}.list>a{grid-template-columns:1fr;gap:12px}}
 @media (max-width:560px){.steps{grid-template-columns:1fr}.row2{grid-template-columns:1fr}summary{font-size:24px}.facts{gap:22px}.ai{display:none}.hdr .pill{padding:0 16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.pan img{transition:none}}
+/* screen player (same as homepage work section) */
+.player{position:relative}
+.bframe{border-radius:10px;background:#fff;overflow:hidden;box-shadow:0 1px 0 rgba(11,31,92,.05),0 34px 70px -34px rgba(11,31,92,.45);outline:1px solid #E1E8F8}
+.bbar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#F1F5FF;border-bottom:1px solid #E1E8F8}
+.bbar i{width:9px;height:9px;border-radius:50%;background:#C9D6F5}.bbar em{font-style:normal;font-size:13px;color:var(--muted);margin-left:10px}
+.pview{position:relative;overflow:hidden;background:var(--ink);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 86%,rgba(0,0,0,.2) 100%);mask-image:linear-gradient(180deg,#000 0,#000 86%,rgba(0,0,0,.2) 100%)}
+.player .track{position:absolute;inset:0;transition:transform 1.1s cubic-bezier(.65,0,.35,1)}
+.player .track img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.ticks{display:flex;gap:6px;margin-top:16px}
+.ticks button{flex:1;max-width:56px;height:20px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.ticks button::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;border-radius:2px;background:var(--line);transition:background .3s}
+.ticks button.on::before{background:var(--ink)}
+.cap{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:4px}
+.cap output{font-size:16px;color:var(--muted)}
+.stack{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:18px;color:var(--muted);margin:0;padding:0;list-style:none}
+@media (prefers-reduced-motion:reduce){.player .track{transition:none}}

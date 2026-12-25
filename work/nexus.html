@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nexus Tech Hub — Case study | DigiClick AI</title>
-<meta name="description" content="How DigiClick AI built Nexus, a B2B trade platform for device wholesalers: price lists, quotes, deals and card-paid invoices in one thread, with subscriptions and an AI assistant.">
-<meta property="og:title" content="Nexus Tech Hub — DigiClick AI case study">
-<meta property="og:description" content="How DigiClick AI built Nexus, a B2B trade platform for device wholesalers: price lists, quotes, deals and card-paid invoices in one thread, with subscriptions and an AI assistant.">
+<title>Nexus Tech Hub: from stock list to paid invoice | DigiClick AI</title>
+<meta name="description" content="How DigiClick AI designed and built Nexus Tech Hub, a multi-tenant trade platform for device wholesalers: shareable price lists, quotes, deals and card-paid invoices, plans and an AI assistant.">
+<meta property="og:title" content="Nexus Tech Hub: from stock list to paid invoice | DigiClick AI">
+<meta property="og:description" content="How DigiClick AI designed and built Nexus Tech Hub, a multi-tenant trade platform for device wholesalers: shareable price lists, quotes, deals and card-paid invoices, plans and an AI assistant.">
 <meta property="og:image" content="https://digiclickai.github.io/work-nexus.jpg">
-<meta name="theme-color" content="#0B1F5C">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E3ECFF">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Instrument+Sans:wght@400;500;600&family=Poppins:wght@600&display=swap" rel="stylesheet">
 <!-- Google tag (GA4) -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KW5C7RM7"></script>
 <script>
@@ -19,107 +21,64 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../site.css">
+<style>.rhythm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}.rhythm>div{border-top:1px solid var(--line);padding-top:26px}.rhythm p{margin:12px 0 0;font-size:18px;line-height:1.5;color:var(--muted)}@media (max-width:900px){.rhythm{grid-template-columns:1fr}}</style>
 </head>
 <body>
-<header id="hdr">
- <div class="wrap nav">
-  <a class="brand" href="../" aria-label="DigiClick AI home">
-   <svg width="36" height="36" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#EAF1FF"/><path d="M86.8 39.1 A34 34 0 1 0 88.8 78.0" fill="none" stroke="#1F5BFF" stroke-width="11" stroke-linecap="round"/><path d="M95.0 30.1 L94.8 49.3 L76.1 44.9 Z" fill="#1F5BFF" stroke="#1F5BFF" stroke-width="2.5" stroke-linejoin="round"/><circle cx="60" cy="60" r="10" fill="#0B1F5C"/></svg>
-   DigiClick <span class="pill">AI</span>
-  </a>
-  <nav aria-label="Main"><ul><li><a href="../#services">Services</a></li><li><a href="../work/">Work</a></li><li><a href="../bots/">Bots</a></li><li><a href="../#process">Process</a></li><li><a href="../#pricing">Pricing</a></li><li><a href="../#faq">FAQ</a></li><li><a href="../templates/">Free templates</a></li></ul></nav>
-  <a class="btn" href="../#contact">Start a project</a>
- </div>
-</header>
+<header class="hdr pad sky"><a class="logo" href="../" aria-label="DigiClick AI home"><svg width="34" height="34" viewBox="18 18 84 84" aria-hidden="true"><path d="M86.8 39.1 A34 34 0 1 0 88.8 78.0" fill="none" stroke="#1F5BFF" stroke-width="11" stroke-linecap="round"/><path d="M95.0 30.1 L94.8 49.3 L76.1 44.9 Z" fill="#1F5BFF" stroke="#1F5BFF" stroke-width="2.5" stroke-linejoin="round"/><circle cx="60" cy="60" r="10" fill="#0B1F5C"/></svg><span>DigiClick<span class="ai"> AI</span></span></a>
+<nav class="navl" aria-label="Main"><a href="../work/" aria-current="page">Work</a><a href="../#pricing">Prices</a><a href="../#process">How it works</a><a href="../#faq">FAQ</a><a href="../bots/">Bots</a><a href="../templates/">Free templates</a><a href="../guides/">Guides</a></nav>
+<a class="pill" href="../#contact" data-plan="Automation Audit">Book an audit</a></header>
 <main>
-<section class="case-hero">
- <div class="wrap">
-  <div class="crumb"><a href="../">Home</a> / <a href="../work/">Work</a> / Nexus Tech Hub</div>
-  <span class="eyebrow"><i></i> Case study · SaaS platform</span>
-  <h1 style="max-width:900px">From stock list to paid invoice, without the spreadsheet</h1>
-  <p class="lead" style="max-width:760px">Nexus Tech Hub is a trade desk for phone and device wholesalers, brokers and refurbishers. We designed and built the full SaaS platform: marketing site, secure app, payments, subscriptions and an AI assistant that answers questions about a business’s own data.</p>
-  <div class="tags light" style="margin:6px 0 28px"><span>SaaS platform</span><span>Payments</span><span>Subscriptions</span><span>AI assistant</span><span>Security</span></div>
-  <div class="ctas"><a class="btn" href="https://nexustechhubhq.com" target="_blank" rel="noopener">Visit the live site ↗</a><a class="btn ghost" href="../#contact">Start a similar project</a></div>
-  <div class="meta"><div><b>Industry</b>B2B device trading</div><div><b>Product</b>Multi-tenant SaaS</div><div><b>Scope</b>Design, build, hosting</div><div><b>Markets</b>US, UAE & global</div></div>
- </div>
+<section class="sky pad" style="padding-top:clamp(10px,3vw,40px);padding-bottom:clamp(70px,8vw,120px)">
+<p class="crumb"><a href="../">Home</a> / <a href="../work/">Work</a> / Nexus Tech Hub</p>
+<div class="split"><h1 class="d1">From stock list to paid invoice, without the spreadsheet.</h1><div><p class="lede" style="margin-top:0">Nexus Tech Hub is a trade desk for phone and device wholesalers, brokers and refurbishers. It is our own platform. We designed and built all of it: the marketing site, the app, payments, plans and an AI assistant that answers questions about a business's own data.</p>
+<div class="ctas"><a class="cta" href="https://nexustechhubhq.com" target="_blank" rel="noopener">Visit the live platform</a><a class="cta o" href="../#contact" data-plan="Website or platform build">Start a similar project</a></div></div></div>
+<div class="rv in" style="margin-top:clamp(56px,6vw,90px)"><div class="player" role="group" aria-label="Screens from nexustechhubhq.com. Hover or tap to play."><div class="bframe"><div class="bbar"><i></i><i></i><i></i><em>nexustechhubhq.com</em></div><div class="pview" style="aspect-ratio:16 / 10;cursor:pointer"><div class="track"><img src="../nexus-s1.webp" alt="Home: from stock list to paid invoice" width="1440" height="900" decoding="async"><img src="../nexus-s2.webp" alt="Price lists and buyer portals" width="1440" height="900" loading="lazy" decoding="async"><img src="../nexus-s3.webp" alt="Quote, deal and invoice in one thread" width="1440" height="900" loading="lazy" decoding="async"><img src="../nexus-s4.webp" alt="Get paid by card, straight to you" width="1440" height="900" loading="lazy" decoding="async"><img src="../nexus-s5.webp" alt="Your whole desk in one place" width="1440" height="900" loading="lazy" decoding="async"><img src="../nexus-s6.webp" alt="Security: payments and private-by-default data" width="1440" height="900" loading="lazy" decoding="async"></div></div></div><div class="cap"><div class="ticks" style="flex:1"><button type="button" aria-label="Show screen 1"></button><button type="button" aria-label="Show screen 2"></button><button type="button" aria-label="Show screen 3"></button><button type="button" aria-label="Show screen 4"></button><button type="button" aria-label="Show screen 5"></button><button type="button" aria-label="Show screen 6"></button></div><output aria-live="polite"></output></div></div></div>
+<div class="facts"><div><b>Industry</b><span>B2B device trading</span></div><div><b>Product</b><span>Multi-tenant web app</span></div><div><b>Our part</b><span>Design, build, hosting</span></div><div><b>Markets</b><span>US, UAE and beyond</span></div></div>
 </section>
-<section style="padding-top:20px">
- <div class="wrap">
-  <div class="frame reveal"><div class="bar"><i></i><i></i><i></i><em>nexustechhubhq.com</em></div><img src="../work-nexus.jpg" alt="Nexus marketing site hero"></div>
-  <div class="gallery"><div class="frame reveal"><div class="bar"><i></i><i></i><i></i><em>nexustechhubhq.com</em></div><img src="../work-nexus-2.jpg" alt="Nexus quote, deal and invoice flow" loading="lazy"></div><div class="frame reveal"><div class="bar"><i></i><i></i><i></i><em>nexustechhubhq.com</em></div><img src="../work-nexus-3.jpg" alt="Nexus security and trust section" loading="lazy"></div></div>
- </div>
-</section>
-<section class="alt">
- <div class="wrap two">
-  <div><span class="eyebrow reveal"><i></i> The challenge</span><h2 class="reveal">Deals lived in WhatsApp threads and spreadsheets</h2><p class="sub reveal" style="margin-bottom:0">Wholesalers retype stock into price lists, send quotes by hand and chase payments for weeks. Nothing connects, margins leak, and buyers can see more than they should.</p></div>
-  <div><span class="eyebrow reveal"><i></i> What we built</span><ul class="list"><li class="reveal"><b>Shareable price lists</b><br>Turn this week’s stock into a private link buyers can open without an account; suppliers and costs stay hidden.</li><li class="reveal"><b>Quote → deal → invoice</b><br>An accepted quote becomes a deal, then an invoice from the same record, with status tracked end to end.</li><li class="reveal"><b>Card payments to the business</b><br>Invoices are paid by card through each business’s own Stripe account; the platform never holds customer money.</li><li class="reveal"><b>Plans & subscriptions</b><br>Tiered monthly plans with a free trial, upgrades charged up front, and billing reminders.</li><li class="reveal"><b>AI assistant</b><br>Ask questions about your own deals, stock and buyers in plain English.</li><li class="reveal"><b>Security by default</b><br>Bot protection on sign-in, every workspace reviewed before it opens, private-by-default data and exportable records.</li></ul></div>
- </div>
-</section>
-<section>
- <div class="wrap">
-  <span class="eyebrow reveal"><i></i> How it works</span>
-  <h2 class="reveal">From first click to done, automatically</h2>
-  <p class="sub reveal">The parts a customer sees are backed by automations that run on a schedule and alert a human only when needed.</p>
-  <ol class="steps"><li class="reveal"><h3>Upload stock</h3><p>A business adds this week’s stock once.</p></li><li class="reveal"><h3>Share a price list</h3><p>Buyers get a private link with only their prices.</p></li><li class="reveal"><h3>Quote & confirm</h3><p>Quotes become deals with shipping and status tracked.</p></li><li class="reveal"><h3>Get paid</h3><p>The invoice goes out from the same record and is paid by card.</p></li></ol>
- </div>
-</section>
-<section class="alt" id="backend">
- <div class="wrap">
-  <span class="eyebrow reveal"><i></i> Under the hood</span>
-  <h2 class="reveal">How the platform is put together</h2>
-  <p class="sub reveal">A multi-tenant web app where every business's data stays private, money flows straight to the business, and new code ships automatically.</p>
-  <div class="arch reveal">
-<div class="layer"><b>Users</b><div class="chips"><span>Marketing site<small>sign-up & plans</small></span><span>Web app<small>buyer & supplier workspaces</small></span><span>Shared price lists<small>no-login buyer links</small></span></div></div>
-<div class="down"></div>
-<div class="layer hub"><b>Application</b><div class="chips"><span>API & business logic<small>quotes → deals → invoices</small></span><span>AI assistant<small>answers on your own data</small></span><span>Bot protection<small>Cloudflare Turnstile</small></span></div></div>
-<div class="down"></div>
-<div class="layer"><b>Payments</b><div class="chips"><span>Stripe Connect<small>cards paid to each business</small></span><span>Stripe Billing<small>plans, trials, upgrades</small></span></div></div>
-<div class="down"></div>
-<div class="layer"><b>Data & ops</b><div class="chips"><span>PostgreSQL<small>per-workspace data</small></span><span>CI/CD<small>auto-deploy on merge</small></span><span>VPS hosting<small>monitored</small></span></div></div>
-</div>
- </div>
-</section>
-<section style="padding-top:72px;padding-bottom:72px">
- <div class="wrap">
-  <div class="stats"><div class="stat reveal"><b>1 thread</b><span>quote, deal and invoice in one record</span></div><div class="stat reveal"><b>14-day</b><span>free trial built into billing</span></div><div class="stat reveal"><b>Private</b><span>buyer links with no costs or suppliers shown</span></div><div class="stat reveal"><b>Auto</b><span>deploys on every merge to main</span></div></div>
-  <h3 class="reveal" style="margin:40px 0 14px">Built with</h3>
-  <div class="stack reveal"><span>Custom web app</span><span>PostgreSQL</span><span>Stripe Connect & Billing</span><span>Cloudflare Turnstile</span><span>Claude / AI assistant</span><span>VPS hosting</span><span>CI/CD auto-deploy</span><span>HubSpot</span></div>
- </div>
-</section>
-<section>
- <div class="wrap">
-  <a class="next reveal" href="dare.html"><div><small>Next case study</small><h3>Dare — Social challenge mobile app</h3></div><span class="arrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-  <div class="contact reveal" style="margin-top:40px;grid-template-columns:1fr auto">
-   <div><h2>Want something like this for your business?</h2><p style="margin:0">Book a free 20-minute discovery call. You'll get a custom quote with a written scope.</p></div>
-   <a class="btn" style="background:#fff;color:var(--deep);border-color:#fff" href="../#contact">Book a discovery call</a>
-  </div>
- </div>
-</section>
+
+<section class="sec pad"><div class="split top"><h2 class="d2 rv">Deals lived in chat threads and spreadsheets.</h2><div class="body rv"><p>Wholesalers retype stock into price lists, send quotes by hand and chase payments for weeks. Nothing connects, margins leak, and buyers can see more than they should.</p><p>Nexus puts the whole trade in one record: the list a buyer sees, the quote they accept, the deal, and the invoice they pay.</p></div></div></section>
+
+<section class="paleb sec pad"><h2 class="d2 rv" style="max-width:12em">What we built.</h2>
+<div class="rows rv" style="margin-top:56px"><div><h3 class="d4">Shareable price lists</h3><p>This week's stock becomes a private link buyers can open without an account. Suppliers and costs stay hidden.</p></div><div><h3 class="d4">Quote, deal, invoice</h3><p>An accepted quote becomes a deal, then an invoice, from the same record, with status tracked end to end.</p></div><div><h3 class="d4">Card payments</h3><p>Invoices are paid by card into each business's own payment account. The platform never holds customer money.</p></div><div><h3 class="d4">Plans</h3><p>Monthly plans with a 14-day free trial, upgrades charged up front and billing reminders.</p></div><div><h3 class="d4">AI assistant</h3><p>Ask about your own deals, stock and buyers in plain English.</p></div><div><h3 class="d4">Secure by default</h3><p>Bot protection on sign-in, every workspace reviewed before it opens, private data and exportable records.</p></div></div></section>
+
+<section class="sec pad"><h2 class="d2 rv" style="max-width:13em">Four steps, one thread.</h2>
+<ol class="steps rv" style="margin-top:56px"><li><h3 class="d4">1. Upload stock</h3><p>A business adds this week's stock once.</p></li><li><h3 class="d4">2. Share a price list</h3><p>Buyers get a private link with only their prices.</p></li><li><h3 class="d4">3. Quote and confirm</h3><p>Quotes become deals with shipping and status tracked.</p></li><li><h3 class="d4">4. Get paid</h3><p>The invoice goes out from the same record and is paid by card.</p></li></ol></section>
+
+<section class="blue sec pad"><div class="split top"><div><h2 class="d2 rv">How the platform is put together.</h2><p class="lede rv">Every business's data stays private, money goes straight to the business, and new code ships on its own after tests pass.</p></div>
+<div class="rows rv"><div><h3 class="d4">Users</h3><p>Marketing site with sign-up and plans, buyer and supplier workspaces, and no-login price list links.</p></div><div><h3 class="d4">Application</h3><p>The API and business rules behind quotes, deals and invoices, the AI assistant and bot protection on sign-in.</p></div><div><h3 class="d4">Payments</h3><p>Card payments routed to each business, plus plans, trials and upgrades.</p></div><div><h3 class="d4">Data and ops</h3><p>PostgreSQL per workspace, automatic deploys on merge and a monitored server.</p></div></div></div></section>
+
+<section class="sec pad"><div class="rhythm rv"><div><h3 class="d3">One thread</h3><p>Quote, deal and invoice live in one record.</p></div><div><h3 class="d3">14 days</h3><p>Free trial built into billing.</p></div><div><h3 class="d3">On every merge</h3><p>Tested code deploys without a manual step.</p></div></div>
+<div style="margin-top:clamp(64px,7vw,100px)" class="rv"><h2 class="d3">Built with</h2><ul class="stack" style="margin-top:18px"><li>Custom web app</li><li>PostgreSQL</li><li>Card payments and billing</li><li>Bot protection</li><li>AI assistant</li><li>CI/CD</li><li>HubSpot</li></ul></div></section>
+
+<section class="pad" style="padding-bottom:clamp(80px,9vw,130px)"><a class="next" href="dare.html"><small>Next case study</small><span class="d2">Dare</span></a></section>
+<section class="sky pad sec"><div class="split"><h2 class="d2 rv">Need a platform of your own?</h2><div class="rv"><p class="lede" style="margin-top:0">Book the $350 audit, or ask for a free 20-minute call. Platforms are quoted on scope, in writing.</p><div class="ctas"><a class="cta" href="../#contact" data-plan="Automation Audit">Book the $350 audit</a></div></div></div></section>
 </main>
-<footer class="footer">
- <div class="wrap">
-  <div class="fgrid">
-   <div>
-    <div class="fbrand"><svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#EAF1FF"/><path d="M86.8 39.1 A34 34 0 1 0 88.8 78.0" fill="none" stroke="#1F5BFF" stroke-width="11" stroke-linecap="round"/><path d="M95.0 30.1 L94.8 49.3 L76.1 44.9 Z" fill="#1F5BFF" stroke="#1F5BFF" stroke-width="2.5" stroke-linejoin="round"/><circle cx="60" cy="60" r="10" fill="#0B1F5C"/></svg>DigiClick AI</div>
-    <p>Automation, AI agents, websites and platforms for growing businesses. Custom-quoted, built in your accounts, yours to keep.</p>
-    <div class="social">
-     <a href="https://www.linkedin.com/company/digiclick-ai/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="#C9D6FF"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/></svg></a>
-     <a href="https://www.instagram.com/digiclickai/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9D6FF" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#C9D6FF"/></svg></a>
-     <a href="mailto:digiclickai@gmail.com" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9D6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
-    </div>
-   </div>
-   <div><h4>Services</h4><ul><li><a href="../#services">Workflow automation</a></li><li><a href="../#services">AI agents &amp; chatbots</a></li><li><a href="../#services">CRM &amp; email systems</a></li><li><a href="../#services">Websites &amp; e-commerce</a></li><li><a href="../#services">SaaS &amp; platforms</a></li><li><a href="../#services">Brand development</a></li></ul></div>
-   <div><h4>Work</h4><ul><li><a href="../work/midas.html">Midas Technical Solutions</a></li><li><a href="../work/nexus.html">Nexus Tech Hub</a></li><li><a href="../work/dare.html">Dare — social challenge app</a></li><li><a href="../work/">All work</a></li><li><a href="../bots/">DigiClick Bots</a></li></ul></div>
-   <div><h4>Company</h4><ul><li><a href="../#process">How we work</a></li><li><a href="../#pricing">Packages</a></li><li><a href="../#about">About</a></li><li><a href="../#faq">FAQ</a></li><li><a href="../guides/">Guides</a></li><li><a href="../templates/">Free templates</a></li></ul></div>
-   <div><h4>Contact</h4><ul><li><a href="../#contact">Book a discovery call</a></li><li><a href="mailto:digiclickai@gmail.com">digiclickai@gmail.com</a></li><li><a href="https://www.linkedin.com/company/digiclick-ai/" target="_blank" rel="noopener">LinkedIn</a></li><li>Boulder, Colorado · Remote worldwide</li></ul></div>
-  </div>
-  <div class="fbottom"><span>© 2026 DigiClick AI L.L.C. All rights reserved.</span><span>Built and operated by DigiClick AI.</span></div>
- </div>
+<footer class="ftr pad">
+<span class="logo"><svg width="34" height="34" viewBox="18 18 84 84" aria-hidden="true"><path d="M86.8 39.1 A34 34 0 1 0 88.8 78.0" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/><path d="M95.0 30.1 L94.8 49.3 L76.1 44.9 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/><circle cx="60" cy="60" r="10" fill="#8FB4FF"/></svg>DigiClick AI</span>
+<span>© 2026 DigiClick AI L.L.C. Boulder, Colorado. Working worldwide.</span>
+<span class="fl"><a href="../">Home</a><a href="../work/">All work</a><a href="../bots/">Bots</a><a href="../templates/">Free templates</a><a href="../guides/">Guides</a><a href="../3d/">3D demo</a><a href="https://www.linkedin.com/company/digiclick-ai/">LinkedIn</a><a href="https://www.instagram.com/digiclickai/">Instagram</a><a href="mailto:digiclickai@gmail.com">digiclickai@gmail.com</a></span>
 </footer>
 <script>
-(function(){var h=document.getElementById('hdr');addEventListener('scroll',function(){h.classList.toggle('scrolled',scrollY>8)},{passive:true});
-var els=document.querySelectorAll('.reveal');if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(el){io.observe(el)})}else els.forEach(function(el){el.classList.add('in')});})();
+(function(){
+ var touch=window.matchMedia&&matchMedia('(hover: none)').matches,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelectorAll('.player').forEach(function(pl){
+  var tr=pl.querySelector('.track'),items=tr.children,ticks=pl.querySelectorAll('.ticks button'),out=pl.querySelector('output'),n=items.length,i=0,t=null;
+  function go(k){i=(k+n)%n;tr.style.transform='translateY('+(-i*100)+'%)';ticks.forEach(function(b,j){b.classList.toggle('on',j===i)});if(out)out.textContent=items[i].alt}
+  function play(){if(t||reduce)return;t=setInterval(function(){go(i+1)},2400)}
+  function stop(){clearInterval(t);t=null}
+  ticks.forEach(function(b,j){b.addEventListener('click',function(){stop();go(j)})});
+  pl.addEventListener('mouseenter',function(){if(!touch){go(i+1);play()}});
+  pl.addEventListener('mouseleave',function(){if(!touch)stop()});
+  pl.querySelector('.pview').addEventListener('click',function(){stop();go(i+1)});
+  if(touch&&'IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?play():stop()})},{threshold:.6}).observe(pl);
+  go(0);
+ });
+})();
+</script>
+<script>
+(function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});els.forEach(function(e){io.observe(e)})})();
 </script>
 <!--Start of Tawk.to Script-->
 <script>
@@ -135,11 +94,8 @@ document.addEventListener('click',function(e){
   if(h.indexOf('mailto:')===0) gtag('event','contact_email',{link_url:h});
   else if(/linkedin|instagram/.test(h)) gtag('event','social_click',{link_url:h});
   else if(a.dataset.plan) gtag('event','select_package',{package:a.dataset.plan});
-  else if(/discovery|book a call|get a quote/i.test(a.textContent)) gtag('event','cta_click',{label:a.textContent.trim().slice(0,60)});
+  else if(/discovery|book a call|get a quote|audit/i.test(a.textContent)) gtag('event','cta_click',{label:a.textContent.trim().slice(0,60)});
 });
-document.addEventListener('submit',function(e){
-  if(typeof gtag==='function') gtag('event','generate_lead',{form_id:e.target.id||'lead',method:'contact_form'});
-},true);
 </script>
 </body>
 </html>
