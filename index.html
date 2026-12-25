@@ -196,10 +196,12 @@ details p{margin:0 0 28px;font-size:18px;line-height:1.6;color:#40528A;max-width
   el.addEventListener('mouseleave',function(){if(!touched)set(null)});
   el.addEventListener('focus',function(){stopDemo();set(k)});
   el.addEventListener('blur',function(){if(!touched)set(null)});
-  el.addEventListener('touchstart',function(){touched=true;stopDemo()},{passive:true});
+  var prev=null;
+  el.addEventListener('touchstart',function(){touched=true;prev=cur;stopDemo()},{passive:true});
   el.addEventListener('click',function(ev){
-   if(touched&&cur!==k){ev.preventDefault();set(k);return}
-   if(el.classList.contains('call')){set(cur===k&&touched?null:k);return}
+   var was=touched?prev:cur;prev=null;
+   if(el.classList.contains('call')){set(touched&&was===k?null:k);return}
+   if(touched&&was!==k){ev.preventDefault();set(k);return}
    var t=document.getElementById('f-msg');if(t&&!t.value)t.value='I\'m interested in '+names[k]+'. ';
    document.getElementById('f-plan').value='Not sure yet';
   });
