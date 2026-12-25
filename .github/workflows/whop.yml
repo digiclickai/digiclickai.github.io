@@ -1,0 +1,48 @@
+name: Publish to Whop
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["bots/record.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: whop-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: .github/whop
+    env:
+      WHOP_CLI_AUTO_UPDATE: "0"
+      NO_UPDATE_NOTIFIER: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: .github/whop/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm run stage
+      - run: npm run build
+      - run: npm run check
+      - name: Publish and check the live site
+        env:
+          WHOP_API_KEY: ${{ secrets.WHOP_API_KEY }}
+        run: |
+          if [ -z "$WHOP_API_KEY" ]; then
+            echo "::warning::Built and tested, but not published: the WHOP_API_KEY secret is not set."
+            exit 0
+          fi
+          node publish.mjs
