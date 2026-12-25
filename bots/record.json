@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-25T13:01+00:00",
+  "updated_utc": "2026-12-25T20:02+00:00",
   "edge": {
     "picks": 43,
     "graded": 26,
@@ -46,6 +46,6 @@
     "change_pct": -3.07,
     "target_pct": 10.0,
     "floor_pct": -10.0,
-    "updated_utc": "2026-12-25T13:01+00:00"
+    "updated_utc": "2026-12-25T20:02+00:00"
   }
 }
