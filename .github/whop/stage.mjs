@@ -42,7 +42,18 @@ for (const f of files) {
   }
   writeFileSync(join(out, f), s);
 }
-writeFileSync(join(out, "robots.txt"), "User-agent: *\nAllow: /\n");
+// Every page Google may list, with the dates from the repo's sitemap.xml where it has one.
+const dates = new Map([...readFileSync(join(root, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)</g)]
+  .map((m) => [m[1].replace(GITHUB, WHOP), m[2]]));
+const listed = Object.keys(pages)
+  .filter((p) => p !== "/thanks.html" && !/<meta name="robots"[^>]*noindex/i.test(pages[p]))
+  .map((p) => WHOP + p.slice(1).replace(/index\.html$/, ""));
+writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${listed.map((u) => `  <url><loc>${u}</loc>${dates.has(u) ? `<lastmod>${dates.get(u)}</lastmod>` : ""}</url>`).join("\n")}
+</urlset>
+`);
+writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${WHOP}sitemap.xml\n`);
 const sha = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
 writeFileSync(join(out, "version.json"), JSON.stringify({ commit: sha }) + "\n");
 writeFileSync(join(here, "src/pages.gen.js"), `export default ${JSON.stringify(pages)};\n`);

@@ -40,6 +40,11 @@ for (const [path, html] of Object.entries(pages)) {
   if (direct.status !== 200 || folder.status !== 200) problems.push(`${path}: page does not open`);
 }
 if ((await worker.fetch(new Request(`${ORIGIN}/no-such-page`))).status !== 404) problems.push("missing pages do not return 404");
+const sitemap = isFile(join(client, "sitemap.xml")) ? readFileSync(join(client, "sitemap.xml"), "utf8") : "";
+const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+if (!listed.includes(`${ORIGIN}/`)) problems.push("sitemap.xml: the homepage is missing");
+for (const u of listed) if (!u.startsWith(`${ORIGIN}/`) || !resolves(new URL(u).pathname)) problems.push(`sitemap.xml: bad address ${u}`);
+if (!readFileSync(join(client, "robots.txt"), "utf8").includes(`${ORIGIN}/sitemap.xml`)) problems.push("robots.txt: no sitemap line");
 const bots = pages["/bots/index.html"] ?? "";
 for (const words of ["1-800-GAMBLER", "21 or older", "digiclickai.github.io/bots/record.json"]) {
   if (!bots.includes(words)) problems.push(`/bots/: "${words}" is missing`);
