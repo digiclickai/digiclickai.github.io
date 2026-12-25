@@ -39,6 +39,12 @@ a:focus-visible{outline:3px solid #1F5BFF;outline-offset:4px}
 @media (max-width:520px){.steps{grid-template-columns:1fr}.pic{margin:0 -20px}.ai{display:none}}
 
 html{scroll-behavior:smooth}section,main{scroll-margin-top:0}
+.svc{position:absolute;height:auto;opacity:0;transition:opacity .22s ease;pointer-events:none}
+.hit{position:absolute;border-radius:30%;-webkit-tap-highlight-color:transparent}
+.call[data-svc]{cursor:pointer;border-radius:6px;transition:color .2s}.call[data-svc] h3{transition:color .2s}
+.call.on h3{color:#1746E0}
+.dot{transition:r .2s,fill .2s}.dot.on{r:6px;fill:#1746E0}
+.pic.on-chat .svc[data-for=chat],.pic.on-envelope .svc[data-for=envelope],.pic.on-nodes .svc[data-for=nodes],.pic.on-browser .svc[data-for=browser],.pic.on-layers .svc[data-for=layers],.pic.on-swatches .svc[data-for=swatches]{opacity:1}
 #pressed{transition:opacity .12s}.press #pressed{opacity:1!important}
 footer a:hover{color:#8FB4FF!important}
 details{border-top:1px solid #C9D6F5}details:last-of-type{border-bottom:1px solid #C9D6F5}
@@ -55,7 +61,7 @@ details p{margin:0 0 28px;font-size:18px;line-height:1.6;color:#40528A;max-width
 .form small{display:block;margin-top:16px;font-size:15px;line-height:1.5;color:#40528A}
 @media (max-width:1080px){.endpic{max-width:360px!important}}
 @media (max-width:520px){.row2{grid-template-columns:1fr}summary{font-size:24px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#pressed{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#pressed,.svc{transition:none}}
 </style>
 </head>
 <body>
@@ -73,15 +79,15 @@ details p{margin:0 0 28px;font-size:18px;line-height:1.6;color:#40528A;max-width
 <div class="pic">
 <img fetchpriority="high" width="1800" height="1530" src="hero-button.webp" alt="A glossy blue DigiClick button with an envelope, chat bubble, web page, stacked panels, color swatches and linked dots floating above it" style="display: block; width: 100%; height: auto">
 <img id="pressed" src="hero-button-pressed.webp" alt="" style="opacity: 0; position: absolute; left: 20.11%; top: 38.105%; width: 59.78%; height: 61.895%; background: #E3ECFF">
-<a href="#contact" data-plan="Automation Audit" aria-label="Press to start your audit" id="bigbtn" style="position: absolute; left: 28%; top: 47%; width: 44%; height: 42%; border-radius: 50%"></a>
+<img class="svc" data-for="chat" src="svc-chat.webp" alt="" decoding="async" style="left:28.889%;top:13.203%;width:24.889%"><img class="svc" data-for="browser" src="svc-browser.webp" alt="" decoding="async" style="left:52.389%;top:14.444%;width:23.056%"><img class="svc" data-for="envelope" src="svc-envelope.webp" alt="" decoding="async" style="left:9.444%;top:28.824%;width:20.944%"><img class="svc" data-for="layers" src="svc-layers.webp" alt="" decoding="async" style="left:73.389%;top:31.242%;width:20.722%"><img class="svc" data-for="nodes" src="svc-nodes.webp" alt="" decoding="async" style="left:5.389%;top:54.118%;width:18.722%"><img class="svc" data-for="swatches" src="svc-swatches.webp" alt="" decoding="async" style="left:72.611%;top:55.686%;width:27.389%"><a class="hit" href="#contact" data-svc="chat" aria-label="AI agents: tell us what you need" style="left:29.72%;top:14.12%;width:17.28%;height:17.12%"></a><a class="hit" href="#contact" data-svc="browser" aria-label="Websites and stores: tell us what you need" style="left:54.44%;top:15.36%;width:19.0%;height:17.45%"></a><a class="hit" href="#contact" data-svc="envelope" aria-label="CRM and email: tell us what you need" style="left:11.28%;top:32.35%;width:16.78%;height:17.06%"></a><a class="hit" href="#contact" data-svc="layers" aria-label="Custom platforms: tell us what you need" style="left:74.44%;top:37.71%;width:16.5%;height:15.16%"></a><a class="hit" href="#contact" data-svc="nodes" aria-label="Automation: tell us what you need" style="left:6.83%;top:56.01%;width:15.72%;height:15.69%"></a><a class="hit" href="#contact" data-svc="swatches" aria-label="Brand: tell us what you need" style="left:78.5%;top:56.6%;width:16.67%;height:16.54%"></a><a href="#contact" data-plan="Automation Audit" aria-label="Press to start your audit" id="bigbtn" style="position: absolute; left: 28%; top: 47%; width: 44%; height: 42%; border-radius: 50%"></a>
 </div>
-<svg class="lead" viewBox="0 0 1240 700" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"><line x1="225" y1="150" x2="440" y2="150" stroke="#7F9BE0" stroke-width="1"/><circle cx="440" cy="150" r="3.5" fill="#0B1F5C"/><line x1="225" y1="290" x2="292" y2="290" stroke="#7F9BE0" stroke-width="1"/><circle cx="292" cy="290" r="3.5" fill="#0B1F5C"/><line x1="225" y1="449" x2="254" y2="449" stroke="#7F9BE0" stroke-width="1"/><circle cx="254" cy="449" r="3.5" fill="#0B1F5C"/><line x1="1026" y1="163" x2="818" y2="163" stroke="#7F9BE0" stroke-width="1"/><circle cx="818" cy="163" r="3.5" fill="#0B1F5C"/><line x1="1026" y1="311" x2="964" y2="311" stroke="#7F9BE0" stroke-width="1"/><circle cx="964" cy="311" r="3.5" fill="#0B1F5C"/><line x1="1026" y1="451" x2="1000" y2="451" stroke="#7F9BE0" stroke-width="1"/><circle cx="1000" cy="451" r="3.5" fill="#0B1F5C"/></svg>
-<div class="call l" style="top: 19.3%"><h3 style="margin: 0; font-family: 'Libre Caslon Display', Georgia, serif; font-weight: 400; font-size: 27px; line-height: 1.1">AI agents</h3><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.4; color: #40528A">Answer chats and draft replies around the clock</p></div>
-<div class="call l" style="top: 39.3%"><h3 style="margin: 0; font-family: 'Libre Caslon Display', Georgia, serif; font-weight: 400; font-size: 27px; line-height: 1.1">CRM &amp; email</h3><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.4; color: #40528A">Every contact, deal and follow-up in one place</p></div>
-<div class="call l" style="top: 62%"><h3 style="margin: 0; font-family: 'Libre Caslon Display', Georgia, serif; font-weight: 400; font-size: 27px; line-height: 1.1">Automation</h3><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.4; color: #40528A">Repeated steps that run on their own</p></div>
-<div class="call r" style="top: 21.2%"><h3 style="margin: 0; font-family: 'Libre Caslon Display', Georgia, serif; font-weight: 400; font-size: 27px; line-height: 1.1">Websites &amp; stores</h3><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.4; color: #40528A">Fast to load and wired into your operations</p></div>
-<div class="call r" style="top: 42.3%"><h3 style="margin: 0; font-family: 'Libre Caslon Display', Georgia, serif; font-weight: 400; font-size: 27px; line-height: 1.1">Custom platforms</h3><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.4; color: #40528A">Portals, dashboards and apps when off-the-shelf stops fitting</p></div>
-<div class="call r" style="top: 62.3%"><h3 style="margin: 0; font-family: 'Libre Caslon Display', Georgia, serif; font-weight: 400; font-size: 27px; line-height: 1.1">Brand</h3><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.4; color: #40528A">Logo, colors and pages that buyers trust</p></div>
+<svg class="lead" viewBox="0 0 1240 700" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"><line x1="225" y1="150" x2="440" y2="150" stroke="#7F9BE0" stroke-width="1"/><circle class="dot" data-for="chat" cx="440" cy="150" r="3.5" fill="#0B1F5C"/><line x1="225" y1="290" x2="292" y2="290" stroke="#7F9BE0" stroke-width="1"/><circle class="dot" data-for="envelope" cx="292" cy="290" r="3.5" fill="#0B1F5C"/><line x1="225" y1="449" x2="254" y2="449" stroke="#7F9BE0" stroke-width="1"/><circle class="dot" data-for="nodes" cx="254" cy="449" r="3.5" fill="#0B1F5C"/><line x1="1026" y1="163" x2="818" y2="163" stroke="#7F9BE0" stroke-width="1"/><circle class="dot" data-for="browser" cx="818" cy="163" r="3.5" fill="#0B1F5C"/><line x1="1026" y1="311" x2="964" y2="311" stroke="#7F9BE0" stroke-width="1"/><circle class="dot" data-for="layers" cx="964" cy="311" r="3.5" fill="#0B1F5C"/><line x1="1026" y1="451" x2="1000" y2="451" stroke="#7F9BE0" stroke-width="1"/><circle class="dot" data-for="swatches" cx="1000" cy="451" r="3.5" fill="#0B1F5C"/></svg>
+<div class="call l" data-svc="chat" tabindex="0" style="top: 19.3%"><h3 style="margin: 0; font-family: 'Libre Caslon Display', Georgia, serif; font-weight: 400; font-size: 27px; line-height: 1.1">AI agents</h3><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.4; color: #40528A">Answer chats and draft replies around the clock</p></div>
+<div class="call l" data-svc="envelope" tabindex="0" style="top: 39.3%"><h3 style="margin: 0; font-family: 'Libre Caslon Display', Georgia, serif; font-weight: 400; font-size: 27px; line-height: 1.1">CRM &amp; email</h3><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.4; color: #40528A">Every contact, deal and follow-up in one place</p></div>
+<div class="call l" data-svc="nodes" tabindex="0" style="top: 62%"><h3 style="margin: 0; font-family: 'Libre Caslon Display', Georgia, serif; font-weight: 400; font-size: 27px; line-height: 1.1">Automation</h3><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.4; color: #40528A">Repeated steps that run on their own</p></div>
+<div class="call r" data-svc="browser" tabindex="0" style="top: 21.2%"><h3 style="margin: 0; font-family: 'Libre Caslon Display', Georgia, serif; font-weight: 400; font-size: 27px; line-height: 1.1">Websites &amp; stores</h3><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.4; color: #40528A">Fast to load and wired into your operations</p></div>
+<div class="call r" data-svc="layers" tabindex="0" style="top: 42.3%"><h3 style="margin: 0; font-family: 'Libre Caslon Display', Georgia, serif; font-weight: 400; font-size: 27px; line-height: 1.1">Custom platforms</h3><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.4; color: #40528A">Portals, dashboards and apps when off-the-shelf stops fitting</p></div>
+<div class="call r" data-svc="swatches" tabindex="0" style="top: 62.3%"><h3 style="margin: 0; font-family: 'Libre Caslon Display', Georgia, serif; font-weight: 400; font-size: 27px; line-height: 1.1">Brand</h3><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.4; color: #40528A">Logo, colors and pages that buyers trust</p></div>
 </div>
 <a href="#contact" data-plan="Automation Audit" style="display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 34px; border-radius: 999px; font-size: 18px; font-weight: 500; text-decoration: none; box-sizing: border-box; background: #0B1F5C; color: #FFFFFF; margin-top: 34px">Book the $350 audit</a>
 </section>
@@ -153,6 +159,32 @@ details p{margin:0 0 28px;font-size:18px;line-height:1.6;color:#40528A;max-width
  ['mouseenter','focus','touchstart'].forEach(function(e){big.addEventListener(e,function(){pic.classList.add('press')},{passive:true})});
  ['mouseleave','blur','touchend'].forEach(function(e){big.addEventListener(e,function(){setTimeout(function(){pic.classList.remove('press')},e==='touchend'?350:0)})});
  big.addEventListener('click',function(){document.getElementById('f-plan').value='Automation Audit'});
+ /* service objects: pre-rendered hover/tap states */
+ var cur=null,touched=false,demo=null;
+ var names={chat:'AI agents',envelope:'CRM and email',nodes:'Automation',browser:'Websites and stores',layers:'Custom platforms',swatches:'Brand'};
+ function set(k){if(cur===k)return;if(cur)pic.classList.remove('on-'+cur);cur=k;if(k)pic.classList.add('on-'+k);
+  document.querySelectorAll('.call[data-svc],.dot').forEach(function(el){el.classList.toggle('on',!!k&&(el.dataset.svc||el.dataset.for)===k)})}
+ function stopDemo(){if(demo){clearInterval(demo);demo=null;set(null)}}
+ document.querySelectorAll('[data-svc]').forEach(function(el){var k=el.dataset.svc;
+  el.addEventListener('mouseenter',function(){if(!touched){stopDemo();set(k)}});
+  el.addEventListener('mouseleave',function(){if(!touched)set(null)});
+  el.addEventListener('focus',function(){stopDemo();set(k)});
+  el.addEventListener('blur',function(){if(!touched)set(null)});
+  el.addEventListener('touchstart',function(){touched=true;stopDemo()},{passive:true});
+  el.addEventListener('click',function(ev){
+   if(touched&&cur!==k){ev.preventDefault();set(k);return}
+   if(el.classList.contains('call')){set(cur===k&&touched?null:k);return}
+   var t=document.getElementById('f-msg');if(t&&!t.value)t.value='I\'m interested in '+names[k]+'. ';
+   document.getElementById('f-plan').value='Not sure yet';
+  });
+  el.addEventListener('keydown',function(ev){if(el.classList.contains('call')&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();set(cur===k?null:k)}});
+ });
+ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+  var order=['chat','browser','layers','swatches','nodes','envelope'],di=0;
+  setTimeout(function(){if(cur||touched)return;demo=setInterval(function(){if(di>=order.length){stopDemo();return}set(order[di++])},950)},2200);
+  ['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,function(){if(demo&&e!=='scroll'||demo&&scrollY>200)stopDemo()},{passive:true})});
+ }
+
  document.querySelectorAll('[data-plan]').forEach(function(a){a.addEventListener('click',function(){document.getElementById('f-plan').value=a.getAttribute('data-plan')})});
  var FORM_ENDPOINT='https://api.web3forms.com/submit';
  document.getElementById('lead').addEventListener('submit',function(ev){
