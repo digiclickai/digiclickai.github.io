@@ -53,6 +53,9 @@ writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 ${listed.map((u) => `  <url><loc>${u}</loc>${dates.has(u) ? `<lastmod>${dates.get(u)}</lastmod>` : ""}</url>`).join("\n")}
 </urlset>
 `);
+// Proves to Google Search Console that digiclickai@gmail.com owns the site. Keep this file.
+const google = "googleb2a88071249d526e.html";
+writeFileSync(join(out, google), `google-site-verification: ${google}`);
 writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${WHOP}sitemap.xml\n`);
 const sha = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
 writeFileSync(join(out, "version.json"), JSON.stringify({ commit: sha }) + "\n");
