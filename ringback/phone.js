@@ -4,7 +4,7 @@
 var Phone=(function(){
  var W=1120, H=1320;
  var SCREEN=[[0.36739,0.44017],[0.62135,0.43109],[0.63847,0.87365],[0.38825,0.89723]];
- var img=new Image(); img.src="img/phone.webp";
+ var img=new Image(); img.src="/ringback/img/phone.webp";
  var CRACK='<svg class="crack" viewBox="0 0 300 626" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+
   '<path d="M196 214 L150 120 L118 0"/><path d="M196 214 L268 150 L300 120"/><path d="M196 214 L300 262"/><path d="M196 214 L232 360 L250 470 L238 626"/>'+
   '<path d="M196 214 L120 300 L40 340 L0 400"/><path d="M196 214 L96 190 L0 150"/><path d="M150 120 L200 160 L268 150"/><path d="M120 300 L170 280 L232 360"/>'+
