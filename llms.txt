@@ -10,6 +10,12 @@
 - SaaS and custom platforms: portals, dashboards, APIs, subscriptions and payments
 - Brand and business development: logo and brand kit, LinkedIn and Instagram setup, pricing pages
 
+## Service pages
+- Find out what to automate first: https://digiclickai.github.io/services/automation-audit.html
+- Workflow automation for small businesses: https://digiclickai.github.io/services/workflow-automation.html
+- AI agents that know your business: https://digiclickai.github.io/services/ai-agents.html
+- Websites and stores that do some of the work: https://digiclickai.github.io/services/websites-and-stores.html
+
 ## Pricing (USD)
 - Every project is custom-quoted after a free 20-minute discovery call. Typical starting points:
 - Automation Audit: $350 (credited toward any build within 30 days)
