@@ -1,6 +1,0 @@
-node_modules/
-public/
-dist/
-.wrangler/
-src/pages.gen.js
-whop.app.json
