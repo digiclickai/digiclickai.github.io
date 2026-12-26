@@ -50,16 +50,16 @@ let pick={id:"iphone-17-pro-max",cond:"new"};
 function home(){
  const ph=db.items.filter(i=>i.cat==="phones"); if(!ph.some(i=>i.id===pick.id)&&ph[0])pick.id=ph[0].id;
  paint(`<section class="hero">
- <h1><span>Phone in.</span> <span>Cash out.</span></h1>
+ <h1><span>Sell us</span> <span>your phone</span></h1>
  <div class="picker">${ph.length?`<label for="pm">Your phone</label><select id="pm">${ph.map(i=>`<option value="${i.id}"${i.id===pick.id?" selected":""}>${esc(i.name)}</option>`).join("")}</select>
  <fieldset><legend>What shape is it in?</legend><div class="seg">${[["new","Like new"],["worn","Worn"],["cracked","Cracked"]].map(([k,l])=>`<label><input type="radio" name="hc" value="${k}"${k===pick.cond?" checked":""}><span>${l}</span></label>`).join("")}</div></fieldset>`:`<p>No phones on the list yet.</p>`}</div>
  <div class="phone" id="ph"></div>
- <div class="pay"><p>Choose your phone and watch it pay out. Answer a few more questions to lock in your offer.</p><a class="btn big" id="go" href="#/sell">Get my offer</a><a class="plain" href="#/sell">Selling something else?</a></div>
+ <div class="pay"><p>This is what we pay today. Answer a few questions and you get an offer number to bring in.</p><a class="btn big" id="go" href="#/sell">Get an offer</a><a class="plain" href="#/sell">I have a tablet, laptop or console</a></div>
  </section>
  <section class="fields" aria-label="What we buy">${Object.entries(CATS).map(([k,[n]])=>`<a class="${COLORS[k]}" href="#/sell/${k}"><h2>${n}</h2><img src="img/${k}.webp" alt="" width="720" height="720" loading="lazy"><p>up to <strong>${usd(best(k))}</strong></p></a>`).join("")}</section>
- <section class="broken"><div class="wrap"><h2>Cracked? Still cash.</h2><img src="img/crack.webp" alt="A phone with a cracked screen" width="720" height="720" loading="lazy"><div><p id="bfor"></p><ul class="bars" id="bars"></ul></div></div></section>
- <section class="wrap pad"><h2 class="huge">Three steps. That's it.</h2>${steps()}</section>
- <section class="ask"><div class="wrap pad"><h2 class="huge">Good to know</h2><div>${faq()}</div></div></section>`,"Sell your phone");
+ <section class="broken"><div class="wrap"><h2>We buy broken ones too</h2><img src="img/crack.webp" alt="A phone with a cracked screen" width="720" height="720" loading="lazy"><div><p id="bfor"></p><ul class="bars" id="bars"></ul></div></div></section>
+ <section class="wrap pad"><h2 class="huge">How selling to us works</h2>${steps()}</section>
+ <section class="ask"><div class="wrap pad"><h2 class="huge">Before you come in</h2><div>${faq()}</div></div></section>`,"Sell your phone");
  const p=Phone.mount($("#ph"));
  const upd=()=>{const it=ph.find(i=>i.id===pick.id); if(!it)return p.set(0,screen("Your phone",null,""));
   const at=c=>price(it,{size:0,cond:c}), v=at(pick.cond);
@@ -69,8 +69,8 @@ function home(){
  const s=$("#pm"); if(s)s.onchange=()=>{pick.id=s.value;p.replay();upd()};
  $$("[name=hc]").forEach(r=>r.onchange=()=>{pick.cond=r.value;upd()}); upd();
 }
-const steps=()=>`<ol class="three"><li><h3>See your offer</h3><p>Pick the device, answer a few questions and save the offer.</p></li><li><h3>Hand it over</h3><p>${db.shop.mail==="yes"?"Bring it to the shop, or mail it in.":"Bring it to the shop with your offer number."}</p></li><li><h3>Get paid</h3><p>We check it matches what you told us, then pay you.</p></li></ol>`;
-const faq=()=>[["Is the offer final?","It holds if the device matches your answers. If it doesn't, we show you why and give you a new price. You can say no and keep your device."],["Do you buy broken phones?","Yes. Choose \"Cracked or faulty\" or \"Won't turn on\" to see the offer."],["What do I need to bring?","The device, your offer number and a valid photo ID."],["What about my data?","Back up what you want to keep, sign out of iCloud or Google, then erase the device before you hand it over."]].map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join("");
+const steps=()=>`<ol class="three"><li><h3>Get a price here</h3><p>Tell us the model, size and condition. Save the offer and you get a number to keep.</p></li><li><h3>Get it to us</h3><p>${db.shop.mail==="yes"?"Bring it to the counter, or mail it in. Wipe it first, and take your SIM out.":"Bring it to the counter with your offer number. Wipe it first, and take your SIM out."}</p></li><li><h3>Get paid</h3><p>We test the screen, cameras, buttons and battery. If it is how you described it, you get the price you saw.</p></li></ol>`;
+const faq=()=>[["Can the price change?","Only if the device isn't how you described it. We show you what we found and tell you the new price. If you don't like it, take your device home."],["Do you buy broken phones?","Yes, even ones that won't turn on. Pick that condition and you get a price for it."],["What should I bring?","The device, your offer number and a photo ID that is still valid."],["What happens to my photos and accounts?","Back up what you want to keep, sign out of iCloud or Google, then erase the device before you hand it over."]].map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join("");
 function how(){paint(`<section class="wrap pad"><h1>How it works</h1>${steps()}</section><section class="ask"><div class="wrap pad split"><div><h2>Before you hand it over</h2>${prep()}</div><div><h2>Questions</h2><div style="margin-top:12px">${faq()}</div></div></div></section><section class="wrap pad"><a class="btn" href="#/sell">Sell a device</a></section>`,"How it works")}
 const prep=()=>`<ol class="ticks"><li>Back up your photos and files.</li><li>Sign out of iCloud, or remove your Google account.</li><li>Turn off Find My or Find My Device.</li><li>Take out your SIM card.</li><li>Erase all content and settings.</li></ol>`;
 function sell(cat){cat=CATS[cat]?cat:"phones";const list=db.items.filter(i=>i.cat===cat);

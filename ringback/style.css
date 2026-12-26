@@ -6,7 +6,7 @@ body{font:400 18px/1.5 "Schibsted Grotesk",Arial,sans-serif;color:var(--ink);bac
 main{flex:1;outline:0}
 a{color:inherit}
 h1,h2,.btn,.brand,.ref,.amt,.screen strong,.bars b,.fields strong{font-family:Anybody,Impact,sans-serif;font-weight:900;font-stretch:115%}
-h1,h2{line-height:.92;letter-spacing:-.035em;text-wrap:balance}
+h1,h2{line-height:1;letter-spacing:-.02em;text-wrap:balance}
 h1{font-size:clamp(2.6rem,6vw,5.4rem)}
 h2{font-size:clamp(1.9rem,3.4vw,2.8rem)}
 h3{font-size:1.3rem;line-height:1.2}
@@ -32,13 +32,13 @@ button,input,select{font:inherit;color:inherit}
 .screen{outline:1px solid transparent;position:absolute;left:0;top:0;width:300px;height:626px;transform-origin:0 0;color:#fff;background:rgba(34,4,42,.72);border-radius:54px}
 .screen div{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;padding:18px}
 .screen b{font-size:32px;line-height:1.1}
-.screen strong{font-size:112px;line-height:1;letter-spacing:-.05em;color:var(--mint);font-stretch:85%}
+.screen strong{font-size:108px;line-height:1;letter-spacing:-.02em;color:var(--mint);font-stretch:85%}
 .screen span{font-size:25px;opacity:.85}
 /* hero */
 .hero{background:var(--orange);display:grid;grid-template:"a p b" auto "c p d" 1fr/minmax(0,1fr) clamp(430px,44vw,640px) minmax(0,1fr);padding:0 max(20px,calc(50vw - 660px));min-height:min(860px,calc(100vh - 110px));overflow:hidden}
 .hero h1{display:contents;color:#fff}
-.hero h1 span{color:#fff;font-size:clamp(3.6rem,8.6vw,8.2rem);line-height:.9;letter-spacing:-.03em;font-stretch:88%;padding-top:clamp(30px,6vh,70px);z-index:1}
-.hero h1 span:first-child{grid-area:a;max-width:4.2em}
+.hero h1 span{color:#fff;font-size:clamp(3.4rem,7.8vw,7.4rem);line-height:1.06;letter-spacing:-.012em;font-stretch:84%;padding-top:clamp(30px,6vh,70px);z-index:1}
+.hero h1 span:first-child{grid-area:a;max-width:2.4em}
 .hero h1 span:last-child{grid-area:b;text-align:right;justify-self:end;max-width:3em}
 .hero .phone{grid-area:p;align-self:end;margin:-10px -7% -4%}
 .picker{grid-area:c;align-self:end;padding-bottom:64px;z-index:1;max-width:340px}
@@ -62,7 +62,7 @@ button,input,select{font:inherit;color:inherit}
 .fields img{height:clamp(230px,27vw,390px);width:auto;max-width:none;margin:auto 0;flex:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .fields a:hover img,.fields a:focus-visible img{transform:scale(1.12) rotate(-5deg)}
 .fields p{font-weight:600}
-.fields strong{display:block;font-size:clamp(2.2rem,4.4vw,4.2rem);line-height:1;letter-spacing:-.04em;font-stretch:85%}
+.fields strong{display:block;font-size:clamp(2.2rem,4.4vw,4.2rem);line-height:1;letter-spacing:-.015em;font-stretch:85%}
 .fields .pink{background:var(--pink)}.fields .mint{background:var(--mint)}.fields .yellow{background:var(--yellow)}.fields .white{background:#f4ecf6}.fields .ink{background:var(--ink);color:#fff}
 /* broken */
 .broken{background:var(--orange);color:#fff;overflow:hidden}
@@ -115,7 +115,7 @@ legend{font-weight:800;font-size:1.35rem;margin-bottom:14px;padding:0}
 .offer{position:sticky;top:16px;background:var(--orange);border-radius:34px;overflow:hidden}
 .offer .phone{width:76%;margin:-5% auto -9%}
 .offer>div:last-child{background:var(--ink);color:#fff;padding:26px 28px 30px;position:relative}
-.offer .amt{font-size:4.4rem;line-height:1;letter-spacing:-.04em;margin:6px 0;color:var(--mint);font-stretch:85%}
+.offer .amt{font-size:4.4rem;line-height:1;letter-spacing:-.015em;margin:6px 0;color:var(--mint);font-stretch:85%}
 .offer .btn{background:var(--mint);color:var(--ink);width:100%;margin-top:18px}
 .offer .btn:hover{background:#fff}
 .road{height:12px;border-radius:6px;background:#563060;margin-top:20px;overflow:hidden}
@@ -154,7 +154,7 @@ td .btn{font-size:.95rem}
  .split,.quote,.broken .wrap{grid-template-columns:minmax(0,1fr)}
  .hero{display:flex;flex-direction:column;padding-inline:20px;min-height:0}
  .hero h1{display:block;order:0;padding-top:14px}
- .hero h1 span,.hero h1 span:last-child{display:block;max-width:none;text-align:left;padding:0;font-size:clamp(3.2rem,19vw,8rem);font-stretch:78%;white-space:nowrap}
+ .hero h1 span,.hero h1 span:last-child{display:block;max-width:none;text-align:left;padding:0;font-size:clamp(2.9rem,16.4vw,8rem);line-height:1;font-stretch:78%;white-space:nowrap}
  .hero .phone{order:1;width:min(112%,560px);align-self:center;margin:-15% 0 -9%}
  .picker{order:2;max-width:none;align-self:stretch;padding-bottom:0}
  .pay{order:3;max-width:none;align-self:stretch;text-align:left;padding:24px 0 44px}.pay .btn{width:100%}.pay p{display:none}
