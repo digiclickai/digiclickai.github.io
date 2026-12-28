@@ -131,7 +131,7 @@ const pinBox=$('#pins');let pinEls=[];
 const setPins=k=>{pinBox.textContent='';pinEls=(k==='ext'?[['home','Apartment'],['sky','Roof terrace'],['pool','Pool deck']].map(([t,l])=>({t,l,ext:1})):stops[k].pins.map(([u,v,l,t])=>({u,v,l,t}))).map(p=>{const b=document.createElement('button');b.className='pin';b.innerHTML='<i></i><span></span>';b.lastChild.textContent=p.l;b.onclick=()=>{stopTour();go(p.t,p)};pinBox.append(b);return{...p,b}})};
 const place=()=>{for(const p of pinEls){let x,y,ok=!busy;if(p.ext){const h=HS[Math.round(pos)]?.[p.t];if(!h){p.b.hidden=true;continue}const f=fit();x=f.x+h[0]*f.w;y=f.y+(1-h[1])*900*f.s}
  else{const a=(p.u-yaw)*2*Math.PI,e=(.5-p.v)*Math.PI,r=(.5-pit)*Math.PI;let dx=Math.cos(e)*Math.sin(a),dy=Math.sin(e),dz=Math.cos(e)*Math.cos(a);const y2=dy*Math.cos(r)-dz*Math.sin(r),z2=dz*Math.cos(r)+dy*Math.sin(r),[sx,sy]=span();ok&&=z2>.1;x=(dx/z2/sx+1)/2*W;y=(1-y2/z2/sy)/2*H}
- ok&&=x>14&&x<W-90&&y>70&&y<foot()-16;p.b.hidden=!ok;if(ok)p.b.style.transform=`translate(${x}px,${y-22}px)`}};
+ if(p.ext&&p.t==='pool'&&W>760&&W<1120)ok=false;ok&&=x>14&&x<W-90&&y>70&&y<foot()-16;p.b.hidden=!ok;if(ok)p.b.style.transform=`translate(${x}px,${y-22}px)`}};
 const draw=()=>{if(cur==='ext'){const n=near(pos);if(n>=0){const f=fit();cx.setTransform(dpr,0,0,dpr,0,0);cx.imageSmoothingQuality='high';cx.fillStyle='#07132a';cx.fillRect(0,0,W,H);cx.drawImage(frames[n],f.x,f.y,f.w,900*f.s)}}
  else if(gl&&tex[cur]){gl.viewport(0,0,pc.width,pc.height);gl.bindTexture(gl.TEXTURE_2D,tex[cur]);const s=span();gl.uniform2f(U.s,s[0],s[1]);gl.uniform2f(U.r,yaw,(.5-pit)*Math.PI);gl.drawArrays(gl.TRIANGLES,0,3)}place()};
 let hold=false,last=0;
