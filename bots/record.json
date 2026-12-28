@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-28T13:03+00:00",
+  "updated_utc": "2026-12-28T20:00+00:00",
   "edge": {
     "picks": 60,
     "graded": 44,
@@ -26,10 +26,10 @@
     "updated_utc": "2026-12-28T13:03+00:00"
   },
   "quant_ibkr": {
-    "trades": 20,
-    "wins": 7,
-    "avg_r": -0.607,
-    "avg_entry_slip_r": 0.017,
+    "trades": 23,
+    "wins": 8,
+    "avg_r": -0.565,
+    "avg_entry_slip_r": 0.026,
     "profit_factor": 0.15,
     "gate_trades": 60,
     "expected_r": 0.14,
@@ -173,14 +173,35 @@
         "symbol": "GBPUSD",
         "r": -0.76,
         "slip_r": 0.021
+      },
+      {
+        "date": "2026-12-28",
+        "session": "NY",
+        "symbol": "MNQ",
+        "r": 0.15,
+        "slip_r": 0.067
+      },
+      {
+        "date": "2026-12-28",
+        "session": "NY",
+        "symbol": "GBPUSD",
+        "r": -0.519,
+        "slip_r": 0.02
+      },
+      {
+        "date": "2026-12-28",
+        "session": "NY",
+        "symbol": "EURUSD",
+        "r": -0.486,
+        "slip_r": 0.01
       }
     ],
     "since": "2026-12-18",
-    "change_pct": -3.97,
+    "change_pct": -4.25,
     "target_pct": 10.0,
     "floor_pct": -10.0,
-    "last_session": "LDN 2026-12-28",
-    "updated_utc": "2026-12-28T13:00+00:00"
+    "last_session": "NY 2026-12-28",
+    "updated_utc": "2026-12-28T20:00+00:00"
   },
   "quant_ftmo": {
     "closed_today": 0,
