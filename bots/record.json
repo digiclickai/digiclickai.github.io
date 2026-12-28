@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-27T13:01+00:00",
+  "updated_utc": "2026-12-28T06:00+00:00",
   "edge": {
     "picks": 50,
     "graded": 37,
@@ -29,15 +29,144 @@
     "trades": 18,
     "wins": 6,
     "avg_r": -0.633,
+    "avg_entry_slip_r": null,
     "profit_factor": 0.16,
     "gate_trades": 60,
     "expected_r": 0.14,
+    "recent": [
+      {
+        "date": "2026-12-18",
+        "session": "NY",
+        "symbol": "EURUSD",
+        "r": -1.055,
+        "slip_r": null
+      },
+      {
+        "date": "2026-12-18",
+        "session": "NY",
+        "symbol": "MGC",
+        "r": -1.445,
+        "slip_r": null
+      },
+      {
+        "date": "2026-12-18",
+        "session": "NY",
+        "symbol": "MNQ",
+        "r": 1.042,
+        "slip_r": null
+      },
+      {
+        "date": "2026-12-21",
+        "session": "LDN",
+        "symbol": "GBPUSD",
+        "r": -1.216,
+        "slip_r": null
+      },
+      {
+        "date": "2026-12-21",
+        "session": "LDN",
+        "symbol": "EURUSD",
+        "r": -1.23,
+        "slip_r": null
+      },
+      {
+        "date": "2026-12-21",
+        "session": "NY",
+        "symbol": "MNQ",
+        "r": -0.389,
+        "slip_r": null
+      },
+      {
+        "date": "2026-12-21",
+        "session": "NY",
+        "symbol": "EURUSD",
+        "r": 0.154,
+        "slip_r": null
+      },
+      {
+        "date": "2026-12-21",
+        "session": "NY",
+        "symbol": "GBPUSD",
+        "r": 0.129,
+        "slip_r": null
+      },
+      {
+        "date": "2026-12-22",
+        "session": "LDN",
+        "symbol": "EURUSD",
+        "r": 0.041,
+        "slip_r": null
+      },
+      {
+        "date": "2026-12-22",
+        "session": "LDN",
+        "symbol": "GBPUSD",
+        "r": 0.722,
+        "slip_r": null
+      },
+      {
+        "date": "2026-12-22",
+        "session": "NY",
+        "symbol": "MNQ",
+        "r": -0.389,
+        "slip_r": null
+      },
+      {
+        "date": "2026-12-23",
+        "session": "LDN",
+        "symbol": "EURUSD",
+        "r": -1.566,
+        "slip_r": null
+      },
+      {
+        "date": "2026-12-23",
+        "session": "LDN",
+        "symbol": "GBPUSD",
+        "r": -1.477,
+        "slip_r": null
+      },
+      {
+        "date": "2026-12-23",
+        "session": "NY",
+        "symbol": "MNQ",
+        "r": 0.034,
+        "slip_r": null
+      },
+      {
+        "date": "2026-12-23",
+        "session": "NY",
+        "symbol": "GBPUSD",
+        "r": -1.071,
+        "slip_r": null
+      },
+      {
+        "date": "2026-12-23",
+        "session": "NY",
+        "symbol": "MGC",
+        "r": -1.357,
+        "slip_r": null
+      },
+      {
+        "date": "2026-12-24",
+        "session": "LDN",
+        "symbol": "EURUSD",
+        "r": -1.178,
+        "slip_r": null
+      },
+      {
+        "date": "2026-12-24",
+        "session": "LDN",
+        "symbol": "GBPUSD",
+        "r": -1.145,
+        "slip_r": null
+      }
+    ],
     "since": "2026-12-18",
     "change_pct": -3.73,
     "target_pct": 10.0,
     "floor_pct": -10.0,
-    "last_session": "LDN 2026-12-24",
-    "updated_utc": "2026-12-24T13:00+00:00"
+    "last_session": "TKY 2026-12-28",
+    "updated_utc": "2026-12-28T06:00+00:00"
   },
   "quant_ftmo": {
     "closed_today": 0,
