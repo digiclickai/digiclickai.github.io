@@ -10,13 +10,15 @@ const root = join(here, "../..");
 const out = join(here, "public");
 const WHOP = "https://digiclickai.whop.site/";
 const GITHUB = "https://digiclickai.github.io/";
+// Whop takes at most 50 MB a build, so its copy of the 3D cities loads their pictures from GitHub.
+const PICS = "cities/img/";
 // The bots write bots/record.json to GitHub, so the Whop page reads it from there.
 const SKIP = new Set(["sitemap.xml", "robots.txt", "bots/record.json"]);
 
 rmSync(out, { recursive: true, force: true });
 const files = execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" })
   .split("\0")
-  .filter((f) => f && !f.split("/").some((part) => part.startsWith(".")) && !SKIP.has(f));
+  .filter((f) => f && !f.split("/").some((part) => part.startsWith(".")) && !SKIP.has(f) && !f.startsWith(PICS));
 
 const once = (text, from, to, file) => {
   if (text.split(from).length !== 2) throw new Error(`${file}: expected exactly one "${from}"`);
@@ -38,6 +40,7 @@ for (const f of files) {
     s = s.replace(/<link rel="canonical"[^>]*>\s*/g, "");
     s = once(s, "</title>", `</title>\n<link rel="canonical" href="${WHOP + f.replace(/index\.html$/, "")}">`, f);
     if (f === "bots/index.html") s = once(s, "fetch('record.json'", `fetch('${GITHUB}bots/record.json'`, f);
+    if (f === "cities/index.html") s = once(s, "const PICS='img/'", `const PICS='${GITHUB}${PICS}'`, f);
     pages["/" + f] = s;
   }
   writeFileSync(join(out, f), s);
