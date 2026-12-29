@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Five cities in 3D: Dubai, Miami, Atlanta, Washington DC, Houston | DigiClick AI</title>
 <link rel="canonical" href="https://digiclickai.whop.site/cities/">
-<meta name="description" content="Stand by the Creek in Dubai, on the bay in Miami or under the towers in Houston. An interactive 3D explorer by DigiClick AI.">
+<meta name="description" content="Dubai, Miami, Atlanta, Washington DC and Houston, by day and by night. An interactive 3D explorer by DigiClick AI.">
 <meta property="og:title" content="Five cities in 3D: Dubai, Miami, Atlanta, Washington DC, Houston | DigiClick AI">
-<meta property="og:description" content="Stand by the Creek in Dubai, on the bay in Miami or under the towers in Houston. An interactive 3D explorer by DigiClick AI.">
+<meta property="og:description" content="Dubai, Miami, Atlanta, Washington DC and Houston, by day and by night. An interactive 3D explorer by DigiClick AI.">
 <meta property="og:image" content="https://digiclickai.github.io/work-cities.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -37,6 +37,9 @@ footer button{pointer-events:auto}
 #views{position:relative;display:flex;flex:none;max-width:100%;overflow-x:auto;scrollbar-width:none;gap:6px;padding:4px;border-radius:14px;background:rgba(7,19,42,.62);pointer-events:auto}
 #views:empty{display:none}#views button{min-height:44px;padding:0 16px;border-radius:10px;font-weight:500;color:var(--soft);white-space:nowrap}
 #views button:hover{color:#fff}#views [aria-pressed=true],#views [aria-pressed=true]:hover{background:#fff;color:var(--navy)}
+#time{position:fixed;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(7,19,42,.62)}
+#time button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 13px;border-radius:10px;font-weight:600;color:var(--soft)}#time svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#time button:hover{color:#fff}#time [aria-pressed=true],#time [aria-pressed=true]:hover{background:#fff;color:var(--navy)}
 nav{display:flex;align-items:center;gap:clamp(14px,3vw,48px);border-top:1px solid var(--line);margin-top:16px;padding-top:10px}
 .city{font-size:clamp(28px,3.7vw,56px);min-height:64px;color:rgba(255,255,255,.62);white-space:nowrap;position:relative;text-shadow:0 1px 14px rgba(7,19,42,.7);transition:color .25s}
 .city:hover,.city[aria-current=true]{color:#fff}
@@ -49,6 +52,7 @@ dialog h2{font-size:40px;padding-right:48px;text-wrap:balance}dialog p{margin:0;
 dialog :focus-visible{outline-color:var(--blue)}dialog .btn.ghost,dialog .btn.ghost:hover{background:#fff;color:#0b1730;box-shadow:inset 0 0 0 1px #8c9ab8}details{border-top:1px solid #d5deef;padding-top:14px;font-size:14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}details a{color:#1f58e6}.row{display:flex;gap:10px;flex-wrap:wrap}
 .x{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:10px;font-size:26px;line-height:1}.x:hover{background:#e9effc}
 @media(max-width:760px){
+#time{top:72px;left:var(--pad);transform:none}
 #cap{display:grid;gap:12px}#cap p{font-size:15px}#views button{flex:1 0 auto;padding:0 14px;font-size:15px}
 nav{flex-wrap:wrap;gap:0 clamp(14px,5vw,26px);margin-top:14px;padding-top:6px}.city{font-size:clamp(23px,7vw,32px);min-height:48px}.city::after{top:2px}
 #play{margin:2px 0 0 auto;padding:0 12px;font-size:15px}header .btn{padding:0 14px;font-size:15px}
@@ -58,6 +62,7 @@ nav{flex-wrap:wrap;gap:0 clamp(14px,5vw,26px);margin-top:14px;padding-top:6px}.c
 </style></head><body>
 <main id="stage" aria-label="City views. Drag, or use the arrow keys, to look around."><canvas id="c"></canvas><div id="shade"></div><div id="pins"></div></main>
 <header><a href="../" target="_top" style="color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center"><b>DigiClick AI</b></a><div><button class="btn ghost" id="about">About</button><a class="btn" href="../?plan=tour#contact" target="_top">Get a quote</a></div></header>
+<div id="time" role="group" aria-label="Time of day"><button data-t="d" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg>Day</button><button data-t="n" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.8 12.2A7.2 7.2 0 0 1 7.8 3.2a7.2 7.2 0 1 0 9 9z"/></svg>Night</button></div>
 <footer><div id="cap"><div aria-live="polite"><h1></h1><p></p></div><div id="views" role="group" aria-label="Views in this city"></div></div>
 <nav aria-label="Cities"><button class="btn ghost" id="play">Play the tour</button></nav></footer>
 <div id="load" role="progressbar" aria-label="Loading the city"></div>
@@ -70,22 +75,24 @@ nav{flex-wrap:wrap;gap:0 clamp(14px,5vw,26px);margin-top:14px;padding-top:6px}.c
 <details><summary>Model and material credits</summary><p>Streets, buildings and scenes: DigiClick AI. Some objects in them were made by other artists and adapted under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>: <a href="https://sketchfab.com/3d-models/5ef9b845aaf44203b6d04e2c677e444f" target="_blank" rel="noopener">Tesla 2018 Model 3</a> by Ameer Studio, <a href="https://sketchfab.com/3d-models/119c5e10733142b197aa53b86f6aeb04" target="_blank" rel="noopener">Mercedes E Class W212</a> by Peter_D, <a href="https://sketchfab.com/3d-models/f8024595e11c48119877c9c7cc554abc" target="_blank" rel="noopener">Jeep Grand Cherokee Trackhawk</a> by David_Holiday, <a href="https://sketchfab.com/3d-models/e0bb09118ab84fe0a0530bd0df2fd74a" target="_blank" rel="noopener">Range Rover Evoque</a> by minghauLoh, <a href="https://sketchfab.com/3d-models/21b2d277397049879e2756b63199ded8" target="_blank" rel="noopener">Toyota Auris wagon</a> by Lassi Kaukonen, <a href="https://sketchfab.com/3d-models/67c84e4d30ae42fda22c0a0c7526df26" target="_blank" rel="noopener">Small price car</a> by Oliv1e, <a href="https://sketchfab.com/3d-models/caf081828df84d7cbb07b4107991facc" target="_blank" rel="noopener">Oak Tree</a> by BazukaliKartal, <a href="https://sketchfab.com/3d-models/4a201fe7f1a548fa9a0b32388be75499" target="_blank" rel="noopener">Tree Sakura</a> by RosticOstafi, <a href="https://sketchfab.com/3d-models/d76f0654b92d4cf994b528555525219b" target="_blank" rel="noopener">Arabic Palmtree</a> by gelmi.com.br, <a href="https://sketchfab.com/3d-models/2b959f888db340259e0679839cd224e1" target="_blank" rel="noopener">Coconut Tree</a> by gelmi.com.br, <a href="https://sketchfab.com/3d-models/11acf710e6c149daa8d6fb8cdc5d087f" target="_blank" rel="noopener">Date Palm</a> by evolveduk, <a href="https://sketchfab.com/3d-models/0dd451f295d049cea20c17d3ffa87ee3" target="_blank" rel="noopener">Yacht</a> by Sergei, <a href="https://sketchfab.com/3d-models/09a9fc4a0061464fba1bc3ba76848869" target="_blank" rel="noopener">Small Yacht</a> by Miguelangelo Rosario, <a href="https://sketchfab.com/3d-models/14564c5ec6ee4f11a3ea8e213b981cb1" target="_blank" rel="noopener">2002 Grand Banks</a> by BoatUS Foundation, <a href="https://sketchfab.com/3d-models/bad8aa4988474919be8f48920dde7e3d" target="_blank" rel="noopener">NYC 80's Traffic Light</a> by evgenymur. Scanned materials, skies, shrubs and street furniture: <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> and <a href="https://ambientcg.com" target="_blank" rel="noopener">ambientCG</a> (CC0). No car maker is connected with this work.</p></details></div></dialog>
 <script>{
 const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,TAU=Math.PI*2;
-// at and sweep are positions across the 360 picture (0 to 1); pins are [across, down, label, view]
+// n marks views that also exist at night, q is their night caption; at and sweep are positions across the 360 picture (0 to 1); pins are [across, down, label, view]
 const V={
-'dxb-creek':{c:'Dubai',tab:'The Creek',p:'Wooden dhows, water taxis and wind-tower houses on the old waterfront.',at:[.37,.46],sweep:[.30,.66],pins:[[.70,.47,'Fly to Miami','mia-bay']]},
-'mia-bay':{c:'Miami',tab:'Bayfront',p:'A promenade on the bay, with yachts in front and condo towers behind.',at:[.56,.47],sweep:[.45,.86],pins:[[.745,.47,'Walk to the beach','mia-beach'],[.80,.385,'Step inside Ondela Tower','mia-home']]},
-'mia-beach':{c:'Miami',tab:'The beach',p:'A lifeguard hut, umbrellas on the sand and art deco hotels in neon.',at:[.572,.46],sweep:[.40,.80],pins:[[.70,.49,'Back to the bay','mia-bay']]},
+'dxb-creek':{c:'Dubai',tab:'The Creek',p:'Wooden dhows, water taxis and wind-tower houses on the old waterfront.',at:[.37,.46],sweep:[.30,.66],n:1,pins:[[.70,.47,'Walk to Downtown','dxb-downtown']]},
+'dxb-downtown':{c:'Dubai',tab:'Downtown',p:'A promenade on the fountain lake, facing arcades and towers we designed.',at:[.53,.435],sweep:[.40,.66],n:1,pins:[]},
+'mia-bay':{c:'Miami',tab:'Bayfront',p:'A promenade on the bay, with yachts in front and condo towers behind.',at:[.56,.47],sweep:[.45,.86],n:1,pins:[[.745,.47,'Walk to the beach','mia-beach'],[.80,.385,'Step inside Ondela Tower','mia-home']]},
+'mia-beach':{c:'Miami',tab:'The beach',p:'A lifeguard hut, umbrellas on the sand and art deco hotels in neon.',at:[.572,.46],sweep:[.40,.80],n:1,pins:[[.70,.49,'Back to the bay','mia-bay']]},
 'mia-home':{c:'Miami',tab:'Ondela home',p:'Living, dining and kitchen on floor 24, with glass on two sides.',link:['../ondela/','Turn the whole tower'],at:[.56,.55],sweep:[.27,.66],pins:[[.42,.565,'Down to the pool deck','mia-pool']]},
 'mia-roof':{c:'Miami',tab:'Ondela roof',p:'A pool that faces the sunset, on top of the tower.',link:['../ondela/','Turn the whole tower'],at:[.58,.53],sweep:[.30,.74],pins:[[.93,.47,'Down to the apartment','mia-home'],[.37,.535,'Down to the pool deck','mia-pool']]},
 'mia-pool':{c:'Miami',tab:'Ondela pool',p:'Two pools, palms and a fire table on the podium roof.',link:['../ondela/','Turn the whole tower'],at:[.29,.53],sweep:[.20,.62],pins:[[.715,.30,'Up to the apartment','mia-home']]},
-'atl-street':{c:'Atlanta',tab:'Midtown street',p:'Brick and glass, lit shopfronts, and trees over the sidewalk.',at:[0,.45],sweep:[-.14,.10],pins:[[.085,.49,'Walk to the park','atl-park']]},
-'atl-park':{c:'Atlanta',tab:'Park lake',p:'The skyline from the dock, with the first orange leaves of fall.',at:[.55,.47],sweep:[.40,.66],pins:[[.625,.485,'Back to the street','atl-street']]},
-'dc-mall':{c:'Washington DC',tab:'Reflecting pool',p:'Cherry trees in bloom at sunrise, on both sides of the water.',at:[.5,.48],sweep:[.40,.60],pins:[[.585,.488,'Walk to the avenue','dc-avenue']]},
-'dc-avenue':{c:'Washington DC',tab:'The avenue',p:'Cherry trees down the middle and the dome at the end of the road.',at:[.5,.46],sweep:[.40,.60],pins:[[.345,.47,'Back to the pool','dc-mall']]},
-'hou-street':{c:'Houston',tab:'Downtown street',p:'Light rail running between the towers, with oaks over the sidewalk.',at:[0,.45],sweep:[-.10,.12],pins:[[.085,.49,'Walk to the bayou','hou-bayou']]},
-'hou-bayou':{c:'Houston',tab:'The bayou',p:'The skyline from the path by the water, late in the afternoon.',at:[.5,.45],sweep:[.36,.60],pins:[[.545,.485,'Back to downtown','hou-street']]}};
+'atl-street':{c:'Atlanta',tab:'Midtown street',p:'Brick and glass, lit shopfronts, and trees over the sidewalk.',at:[0,.45],sweep:[-.14,.10],n:1,pins:[[.085,.49,'Walk to the park','atl-park']]},
+'atl-park':{c:'Atlanta',tab:'Park lake',p:'The skyline from the dock, with the first orange leaves of fall.',q:'The skyline from the dock, with lights strung around the pavilion.',at:[.55,.47],sweep:[.40,.66],n:1,pins:[[.625,.485,'Back to the street','atl-street']]},
+'dc-mall':{c:'Washington DC',tab:'Reflecting pool',p:'Cherry trees in bloom at sunrise, on both sides of the water.',q:'The monument lit from below and doubled in still water.',at:[.5,.48],sweep:[.40,.60],n:1,pins:[[.585,.488,'Walk to the avenue','dc-avenue']]},
+'dc-avenue':{c:'Washington DC',tab:'The avenue',p:'Cherry trees down the middle and the dome at the end of the road.',at:[.5,.46],sweep:[.40,.60],n:1,pins:[[.345,.47,'Back to the pool','dc-mall']]},
+'hou-street':{c:'Houston',tab:'Downtown street',p:'Light rail running between the towers, with oaks over the sidewalk.',at:[0,.45],sweep:[-.10,.12],n:1,pins:[[.085,.49,'Walk to the bayou','hou-bayou']]},
+'hou-bayou':{c:'Houston',tab:'The bayou',p:'The skyline from the path by the water, late in the afternoon.',q:'Lamps along the path, and the skyline broken up in the water.',at:[.5,.45],sweep:[.36,.60],n:1,pins:[[.545,.485,'Back to downtown','hou-street']]}};
 const keys=Object.keys(V),cities=[...new Set(keys.map(k=>V[k].c))],first=c=>keys.find(k=>V[k].c===c);
-let cur=null,nxt=null,mix=0,yaw=.5,yaw2=.5,pit=.47,fov=1,vy=0,vp=0,busy=false,play=null,dirty=true,W=0,H=0,dpr=1,hold=false;
+let night=/night/.test(location.hash),turn=null,cur=null,ct=null,nt=null,mix=0,yaw=.5,yaw2=.5,pit=.47,fov=1,vy=0,vp=0,busy=false,play=null,dirty=true,W=0,H=0,dpr=1,hold=false;
+const id=k=>k+(night&&V[k].n?'-n':'');
 const stage=$('#stage'),cv=$('#c'),gl=cv.getContext('webgl',{antialias:false,alpha:false}),tex={},lvl={};let U=null;
 if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();
 gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 q;void main(){q=a;gl_Position=vec4(a,0.,1.);}'));
@@ -96,31 +103,37 @@ const upload=(k,i,l)=>{if(!i||lvl[k]>=l)return;if(!gl){tex[k]=i.src;lvl[k]=l;dir
  const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,s);for(const[p,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,p,v);if(tex[k])gl.deleteTexture(tex[k]);tex[k]=t;lvl[k]=l;dirty=true};
 // a small copy of each view loads first, the sharp one replaces it
 const S={},B={},small=k=>S[k]??=img(`img/${k}-s.webp`).then(i=>upload(k,i,1)),big=k=>B[k]??=img(`img/${k}${Math.min(screen.width,screen.height)<=760?'-m':''}.jpg`).then(i=>{upload(k,i,2);bar()});
-const bar=()=>{const l=keys.filter(k=>V[k].c===V[cur].c),n=l.filter(k=>lvl[k]===2).length;$('#load').style.width=n/l.length*100+'%';$('#load').style.opacity=n===l.length?0:1};
-// only the city on screen and the one before it stay sharp in memory
-let past=[];const trim=()=>{const c=V[cur].c;past=[c,...past.filter(x=>x!==c)].slice(0,2);for(const k of keys)if(lvl[k]===2&&!past.includes(V[k].c)){lvl[k]=0;delete S[k];delete B[k];small(k)}};
+const bar=()=>{const l=keys.filter(k=>V[k].c===V[cur].c),n=l.filter(k=>lvl[id(k)]===2).length;$('#load').style.width=n/l.length*100+'%';$('#load').style.opacity=n===l.length?0:1};
+// only the city on screen and the one before it (or the same city at the other time of day) stay sharp in memory
+let past=[];const trim=()=>{const c=V[cur].c+night;past=[c,...past.filter(x=>x!==c)].slice(0,2);for(const t in lvl)if(lvl[t]===2&&t!==ct&&!past.some(x=>{const v=V[t.replace('-n','')];return v.n?x===v.c+t.endsWith('-n'):x.startsWith(v.c)})){lvl[t]=0;delete S[t];delete B[t];small(t)}};
+const city=()=>Promise.all(keys.filter(k=>V[k].c===V[cur].c).map(k=>big(id(k))));
 const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=stage.clientWidth;H=stage.clientHeight;cv.width=W*dpr;cv.height=H*dpr;dirty=true};new ResizeObserver(size).observe(stage);size();
 const span=()=>{const a=W/H,t=Math.tan((a<1?1.28:1.1)*fov/2);return a<1?[t*a,t]:[Math.tan(1.5*fov/2),Math.tan(1.5*fov/2)/a]};
 let pins=[];const setPins=()=>{$('#pins').textContent='';pins=V[cur].pins.map(([u,v,l,t])=>{const b=document.createElement('button');b.className='pin';b.innerHTML='<i></i><span></span>';b.lastChild.textContent=l;b.onclick=()=>{stop();go(t)};$('#pins').append(b);return{u,v,b}})};
 // without WebGL the same picture is shown flat and still turns
 const flat=()=>{const w=Math.max(W*3.6,H*3.1);return[w,w/2]};
-const place=()=>{const top=$('footer').getBoundingClientRect().top;for(const p of pins){const a=(p.u-yaw)*TAU,e=(.5-p.v)*Math.PI,r=(.5-pit)*Math.PI,dy=Math.sin(e),dz=Math.cos(e)*Math.cos(a),y2=dy*Math.cos(r)-dz*Math.sin(r),z2=dz*Math.cos(r)+dy*Math.sin(r),[sx,sy]=span(),[fw,fh]=flat(),d=((p.u-yaw)%1+1.5)%1-.5,x=gl?(Math.cos(e)*Math.sin(a)/z2/sx+1)/2*W:W/2+d*fw,y=gl?(1-y2/z2/sy)/2*H:H/2+(p.v-pit)*fh,ok=!busy&&z2>.1&&x>24&&x<W-p.b.offsetWidth+10&&y>90&&y<top-24;p.b.style.visibility=ok?'':'hidden';if(ok)p.b.style.transform=`translate(${x}px,${y-22}px)`}};
-const draw=()=>{if(gl&&tex[cur]){gl.viewport(0,0,cv.width,cv.height);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex[cur]);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex[nxt]||tex[cur]);const s=span();gl.uniform2f(U.s,s[0],s[1]);gl.uniform4f(U.r,yaw,(.5-pit)*Math.PI,yaw2,mix);gl.drawArrays(gl.TRIANGLES,0,3)}else if(!gl&&tex[cur]){const[w,h]=flat();stage.style.background=`url("${tex[cur]}") ${W/2-(yaw%1)*w}px ${clamp(H/2-pit*h,H-h,0)}px/${w}px ${h}px repeat-x`}place()};
+const place=()=>{const top=$('footer').getBoundingClientRect().top;for(const p of pins){const a=(p.u-yaw)*TAU,e=(.5-p.v)*Math.PI,r=(.5-pit)*Math.PI,dy=Math.sin(e),dz=Math.cos(e)*Math.cos(a),y2=dy*Math.cos(r)-dz*Math.sin(r),z2=dz*Math.cos(r)+dy*Math.sin(r),[sx,sy]=span(),[fw,fh]=flat(),d=((p.u-yaw)%1+1.5)%1-.5,x=gl?(Math.cos(e)*Math.sin(a)/z2/sx+1)/2*W:W/2+d*fw,y=gl?(1-y2/z2/sy)/2*H:H/2+(p.v-pit)*fh,ok=!busy&&z2>.1&&x>24&&x<W-p.b.offsetWidth+10&&y>(W<761?136:90)&&y<top-24;p.b.style.visibility=ok?'':'hidden';if(ok)p.b.style.transform=`translate(${x}px,${y-22}px)`}};
+const draw=()=>{if(turn)yaw2=yaw;if(gl&&tex[ct]){gl.viewport(0,0,cv.width,cv.height);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex[ct]);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex[nt]||tex[ct]);const s=span();gl.uniform2f(U.s,s[0],s[1]);gl.uniform4f(U.r,yaw,(.5-pit)*Math.PI,yaw2,mix);gl.drawArrays(gl.TRIANGLES,0,3)}else if(!gl&&tex[ct]){const[w,h]=flat();stage.style.background=`url("${tex[ct]}") ${W/2-(yaw%1)*w}px ${clamp(H/2-pit*h,H-h,0)}px/${w}px ${h}px repeat-x`}place()};
 let last=0;const loop=t=>{const dt=Math.min(50,t-last)/16.7;last=t;
  if(!hold&&Math.abs(vy)+Math.abs(vp)>1e-5){yaw+=vy*dt;pit=clamp(pit+vp*dt,.12,.72);const k=Math.pow(.93,dt);vy*=k;vp*=k;dirty=true}
- if(play&&!busy){const q=clamp((t-play.t0)/9000,0,1),s=V[cur].sweep;if(q>0&&!calm){yaw=s[0]+(s[1]-s[0])*(1-Math.cos(q*Math.PI))/2;dirty=true}const l=keys.filter(k=>V[k].c===V[cur].c),i=l.indexOf(cur);$('.city[aria-current=true]')?.style.setProperty('--q',(i+Math.max(q,0))/l.length);if(q>=1)step()}
+ if(play&&!busy){const q=clamp((t-play.t0)/9000,0,1),s=V[cur].sweep;if(q>0&&!calm){yaw=s[0]+(s[1]-s[0])*(1-Math.cos(q*Math.PI))/2;dirty=true}const l=keys.filter(k=>V[k].c===V[cur].c),i=l.indexOf(cur);if(q>.45&&!play.f&&V[cur].n){play.f=1;light(!night,1800)}$('.city[aria-current=true]')?.style.setProperty('--q',(i+Math.max(q,0))/l.length);if(q>=1)step()}
  if(dirty){dirty=false;draw()}requestAnimationFrame(loop)};
 const nav=$('nav');for(const c of cities){const b=document.createElement('button');b.className='city';b.textContent=c;b.dataset.c=c;b.onclick=()=>{stop();if(V[cur].c!==c)go(first(c))};nav.insertBefore(b,$('#play'))}
-const label=k=>{const s=V[k];$('#cap h1').textContent=s.tab;$('#cap p').textContent=s.p;if(s.link){const a=document.createElement('a');a.href=s.link[0];a.target='_top';a.textContent=s.link[1];$('#cap p').append(' ',a)}nav.querySelectorAll('.city').forEach(b=>b.setAttribute('aria-current',b.dataset.c===s.c));const l=keys.filter(j=>V[j].c===s.c);$('#views').innerHTML=(l.length>1?l:[]).map(j=>`<button data-k="${j}" aria-pressed="${j===k}">${V[j].tab}</button>`).join('');const b=$('#views [aria-pressed=true]');if(b)$('#views').scrollLeft=b.offsetLeft-($('#views').clientWidth-b.offsetWidth)/2};
+const label=k=>{const s=V[k];$('#cap h1').textContent=s.tab;$('#cap p').textContent=night&&s.q||s.p;$('#time').style.visibility=s.n?'':'hidden';for(const b of $('#time').children)b.setAttribute('aria-pressed',(b.dataset.t==='n')===night);if(s.link){const a=document.createElement('a');a.href=s.link[0];a.target='_top';a.textContent=s.link[1];$('#cap p').append(' ',a)}nav.querySelectorAll('.city').forEach(b=>b.setAttribute('aria-current',b.dataset.c===s.c));const l=keys.filter(j=>V[j].c===s.c);$('#views').innerHTML=(l.length>1?l:[]).map(j=>`<button data-k="${j}" aria-pressed="${j===k}">${V[j].tab}</button>`).join('');const b=$('#views [aria-pressed=true]');if(b)$('#views').scrollLeft=b.offsetLeft-($('#views').clientWidth-b.offsetWidth)/2};
 $('#views').onclick=e=>{const k=e.target.dataset.k;if(k){stop();go(k);$(`#views [data-k="${k}"]`)?.focus({preventScroll:true})}};
 const anim=(ms,f)=>new Promise(r=>{const t0=performance.now();const s=()=>{const q=calm?1:clamp((performance.now()-t0)/ms,0,1);f(q);dirty=true;q<1?requestAnimationFrame(s):r()};s()});
 // between cities the camera looks up, the sky changes, and it comes down somewhere else
-async function go(k){if(busy||k===cur)return;busy=true;vy=vp=0;const up=V[k].c!==V[cur].c;await small(k);if(!tex[k]){busy=false;$('#cap p').textContent='That view didn’t load. Check your connection and try again.';return}
- big(k);label(k);nxt=k;const p0=pit,y0=yaw,y1=play?V[k].sweep[0]:V[k].at[0],p1=V[k].at[1];
- if(up){await anim(1000,q=>{const e=ease(q);pit=p0+(.14-p0)*e;yaw=y0+.04*e;yaw2=y1-.04+.04*e;mix=clamp((q-.55)/.45,0,1)});cur=k;mix=0;yaw=y1;nxt=null;await anim(1100,q=>{pit=.14+(p1-.14)*ease(q)})}
- else{await anim(700,q=>{const e=ease(q);fov=1-.22*e;yaw2=y1;mix=clamp((q-.35)/.65,0,1);pit=p0+(p1-p0)*e});cur=k;mix=0;yaw=y1;nxt=null;await anim(600,q=>{fov=.78+.22*(1-Math.pow(1-q,3))})}
- setPins();busy=false;dirty=true;keys.filter(j=>V[j].c===V[k].c).forEach(big);trim();bar()}
-async function step(){play.t0=1e12;const i=keys.indexOf(cur);if(i===keys.length-1){stop();return go(keys[0])}await go(keys[i+1]);if(play)play.t0=performance.now()}
+async function go(k){if(busy||k===cur)return;busy=true;vy=vp=0;await turn;const up=V[k].c!==V[cur].c,t=id(k);await small(t);if(!tex[t]){busy=false;$('#cap p').textContent='That view didn’t load. Check your connection and try again.';return}
+ big(t);label(k);nt=t;const p0=pit,y0=yaw,y1=play?V[k].sweep[0]:V[k].at[0],p1=V[k].at[1],land=()=>{cur=k;ct=t;mix=0;yaw=y1;nt=null};
+ if(up){await anim(1000,q=>{const e=ease(q);pit=p0+(.14-p0)*e;yaw=y0+.04*e;yaw2=y1-.04+.04*e;mix=clamp((q-.55)/.45,0,1)});land();await anim(1100,q=>{pit=.14+(p1-.14)*ease(q)})}
+ else{await anim(700,q=>{const e=ease(q);fov=1-.22*e;yaw2=y1;mix=clamp((q-.35)/.65,0,1);pit=p0+(p1-p0)*e});land();await anim(600,q=>{fov=.78+.22*(1-Math.pow(1-q,3))})}
+ setPins();busy=false;dirty=true;city();trim();bar()}
+// day to night in place: the same spot fades from one light to the other while you keep looking around
+async function light(on,ms=1100){if(busy||turn||on===night)return;night=on;label(cur);const t=id(cur);let done;turn=new Promise(r=>done=r);await small(t);
+ if(tex[t]){big(t);nt=t;await anim(ms,q=>{mix=ease(q)});ct=t;mix=0;nt=null}else{night=!on;label(cur)}
+ turn=null;done();dirty=true;city();trim();bar();keys.forEach(k=>small(id(k)))}
+$('#time').onclick=e=>{const t=e.target.closest('button')?.dataset.t;if(t){stop();light(t==='n')}};
+async function step(){play.t0=1e12;const i=keys.indexOf(cur);if(i===keys.length-1){stop();return go(keys[0])}await go(keys[i+1]);if(play){play.t0=performance.now();play.f=0}}
 function stop(){if(!play)return;play=null;$('#play').textContent='Play the tour';nav.querySelectorAll('.city').forEach(b=>b.style.removeProperty('--q'))}
 $('#play').onclick=async()=>{if(play)return stop();if(busy)return;play={t0:1e12};$('#play').textContent='Stop the tour';if(cur!==keys[0])await go(keys[0]);if(play)play.t0=performance.now()};
 let px=0,py=0;
@@ -129,7 +142,7 @@ stage.addEventListener('pointermove',e=>{if(!hold||busy)return;const s=span();vy
 for(const n of['pointerup','pointercancel'])stage.addEventListener(n,()=>{hold=false;stage.classList.remove('drag')});
 addEventListener('keydown',e=>{if($('dialog[open]'))return;const d={ArrowLeft:-1,ArrowRight:1}[e.key],u={ArrowUp:-1,ArrowDown:1}[e.key];if(!d&&!u||busy)return;e.preventDefault();stop();if(d)vy=d*.0022;else vp=u*.003});
 const dlg=$('#d');$('#about').onclick=()=>{stop();dlg.showModal()};dlg.querySelector('.x').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
-(async()=>{cur=keys[0];[yaw,pit]=V[cur].at;label(cur);
-await small(cur);setPins();requestAnimationFrame(loop);await big(cur);await Promise.all(keys.filter(k=>V[k].c===V[cur].c).map(big));past=[V[cur].c];keys.forEach(small)})();
+(async()=>{const h=location.hash.slice(1).split('/')[0];cur=V[h]?h:keys[0];ct=id(cur);[yaw,pit]=V[cur].at;label(cur);
+await small(ct);if(!tex[ct]&&night){night=false;ct=id(cur);label(cur);await small(ct)}setPins();requestAnimationFrame(loop);await big(ct);await city();past=[V[cur].c+night];keys.forEach(k=>small(id(k)))})();
 }</script>
 </body></html>
