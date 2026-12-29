@@ -78,7 +78,8 @@ const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:re
 // n marks views that also exist at night, q is their night caption; at and sweep are positions across the 360 picture (0 to 1); pins are [across, down, label, view]
 const V={
 'dxb-creek':{c:'Dubai',tab:'The Creek',p:'Wooden dhows, water taxis and wind-tower houses on the old waterfront.',at:[.37,.46],sweep:[.30,.66],n:1,pins:[[.70,.47,'Walk to Downtown','dxb-downtown']]},
-'dxb-downtown':{c:'Dubai',tab:'Downtown',p:'A promenade on the fountain lake, facing arcades and towers we designed.',at:[.53,.435],sweep:[.40,.66],n:1,pins:[]},
+'dxb-downtown':{c:'Dubai',tab:'Downtown',p:'A promenade on the fountain lake, facing arcades and towers we designed.',at:[.53,.435],sweep:[.40,.66],n:1,pins:[[.745,.49,'Go up to the apartment','dxb-apt']]},
+'dxb-apt':{c:'Dubai',tab:'Apartment',p:'A living room and kitchen on floor 27, facing the Downtown towers.',at:[.585,.51],sweep:[.46,.76],n:1,pins:[[.475,.555,'Down to the lake','dxb-downtown']]},
 'mia-bay':{c:'Miami',tab:'Bayfront',p:'A promenade on the bay, with yachts in front and condo towers behind.',at:[.56,.47],sweep:[.45,.86],n:1,pins:[[.745,.47,'Walk to the beach','mia-beach'],[.80,.385,'Step inside Ondela Tower','mia-home']]},
 'mia-beach':{c:'Miami',tab:'The beach',p:'A lifeguard hut, umbrellas on the sand and art deco hotels in neon.',at:[.572,.46],sweep:[.40,.80],n:1,pins:[[.70,.49,'Back to the bay','mia-bay']]},
 'mia-home':{c:'Miami',tab:'Ondela home',p:'Living, dining and kitchen on floor 24, with glass on two sides.',link:['../ondela/','Turn the whole tower'],at:[.56,.55],sweep:[.27,.66],pins:[[.42,.565,'Down to the pool deck','mia-pool']]},
@@ -87,7 +88,8 @@ const V={
 'atl-street':{c:'Atlanta',tab:'Midtown street',p:'Brick and glass, lit shopfronts, and trees over the sidewalk.',at:[0,.45],sweep:[-.14,.10],n:1,pins:[[.085,.49,'Walk to the park','atl-park']]},
 'atl-park':{c:'Atlanta',tab:'Park lake',p:'The skyline from the dock, with the first orange leaves of fall.',q:'The skyline from the dock, with lights strung around the pavilion.',at:[.55,.47],sweep:[.40,.66],n:1,pins:[[.625,.485,'Back to the street','atl-street']]},
 'dc-mall':{c:'Washington DC',tab:'Reflecting pool',p:'Cherry trees in bloom at sunrise, on both sides of the water.',q:'The monument lit from below and doubled in still water.',at:[.5,.48],sweep:[.40,.60],n:1,pins:[[.585,.488,'Walk to the avenue','dc-avenue']]},
-'dc-avenue':{c:'Washington DC',tab:'The avenue',p:'Cherry trees down the middle and the dome at the end of the road.',at:[.5,.46],sweep:[.40,.60],n:1,pins:[[.345,.47,'Back to the pool','dc-mall']]},
+'dc-avenue':{c:'Washington DC',tab:'The avenue',p:'Cherry trees down the middle and the dome at the end of the road.',at:[.5,.46],sweep:[.40,.60],n:1,pins:[[.345,.47,'Back to the pool','dc-mall'],[.40,.40,'Go up to the apartment','dc-apt']]},
+'dc-apt':{c:'Washington DC',tab:'Apartment',p:'A top-floor home with the dome in the living room window.',at:[.545,.505],sweep:[.45,.76],n:1,pins:[[.475,.555,'Down to the avenue','dc-avenue']]},
 'hou-street':{c:'Houston',tab:'Downtown street',p:'Light rail running between the towers, with oaks over the sidewalk.',at:[0,.45],sweep:[-.10,.12],n:1,pins:[[.085,.49,'Walk to the bayou','hou-bayou']]},
 'hou-bayou':{c:'Houston',tab:'The bayou',p:'The skyline from the path by the water, late in the afternoon.',q:'Lamps along the path, and the skyline broken up in the water.',at:[.5,.45],sweep:[.36,.60],n:1,pins:[[.545,.485,'Back to downtown','hou-street']]}};
 const keys=Object.keys(V),cities=[...new Set(keys.map(k=>V[k].c))],first=c=>keys.find(k=>V[k].c===c);
