@@ -1,14 +1,14 @@
 {
-  "updated_utc": "2026-12-30T13:00+00:00",
+  "updated_utc": "2026-12-30T13:03+00:00",
   "edge": {
-    "picks": 63,
-    "graded": 46,
-    "wins": 18,
-    "losses": 28,
-    "units": 1.53,
-    "roi_per_pick": 0.0333,
-    "clv_mean": 0.01,
-    "clv_t": 0.52,
+    "picks": 69,
+    "graded": 51,
+    "wins": 20,
+    "losses": 31,
+    "units": 3.83,
+    "roi_per_pick": 0.0751,
+    "clv_mean": 0.0078,
+    "clv_t": 0.43,
     "gate_picks": 300,
     "gate_t": 2.0,
     "kalshi_lane": {
@@ -18,12 +18,12 @@
       "losses": 3,
       "units": -3.0,
       "roi_per_pick": -1.0,
-      "clv_mean": -0.0721,
-      "clv_t": -0.92,
+      "clv_mean": -0.1058,
+      "clv_t": -0.97,
       "gate_picks": 300,
       "gate_t": 2.0
     },
-    "updated_utc": "2026-12-29T13:01+00:00"
+    "updated_utc": "2026-12-30T13:03+00:00"
   },
   "quant_ibkr": {
     "trades": 25,
