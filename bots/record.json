@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T13:01+00:00",
+  "updated_utc": "2026-12-30T06:00+00:00",
   "edge": {
     "picks": 63,
     "graded": 46,
@@ -200,8 +200,8 @@
     "change_pct": -4.25,
     "target_pct": 10.0,
     "floor_pct": -10.0,
-    "last_session": "NY 2026-12-28",
-    "updated_utc": "2026-12-28T20:00+00:00"
+    "last_session": "TKY 2026-12-30",
+    "updated_utc": "2026-12-30T06:00+00:00"
   },
   "quant_ftmo": {
     "closed_today": 0,
