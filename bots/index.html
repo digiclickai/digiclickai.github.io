@@ -87,13 +87,6 @@
     <dl><dt>Target / floor</dt><dd>+10% / −10%</dd><dt>Completed trades</dt><dd data-k="trades">—</dd><dt>Avg result per trade</dt><dd data-k="avgr">—</dd><dt>Last session</dt><dd data-k="last">—</dd></dl>
     <div class="bar"><i data-k="bar"></i></div><div class="gate" data-k="gate">—</div>
    </div>
-   <div class="rcard reveal d2" id="c-ftmo">
-    <span class="kind">DigiClick Quant · Prop trial</span>
-    <div class="big" data-k="chg">—</div>
-    <p class="rmeta">vs the $100,000 starting balance</p>
-    <dl><dt>Equity</dt><dd data-k="eq">—</dd><dt>Target / floor</dt><dd>+10% / −10%</dd><dt>Last day</dt><dd data-k="day">—</dd></dl>
-    <div class="bar"><i data-k="bar"></i></div><div class="gate" data-k="gate">Progress toward the +10% target</div>
-   </div>
   </div>
   <p class="upd reveal" id="upd">Loading the latest record…</p>
  </div>
@@ -105,7 +98,7 @@
   <h2 class="reveal">Built like software, scored like an investment</h2>
   <div class="bots2" style="margin-top:28px">
    <div class="bot reveal"><h3>DigiClick Edge (sports)</h3><p>Compares prices at Virginia-licensed sportsbooks with the prediction-market price on Kalshi. When a book pays more than the market says a result is worth, the pick is posted before the game.</p><p>Every pick is graded two ways: win or loss, and whether it beat the closing price, which is the best early sign of a real edge.</p><p style="margin:0"><b>Gate before anything is sold:</b> 300+ picks with a statistically clear edge.</p></div>
-   <div class="bot reveal d1"><h3>DigiClick Quant (trading)</h3><p>Opening-range-breakout bots that trade Nasdaq and gold futures in the Asia, London and New York sessions, with a fixed stop and target on every trade.</p><p>Right now they trade practice money only: an Interactive Brokers paper account and an FTMO free trial, scored against the same +10% / −10% rules a funded challenge uses.</p><p style="margin:0"><b>Gate before real money:</b> 60+ trades that match the backtest.</p></div>
+   <div class="bot reveal d1"><h3>DigiClick Quant (trading)</h3><p>Opening-range-breakout bots that trade Nasdaq and gold futures in the Asia, London and New York sessions, with a fixed stop and target on every trade.</p><p>Right now they trade practice money only, in an Interactive Brokers paper account, scored against the same +10% / −10% rules a funded challenge uses.</p><p style="margin:0"><b>Gate before real money:</b> 60+ trades that match the backtest.</p></div>
   </div>
   <div class="rules">
    <div class="value reveal"><b>Nothing deleted</b><span>Wins and losses stay up for good.</span></div>
@@ -171,11 +164,6 @@
    set('c-ibkr','since',q.since||'—');set('c-ibkr','trades',q.trades==null?'Counting':q.trades);
    set('c-ibkr','avgr',q.avg_r==null?'—':(q.avg_r>0?'+':'')+q.avg_r.toFixed(2)+' R');set('c-ibkr','last',q.last_session||'—');
    var n=q.trades||0;bar('c-ibkr',n/q.gate_trades);set('c-ibkr','gate',(q.trades==null?'Trade count':n+' of '+q.gate_trades+' trades')+' toward the gate');}
-  var f=R.quant_ftmo;if(f){
-   var c2=set('c-ftmo','chg',pct(f.change_pct));tone(c2,f.change_pct);
-   set('c-ftmo','eq','$'+f.equity.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}));
-   set('c-ftmo','day',(f.closed_today||0)+' trades, '+(f.pnl_today>=0?'+$':'−$')+Math.abs(f.pnl_today).toFixed(2));
-   bar('c-ftmo',Math.max(0,f.change_pct)/f.target_pct);}
   document.getElementById('upd').textContent='Last updated '+when(R.updated_utc)+' (your time). Full live feed on Discord.';
  }).catch(function(){document.getElementById('upd').innerHTML='Couldn\'t load the record right now. The live feed is always on <a href="https://discord.gg/73qBbT6CNS">Discord</a>.'});
 
