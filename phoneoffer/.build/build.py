@@ -12,9 +12,11 @@ e = lambda s: html.escape(str(s), quote=True)
 key = lambda fn: hashlib.md5(fn.encode()).hexdigest()[:10]
 def img(fn): return "img/" + key(fn) + ".webp"
 MODELS = [dict(id=i, name=n, brand=b, group=g, file=f, img=img(f), sizes=s) for i, n, b, g, f, s in P]
+MODELS = [m for m in MODELS if m["group"] in ("iphone", "samsung")]
 BYID = {m["id"]: m for m in MODELS}
 CATS = [dict(id=i, name=n, file=f, img=img(f)) for i, n, f in CAT]
-CATD = {c["id"]: c for c in CATS}
+CATS = []
+CATD = {"iph": dict(id="iph", name="iPhone", img=BYID["iphone-17-pro"]["img"]), "sam": dict(id="sam", name="Samsung Galaxy", img=BYID["galaxy-s26"]["img"])}
 pages = 0
 
 # ---------------- icons ----------------
@@ -52,16 +54,12 @@ SOC = {
 }
 LOGO = '<a class="logo" href="' + B + 'index.html" aria-label="PhoneOffer home"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/><path d="m9.5 10 2 2 3.5-3.5"/></svg></span><span>Phone<b>Offer</b></span></a>'
 
-SELL_LINKS = [("sell/phone.html", "Phones", "phone"), ("sell/tablet.html", "Tablets", "tablet"), ("sell/laptop.html", "Laptops", "laptop"),
-  ("sell/desktop.html", "Desktops", "desktop"), ("sell/wearables.html", "Wearables", "wearables"), ("sell/console.html", "Game consoles", "console"),
-  ("sell/components.html", "Computer parts", "components"), ("sell/camera.html", "Cameras", "camera"), ("sell/audio.html", "Home and audio", "audio"),
-  ("sell/drone.html", "Drones", "drone"), ("sell/vr.html", "VR headsets", "vr"), ("sell/monitor.html", "Monitors", "monitor")]
-BUY_CATS = [("iphone", "iPhone", "iphone-17-pro"), ("samsung", "Samsung", "galaxy-s25-ultra"), ("ipad", "iPad", "ipad-air-m3"), ("mac", "Mac", "macbook-air"), ("watch", "Apple Watch", "apple-watch-series")]
+SELL_LINKS = [("sell/iphone.html", "iPhone", "iph"), ("sell/samsung.html", "Samsung", "sam")]
+BUY_CATS = [("iphone", "iPhone", "iphone-17-pro"), ("samsung", "Samsung", "galaxy-s25-ultra")]
 BUYITEMS = []
 for m in MODELS:
     BUYITEMS.append(dict(id=m["id"], name=m["name"], cat=m["group"], img=m["img"], file=m["file"], sizes=m["sizes"]))
-for i, n, c, f in BUY:
-    BUYITEMS.append(dict(id=i, name=n, cat=c, img=img(f), file=f, sizes=None))
+BUY = []
 BUYD = {b["id"]: b for b in BUYITEMS}
 
 def head(title, desc):
@@ -70,15 +68,15 @@ def head(title, desc):
 def header(cur=""):
     sellm = "".join(f'<a href="{B}{u}"><img src="{B}{CATD[c]["img"]}" alt="" loading="lazy">{e(n)}</a>' for u, n, c in SELL_LINKS)
     buym = "".join(f'<a href="{B}buy/{c}.html"><img src="{B}{BUYD[x]["img"]}" alt="" loading="lazy">Buy {e(n)}</a>' for c, n, x in BUY_CATS) + f'<a href="{B}buy/index.html"><span style="width:34px;display:grid;place-items:center">{ic("check")}</span>All refurbished</a>'
-    cats = "".join(f'<li><a href="{B}{u}"{" aria-current=page" if cur==u else ""}>{"Sell " + n.lower() if i else "Sell phones"}</a></li>' for i, (u, n, c) in enumerate(SELL_LINKS))
+    cats = "".join(f'<li><a href="{B}{u}"{" aria-current=page" if cur==u else ""}>{"Sell " + n}</a></li>' for i, (u, n, c) in enumerate(SELL_LINKS))
     cats += f'<li><a href="{B}buy/index.html"{" aria-current=page" if cur=="buy" else ""}>Buy refurbished</a></li>'
     drawer_sell = "".join(f'<a href="{B}{u}">{e(n)}</a>' for u, n, c in SELL_LINKS)
     drawer_buy = "".join(f'<a href="{B}buy/{c}.html">Buy {e(n)}</a>' for c, n, x in BUY_CATS)
     return f'''<a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="wrap"><span class="tb-l">Get an offer in about 60 seconds. We buy phones, tablets and more.</span><span class="tb-r"><a href="{TEL}">Call or text {PHONE}</a><a href="{B}support/track.html">Track my trade-in</a><a href="{B}support/index.html">Help</a></span></div></div>
+<div class="topbar"><div class="wrap"><span class="tb-l">Get an offer in about 60 seconds. We buy iPhone and Samsung phones.</span><span class="tb-r"><a href="{TEL}">Call or text {PHONE}</a><a href="{B}support/track.html">Track my trade-in</a><a href="{B}support/index.html">Help</a></span></div></div>
 <header class="hdr"><div class="wrap hdr-in">{LOGO}
 <div class="hsearch"><form class="srch" role="search"><label class="sr" for="hq">Search devices</label><input id="hq" type="search" placeholder="Search a device to sell, like iPhone 15 Pro"><button type="submit" aria-label="Search">{ic("search")}</button></form></div>
-<nav class="hnav" aria-label="Main"><div class="dd"><button type="button" aria-expanded="false">Sell {ic("down")}</button><div class="menu wide">{sellm}</div></div>
+<nav class="hnav" aria-label="Main"><div class="dd"><button type="button" aria-expanded="false">Sell {ic("down")}</button><div class="menu">{sellm}</div></div>
 <div class="dd"><button type="button" aria-expanded="false">Buy refurbished {ic("down")}</button><div class="menu">{buym}</div></div>
 <a class="lnk" href="{B}business/index.html">Business</a><a class="lnk" href="{B}support/index.html">Support</a></nav>
 <a class="icobtn" data-acct href="{B}account/login.html" aria-label="Log in">{ic("user")}</a>
@@ -95,7 +93,7 @@ def footer():
     return f'''</main>
 <section class="news" aria-label="Newsletter"><div class="wrap"><div><h2>Get trade-in tips and price alerts</h2><p>One short email when prices move on popular phones. No spam.</p></div><div style="flex:1;max-width:460px;min-width:260px"><form class="newsform" novalidate><label class="sr" for="nm">Email address</label><input id="nm" name="email" type="email" placeholder="Enter your email"><button class="btn" type="submit">Subscribe</button></form><p class="msg" role="status"></p></div></div></section>
 <footer class="ftr"><div class="wrap"><div class="fcols"><div>{LOGO}<p style="margin-top:12px;max-width:300px">We buy used, broken and like-new devices and sell inspected refurbished ones.</p><a class="ph" href="{TEL}">{PHONE}</a><span>Call or text our team</span><div class="social">{soc}</div></div>
-{col("Sell", [(u, n) for u, n, c in SELL_LINKS[:7]] + [("sell/index.html", "All categories")])}
+{col("Sell", [(u, "Sell " + n) for u, n, c in SELL_LINKS] + [("sell/other.html", "Other iPhone or Samsung")])}
 {col("Buy refurbished", [("buy/" + c + ".html", "Buy " + n) for c, n, x in BUY_CATS] + [("buy/index.html", "All refurbished")])}
 {col("Company", [("how-it-works.html", "How it works"), ("business/index.html", "IT asset disposition"), ("blog/index.html", "Blog"), ("support/index.html", "Support"), ("support/track.html", "Track my trade-in")])}
 {col("Policies", [("legal/law-enforcement.html", "Law enforcement"), ("legal/accessibility.html", "Accessibility statement"), ("legal/user-agreement.html", "User agreement")])}
@@ -135,7 +133,7 @@ WHY = f'''<section class="sec alt"><div class="wrap"><div class="sec-h"><div><di
 def reviews_block():
     R = [("Selling my old iPhone took less time than ordering lunch. Clear steps, quick reply.", "iPhone 15 Pro"),
          ("My Galaxy had a cracked back and they still made a fair offer.", "Galaxy S23"),
-         ("Good communication by text the whole way through.", "iPad Air"),
+         ("Good communication by text the whole way through.", "Galaxy S24"),
          ("Bought a refurbished iPhone 14. It looks new and came well packed.", "Refurbished iPhone 14"),
          ("Sent three phones from our office in one box. Easy.", "Business trade-in"),
          ("The condition guide made it easy to pick the right grade.", "iPhone 13")]
@@ -178,24 +176,24 @@ missing = sorted({m["file"] for m in MODELS if key(m["file"]) + ".webp" not in h
 if missing:
     print("MISSING IMAGES:", missing)
 
-GROUPS = {"iphone": ("iPhone", "sell/iphone.html"), "samsung": ("Samsung Galaxy", "sell/samsung.html"), "ipad": ("iPad", "sell/ipad.html")}
+GROUPS = {"iphone": ("iPhone", "sell/iphone.html"), "samsung": ("Samsung Galaxy", "sell/samsung.html")}
 
 # ---------------- HOME ----------------
-popular = ["iphone-17-pro-max", "galaxy-s26", "iphone-13-mini", "galaxy-s24", "iphone-16-pro-max", "galaxy-z-flip6", "iphone-12-pro-max", "ipad-air-m3", "iphone-15", "galaxy-a56", "galaxy-z-fold6", "iphone-14-pro"]
-buyfeat = ["iphone-16-pro", "galaxy-s24", "iphone-13-mini", "ipad-air-m3", "macbook-air", "apple-watch-series", "galaxy-a36", "ipad-mini"]
+popular = ["iphone-17-pro-max", "galaxy-s26", "iphone-13-mini", "galaxy-s24", "iphone-16-pro-max", "galaxy-z-flip6", "iphone-12-pro-max", "galaxy-s25-ultra", "iphone-15", "galaxy-a56", "galaxy-z-fold6", "iphone-14-pro"]
+buyfeat = ["iphone-16-pro", "galaxy-s24", "iphone-13-mini", "galaxy-s26", "iphone-15", "galaxy-z-flip6", "iphone-14-pro", "galaxy-a36"]
 posts = [("prepare-iphone-to-sell", "How to get your iPhone ready to sell", "Back up, sign out and erase in five minutes.", "iphone-13-mini"),
          ("cracked-screen-sell", "Cracked screen? You can still sell it", "What we look for and how broken phones are priced.", "galaxy-s24"),
          ("when-to-sell-your-phone", "When is the best time to sell your phone?", "Why value drops around new launches, and how to beat it.", "iphone-12-pro-max")]
-hero = f'''<section class="hero"><div class="wrap hero-in"><div><div class="eyebrow">Sell your device in minutes</div><h1>Turn your old phone into <em>cash</em>.</h1><p class="lead">Get a firm offer on your iPhone, Samsung, iPad and more. Free to request, no obligation, paid fast after inspection.</p>
-<div class="bigsearch"><form class="srch" role="search"><label class="sr" for="bq">Search your device</label><input id="bq" type="search" placeholder="What are you selling? Try “iPhone 15”"><button class="btn" type="submit">Get offer</button></form></div>
-<div class="quick"><a class="chip" href="{B}sell/iphone.html">iPhone</a><a class="chip" href="{B}sell/samsung.html">Samsung</a><a class="chip" href="{B}sell/ipad.html">iPad</a><a class="chip" href="{B}sell/laptop.html">Laptop</a><a class="chip" href="{B}sell/index.html">More devices</a></div></div>
-<div class="hero-art" aria-hidden="true"><img class="a1" src="{B}{BYID["galaxy-s26"]["img"]}" alt=""><img class="a2" src="{B}{BYID["iphone-17-pro-max"]["img"]}" alt=""><img class="a3" src="{B}{BYID["ipad-air-m3"]["img"]}" alt=""></div></div></section>
+hero = f'''<section class="hero"><div class="wrap hero-in"><div><div class="eyebrow">Sell your device in minutes</div><h1>Turn your old phone into <em>cash</em>.</h1><p class="lead">Get a firm offer on your iPhone or Samsung Galaxy. Free to request, no obligation, paid fast after inspection.</p>
+<div class="bigsearch"><form class="srch" role="search"><label class="sr" for="bq">Search your device</label><input id="bq" type="search" placeholder="Search your iPhone or Samsung, like “iPhone 15”"><button class="btn" type="submit">Get offer</button></form></div>
+<div class="quick"><a class="chip" href="{B}sell/iphone.html">iPhone</a><a class="chip" href="{B}sell/samsung.html">Samsung</a><a class="chip" href="{B}sell/other.html">Other model</a></div></div>
+<div class="hero-art" aria-hidden="true"><img class="a1" src="{B}{BYID["galaxy-s26"]["img"]}" alt=""><img class="a2" src="{B}{BYID["iphone-17-pro-max"]["img"]}" alt=""><img class="a3" src="{B}{BYID["iphone-13-mini"]["img"]}" alt=""></div></div></section>
 <section class="trust"><div class="wrap"><ul><li>{ic("bolt")}Offer in about 60 seconds</li><li>{ic("truck")}Prepaid shipping label</li><li>{ic("cash")}Paid fast after inspection</li><li>{ic("lock")}Data wiped on every device</li></ul></div></section>'''
-catsec = f'<section class="sec"><div class="wrap"><div class="sec-h"><div><div class="eyebrow">What we buy</div><h2>What would you like to sell?</h2></div>{cnav()}</div>' + car([f'<a class="cat" href="{B}{u}"><img src="{B}{CATD[c]["img"]}" alt="" loading="lazy"><span>{e(n)}</span></a>' for u, n, c in SELL_LINKS]) + '</div></section>'
+catsec = f'<section class="sec"><div class="wrap"><div class="sec-h" style="justify-content:center;text-align:center"><div><div class="eyebrow">What we buy</div><h2>Sell your iPhone or Samsung</h2><p>Pick your brand to see every model we buy.</p></div></div><ul class="grid g2">' + "".join(f'<li><a class="cat big" href="{B}sell/{g}.html"><img src="{B}{BYID[im]["img"]}" alt="" loading="lazy"><span>{n}</span><small>{sum(1 for m in MODELS if m["group"]==g)} models</small></a></li>' for g, n, im in [("iphone", "iPhone", "iphone-17-pro"), ("samsung", "Samsung Galaxy", "galaxy-s26")]) + '</ul></div></section>'
 popsec = f'<section class="sec alt"><div class="wrap"><div class="sec-h"><div><div class="eyebrow">Popular right now</div><h2>Most-sold devices this month</h2></div>{cnav()}</div>' + car([tile(BYID[i], "sell/" + i + ".html", "Get offer").replace("<li>", "").replace("</li>", "") for i in popular]) + '</div></section>'
 howsec = f'<section class="sec"><div class="wrap"><div class="sec-h"><div><div class="eyebrow">How it works</div><h2>Three steps to get paid</h2></div><a class="link" href="{B}how-it-works.html">Full details</a></div>{HOW}</div></section>'
 buysec = f'<section class="sec alt"><div class="wrap"><div class="sec-h"><div><div class="eyebrow">Buy refurbished</div><h2>Like-new devices, inspected and backed</h2></div>{cnav()}</div>{PERKS}<div style="height:22px"></div>' + car([tile(BUYD[i], "buy/p/" + i + ".html", "Check availability").replace("<li>", "").replace("</li>", "") for i in buyfeat]) + f'<p class="center" style="margin-top:20px"><a class="btn ghost" href="{B}buy/index.html">Shop all refurbished</a></p></div></section>'
-bizsec = f'<section class="sec"><div class="wrap"><div class="band"><div><div class="eyebrow" style="color:#bfe3d3">For businesses</div><h2>Retiring company phones and laptops?</h2><p>IT asset disposition with data wiping, bulk pickup and one clear offer for the whole lot.</p><a class="btn" href="{B}business/index.html">Get a business quote</a></div><img src="{B}{BUYD["macbook-air"]["img"]}" alt=""></div></div></section>'
+bizsec = f'<section class="sec"><div class="wrap"><div class="band"><div><div class="eyebrow" style="color:#bfe3d3">For businesses</div><h2>Retiring company iPhones or Samsungs?</h2><p>Bulk buyback with data wiping, pickup and one clear offer for the whole lot.</p><a class="btn" href="{B}business/index.html">Get a business quote</a></div><img src="{B}{BYID["iphone-16-pro-max"]["img"]}" alt=""></div></div></section>'
 blogsec = f'<section class="sec alt"><div class="wrap"><div class="sec-h"><div><div class="eyebrow">From the blog</div><h2>Tips before you sell</h2></div><a class="link" href="{B}blog/index.html">All articles</a></div><ul class="posts">' + "".join(f'<li><a class="post" href="{B}blog/{s}.html"><div class="pimg"><img src="{B}{BYID[im]["img"]}" alt="" loading="lazy"></div><div class="pb"><small>Guide</small><h3>{e(t)}</h3><p>{e(d)}</p></div></a></li>' for s, t, d, im in posts) + '</ul></div></section>'
 HOMEFAQ = [("How do I get an offer?", "Search your device, answer five quick questions and add it to your cart. Send the request and our team replies with a firm offer."),
            ("How and when do I get paid?", "After your device arrives and matches your answers, we pay by Zelle, PayPal, check or store credit, whichever you chose at checkout."),
@@ -204,23 +202,13 @@ HOMEFAQ = [("How do I get an offer?", "Search your device, answer five quick que
            ("How do I protect my data?", "Back up, sign out of iCloud or your Google/Samsung account, then erase the device. We also wipe every device we receive.")]
 def faqsec(items, title="Questions, answered"):
     return f'<section class="sec"><div class="narrow faq"><div class="eyebrow center">FAQ</div><h2 style="text-align:center;font-size:clamp(1.6rem,3.4vw,2.2rem);margin-bottom:14px">{title}</h2>' + "".join(f'<details><summary>{e(q)}</summary><div class="fa"><p>{a}</p></div></details>' for q, a in items) + '</div></section>'
-page("index.html", "Sell your phone for cash", "Sell your iPhone, Samsung, iPad and more. Get a firm offer in minutes, or buy refurbished devices with a 12-month warranty.",
+page("index.html", "Sell your phone for cash", "Sell your iPhone or Samsung Galaxy. Get a firm offer in minutes, or buy a refurbished one with a 12-month warranty.",
      hero + catsec + popsec + howsec + buysec + reviews_block() + bizsec + blogsec + faqsec([(q, e(a)) for q, a in HOMEFAQ]))
 
 # ---------------- SELL INDEX / PHONE / TABLET ----------------
-page("sell/index.html", "What are you selling?", "Pick a category to get an offer on your device.",
-     f'<div class="wrap">{crumbs([("Sell", None)])}<div class="phead c"><h1>What are you selling?</h1><p>Pick a category. Phones and tablets get an instant guided quote. Everything else takes one short form.</p><div class="gsearch bigsearch"><form class="srch" role="search"><label class="sr" for="sq">Search</label><input id="sq" type="search" placeholder="Search your device"><button class="btn" type="submit">Search</button></form></div></div><ul class="grid g4" style="margin-bottom:60px">' +
-     "".join(f'<li><a class="cat big" href="{B}{u}"><img src="{B}{CATD[c]["img"]}" alt="" loading="lazy"><span>{e(n)}</span></a></li>' for u, n, c in SELL_LINKS) + '</ul></div>' + WHY, "sell/index.html")
-def brandpick(path, title, desc, opts, cur):
-    page(path, title, desc, f'<div class="wrap">{crumbs([("Sell", "sell/index.html"), (title.replace("Sell your ", "").capitalize(), None)])}<div class="phead c"><h1>{e(title)}</h1><p>{e(desc)}</p></div><ul class="grid g{len(opts)}" style="max-width:{340*len(opts)}px;margin:0 auto 60px">' +
-         "".join(f'<li><a class="cat big" href="{B}{u}"><img src="{B}{im}" alt="" loading="lazy"><span>{e(n)}</span><small>{e(s)}</small></a></li>' for u, n, s, im in opts) + '</ul></div>' + f'<section class="sec alt"><div class="wrap">{HOW}</div></section>', cur)
-brandpick("sell/phone.html", "Sell your phone", "Choose the brand to see every model we buy.",
-          [("sell/iphone.html", "iPhone", f"{sum(1 for m in MODELS if m['group']=='iphone')} models", BYID["iphone-17-pro"]["img"]),
-           ("sell/samsung.html", "Samsung Galaxy", f"{sum(1 for m in MODELS if m['group']=='samsung')} models", BYID["galaxy-s25-ultra"]["img"]),
-           ("sell/phone-other.html", "Other phones", "Google Pixel, Motorola, OnePlus and more", BYID["galaxy-a56"]["img"])], "sell/phone.html")
-brandpick("sell/tablet.html", "Sell your tablet", "Choose the brand to see the models we buy.",
-          [("sell/ipad.html", "iPad", f"{sum(1 for m in MODELS if m['group']=='ipad')} models", BYID["ipad-air-m3"]["img"]),
-           ("sell/tablet-other.html", "Other tablets", "Samsung Galaxy Tab, Surface and more", BYID["ipad-10"]["img"])], "sell/tablet.html")
+page("sell/index.html", "Sell your phone", "We buy iPhone and Samsung Galaxy phones. Pick yours to get an offer.",
+     f'<div class="wrap">{crumbs([("Sell", None)])}<div class="phead c"><h1>Sell your phone</h1><p>We buy iPhone and Samsung Galaxy. Pick yours to see every model.</p><div class="gsearch bigsearch"><form class="srch" role="search"><label class="sr" for="sq">Search</label><input id="sq" type="search" placeholder="Search your iPhone or Samsung"><button class="btn" type="submit">Search</button></form></div></div><ul class="grid g2" style="margin-bottom:60px">' +
+     "".join(f'<li><a class="cat big" href="{B}sell/{g}.html"><img src="{B}{BYID[im]["img"]}" alt="" loading="lazy"><span>{n}</span><small>{sum(1 for m in MODELS if m["group"]==g)} models</small></a></li>' for g, n, im in [("iphone", "iPhone", "iphone-17-pro"), ("samsung", "Samsung Galaxy", "galaxy-s26")]) + '</ul></div>' + WHY, "sell/index.html")
 
 # ---------------- BRAND GRIDS ----------------
 def find_help(group):
@@ -232,12 +220,12 @@ def prep_help(group):
     return "Back up, remove your Samsung and Google accounts in Settings &gt; Accounts, then factory reset. Remove your SIM and memory card."
 for g, (label, path) in GROUPS.items():
     ms = [m for m in MODELS if m["group"] == g]
-    other = "sell/phone-other.html" if g != "ipad" else "sell/tablet-other.html"
+    other = "sell/other.html"
     faq = [(f"How do I find my exact {label} model?", find_help(g)), (f"How do I get my {label} ready to sell?", prep_help(g)),
            ("What changes my offer?", "Mostly the storage size, the condition, whether it turns on and whether it's unlocked."),
            ("Can I sell it if it's cracked or won't turn on?", "Yes. Pick <b>Broken</b> for condition, or answer <b>No</b> to the first question.")]
     page(path, f"Sell your {label}", f"Get an offer for any of {len(ms)} {label} models.",
-         f'<div class="wrap">{crumbs([("Sell", "sell/index.html"), ("Phones" if g != "ipad" else "Tablets", "sell/phone.html" if g != "ipad" else "sell/tablet.html"), (label, None)])}<div class="phead c"><h1>Sell your {e(label)}</h1><p>Pick your model to start. Newest models first.</p><div class="gsearch bigsearch"><form class="srch" role="search"><label class="sr" for="gq">Search {e(label)} models</label><input id="gq" type="search" placeholder="Search {e(label)} models"><button class="btn" type="submit">Search</button></form></div></div><ul class="grid">' +
+         f'<div class="wrap">{crumbs([("Sell", "sell/index.html"), (label, None)])}<div class="phead c"><h1>Sell your {e(label)}</h1><p>Pick your model to start. Newest models first.</p><div class="gsearch bigsearch"><form class="srch" role="search"><label class="sr" for="gq">Search {e(label)} models</label><input id="gq" type="search" placeholder="Search {e(label)} models"><button class="btn" type="submit">Search</button></form></div></div><ul class="grid">' +
          "".join(tile(m, "sell/" + m["id"] + ".html") for m in ms) + f'</ul><p class="center muted" style="margin:26px 0 56px">Don\'t see your model? <a class="link" href="{B}{other}">Get a quote anyway</a></p></div>' + WHY + faqsec(faq, f"Selling your {label}"), path)
 
 # ---------------- MODEL PAGES ----------------
@@ -255,21 +243,7 @@ for m in MODELS:
          f'<aside class="side" aria-label="Your device"><img src="{B}{m["img"]}" alt=""><h2>{e(m["name"])}</h2><dl id="sum"></dl><p class="note">No bait pricing. Our team sends a firm offer, and you only sell if you like it.</p></aside></div></div>' + faqsec(faq, f"{m['name']}: good to know") + WHY, gpath, flow)
 
 # ---------------- OTHER CATEGORY FORMS ----------------
-FORMS = {
- "phone-other": ("Sell another phone", "phone", ["Google", "Motorola", "OnePlus", "LG", "Sony", "Nokia", "Other"], "Pixel 8 Pro"),
- "tablet-other": ("Sell another tablet", "tablet", ["Samsung", "Microsoft", "Amazon", "Lenovo", "Google", "Other"], "Galaxy Tab S9"),
- "laptop": ("Sell your laptop", "laptop", ["Apple", "Dell", "HP", "Lenovo", "Microsoft", "ASUS", "Razer", "Other"], "MacBook Air M2 13-inch"),
- "desktop": ("Sell your desktop", "desktop", ["Apple", "Dell", "HP", "Lenovo", "Custom build", "Other"], "iMac 24-inch M3"),
- "wearables": ("Sell your wearable", "wearables", ["Apple", "Samsung", "Garmin", "Google", "Fitbit", "Other"], "Apple Watch Series 9 45mm"),
- "console": ("Sell your game console", "console", ["Sony", "Nintendo", "Microsoft", "Valve", "Other"], "PlayStation 5 Slim"),
- "components": ("Sell computer parts", "components", ["NVIDIA", "AMD", "Intel", "Corsair", "Samsung", "Other"], "RTX 4080 Super"),
- "camera": ("Sell your camera", "camera", ["Sony", "Canon", "Nikon", "Fujifilm", "GoPro", "Other"], "Sony a7 IV body"),
- "audio": ("Sell home and audio gear", "audio", ["Apple", "Sonos", "Bose", "Sony", "Other"], "AirPods Pro 2"),
- "drone": ("Sell your drone", "drone", ["DJI", "Autel", "Skydio", "Other"], "DJI Mini 4 Pro"),
- "vr": ("Sell your VR headset", "vr", ["Meta", "Apple", "Sony", "Valve", "HTC", "Other"], "Meta Quest 3"),
- "monitor": ("Sell your monitor", "monitor", ["Apple", "Dell", "LG", "Samsung", "ASUS", "Other"], "Apple Studio Display"),
- "other": ("Get a quote for any device", "phone", ["Apple", "Samsung", "Google", "Other"], "Tell us the model"),
-}
+FORMS = {"other": ("Sell another iPhone or Samsung", "iph", ["iPhone", "Samsung"], "iPhone 11 or Galaxy Note 20")}
 for fid, (title, cat, brands, ph) in FORMS.items():
     c = CATD[cat]
     grades = "".join(f'<label class="opt"><input type="radio" name="grade" value="{e(l)}" data-lbl="Condition" required><span><b>{e(l)}</b><small>{e(d)}</small></span></label>' for v, l, d in GRADES)
@@ -284,14 +258,14 @@ for fid, (title, cat, brands, ph) in FORMS.items():
 <div class="fld full"><label for="f-notes">Anything else? <small>(optional)</small></label><textarea id="f-notes" rows="3" data-lbl="Notes" placeholder="Specs, damage, serial or anything that helps us price it"></textarea></div>
 <div class="full"><button class="btn lg" type="submit">Add to cart</button></div></form></div>
 <aside class="side"><img src="{B}{c["img"]}" alt=""><h2>{e(c["name"])}</h2><p class="note" style="margin-top:0">Fill in what you know. Our team checks current prices and sends a firm offer by text or email.</p><p class="note"><a class="link" href="{TEL}">Questions? {PHONE}</a></p></aside></div></div>'''
-    page(f"sell/{fid}.html", title, f"{title}. Send a few details and get a firm offer.", body + f'<section class="sec alt"><div class="wrap">{HOW}</div></section>', f"sell/{fid}.html" if fid in [u.split("/")[1][:-5] for u, n, c2 in SELL_LINKS] else "")
+    page(f"sell/{fid}.html", title, f"{title}. Send a few details and get a firm offer.", body + f'<section class="sec alt"><div class="wrap">{HOW}</div></section>', "")
 
 # ---------------- BUY ----------------
 BUYGRADES = [("Excellent", "Like new. No visible marks from arm's length."), ("Very good", "Light marks you'll only see up close."), ("Good", "Visible wear on the body. Screen is clean.")]
 def buytile(b): return f'<li><a class="dev" href="{B}buy/p/{b["id"]}.html"><img src="{B}{b["img"]}" alt="" loading="lazy" width="240" height="240"><b>{e(b["name"])}</b><small>Check availability</small></a></li>'
-page("buy/index.html", "Buy refurbished", "Refurbished iPhone, Samsung, iPad, Mac and Apple Watch with a 12-month warranty, 25-point inspection, free shipping and 30-day returns.",
-     f'<section class="hero"><div class="wrap">{crumbs([("Buy refurbished", None)])}<div class="phead c"><h1>Refurbished devices you can trust</h1><p>Every device is tested by a technician, graded honestly and backed by a 12-month warranty.</p></div>{PERKS}</div></section>'
-     f'<section class="sec"><div class="wrap"><div class="sec-h"><h2>Shop by category</h2></div><ul class="grid" style="grid-template-columns:repeat(5,minmax(0,1fr))">' + "".join(f'<li><a class="cat big" href="{B}buy/{c}.html"><img src="{B}{BUYD[x]["img"]}" alt="" loading="lazy"><span>Buy {e(n)}</span></a></li>' for c, n, x in BUY_CATS) + '</ul></div></section>'
+page("buy/index.html", "Buy refurbished", "Refurbished iPhone and Samsung Galaxy with a 12-month warranty, 25-point inspection, free shipping and 30-day returns.",
+     f'<section class="hero"><div class="wrap">{crumbs([("Buy refurbished", None)])}<div class="phead c"><h1>Refurbished iPhone and Samsung you can trust</h1><p>Every device is tested by a technician, graded honestly and backed by a 12-month warranty.</p></div>{PERKS}</div></section>'
+     f'<section class="sec"><div class="wrap"><div class="sec-h" style="justify-content:center"><h2>Shop iPhone or Samsung</h2></div><ul class="grid g2">' + "".join(f'<li><a class="cat big" href="{B}buy/{c}.html"><img src="{B}{BUYD[x]["img"]}" alt="" loading="lazy"><span>Buy {e(n)}</span></a></li>' for c, n, x in BUY_CATS) + '</ul></div></section>'
      f'<section class="sec alt"><div class="wrap"><div class="sec-h"><div><h2>Popular refurbished</h2></div>{cnav()}</div>' + car([buytile(BUYD[i]).replace("<li>", "").replace("</li>", "") for i in buyfeat]) + '</div></section>' + reviews_block(), "buy")
 for c, n, x in BUY_CATS:
     items = [b for b in BUYITEMS if b["cat"] == c]
@@ -299,7 +273,7 @@ for c, n, x in BUY_CATS:
          f'<div class="wrap">{crumbs([("Buy refurbished", "buy/index.html"), (n, None)])}<div class="phead"><h1>Refurbished {e(n)}</h1><p>Pick a model to check grades, storage and availability. We confirm price and stock with you before anything is charged.</p></div><ul class="grid">' + "".join(buytile(b) for b in items) + f'</ul><div style="margin:40px 0 60px">{PERKS}</div></div>', "buy")
 for b in BUYITEMS:
     opts = "".join(f'<label class="opt"><input type="radio" name="grade" value="{g}" data-lbl="Grade" data-d="{e(d)}"{" checked" if i == 0 else ""}><span><b>{g}</b></span></label>' for i, (g, d) in enumerate(BUYGRADES))
-    sizes = b["sizes"] or {"mac": ["256 GB", "512 GB", "1 TB"], "watch": ["41 mm", "45 mm"]}[b["cat"]]
+    sizes = b["sizes"]
     sizelab = "Size" if b["cat"] == "watch" else "Storage"
     sopts = "".join(f'<label class="opt"><input type="radio" name="size" value="{s}" data-lbl="{sizelab}"{" checked" if i == 0 else ""}><span><b>{s}</b></span></label>' for i, s in enumerate(sizes))
     cn = dict((c, n) for c, n, x in BUY_CATS)[b["cat"]]
@@ -346,10 +320,10 @@ page("support/track.html", "Track my trade-in", "Check the status of your trade-
      f'''<div class="wrap" id="trackpage" style="max-width:640px;padding:10px 0 70px">{crumbs([("Support", "support/index.html"), ("Track my trade-in", None)])}<div class="phead"><h1>Track my trade-in</h1><p>Enter the reference from your confirmation. It starts with PO-.</p></div><form class="card form" novalidate style="grid-template-columns:1fr auto;align-items:end"><div class="fld"><label for="t-ref">Reference</label><input id="t-ref" name="ref" required placeholder="PO-AB12C3"><p class="err">Enter your reference.</p></div><button class="btn" type="submit">Track</button></form><div id="trackout" style="margin-top:18px" role="status"></div></div>''')
 
 # ---------------- BUSINESS / HOW IT WORKS ----------------
-page("business/index.html", "IT asset disposition for businesses", "Retire company phones, tablets and laptops with data wiping, bulk pickup and one clear offer.",
-     f'''<section class="hero"><div class="wrap hero-in"><div>{crumbs([("Business", None)])}<div class="eyebrow" style="margin-top:14px">IT asset disposition</div><h1>Retire company devices <em>the right way</em></h1><p class="lead">Phones, tablets, laptops and desktops from offices, schools and fleets. We wipe every device, keep a record, and pay you for what still has value.</p><a class="btn lg" href="#bizform">Get a business quote</a></div><div class="hero-art" aria-hidden="true"><img class="a1" src="{B}{BUYD["imac"]["img"]}" alt=""><img class="a2" src="{B}{BYID["iphone-15-pro"]["img"]}" alt="" style="height:80%;top:14%"><img class="a3" src="{B}{BUYD["macbook-air"]["img"]}" alt="" style="height:60%;top:34%"></div></div></section>
+page("business/index.html", "IT asset disposition for businesses", "Sell company iPhones and Samsung phones in bulk with data wiping, pickup and one clear offer.",
+     f'''<section class="hero"><div class="wrap hero-in"><div>{crumbs([("Business", None)])}<div class="eyebrow" style="margin-top:14px">IT asset disposition</div><h1>Retire company devices <em>the right way</em></h1><p class="lead">iPhone and Samsung fleets from offices, schools and field teams. We wipe every phone, keep a record, and pay you for what still has value.</p><a class="btn lg" href="#bizform">Get a business quote</a></div><div class="hero-art" aria-hidden="true"><img class="a1" src="{B}{BYID["galaxy-s26"]["img"]}" alt=""><img class="a2" src="{B}{BYID["iphone-15-pro"]["img"]}" alt="" style="height:80%;top:14%"><img class="a3" src="{B}{BYID["iphone-13-mini"]["img"]}" alt="" style="height:70%;top:24%"></div></div></section>
 <section class="sec"><div class="wrap"><ul class="perks"><li>{ic("lock")}<div><b>Secure data wiping</b><span>Every device is wiped, with a written record per serial number.</span></div></li><li>{ic("truck")}<div><b>Bulk pickup</b><span>We collect large lots or send boxes and labels.</span></div></li><li>{ic("cash")}<div><b>One clear offer</b><span>A single quote for the whole lot, paid by invoice.</span></div></li><li>{ic("recycle")}<div><b>Responsible recycling</b><span>Devices with no resale value go to certified recyclers.</span></div></li></ul></div></section>
-<section class="sec alt" id="bizform"><div class="narrow"><h2 style="font-size:1.6rem;margin-bottom:12px">Tell us about your devices</h2><form class="card form two" data-leadform="business" novalidate><div class="fld"><label for="b-co">Company</label><input id="b-co" name="company" required><p class="err">Enter your company.</p></div><div class="fld"><label for="b-name">Your name</label><input id="b-name" name="name" required><p class="err">Enter your name.</p></div><div class="fld"><label for="b-email">Work email</label><input id="b-email" name="email" type="email" required><p class="err">Enter a valid email.</p></div><div class="fld"><label for="b-phone">Phone</label><input id="b-phone" name="phone" type="tel" data-phone><p class="err">Enter a 10-digit US number.</p></div><div class="fld"><label for="b-type">Device types</label><select id="b-type" name="types"><option>Phones</option><option>Tablets</option><option>Laptops</option><option>Desktops</option><option>Mixed lot</option></select></div><div class="fld"><label for="b-qty">About how many?</label><select id="b-qty" name="qty"><option>10–49</option><option>50–199</option><option>200–999</option><option>1,000+</option></select></div><div class="fld full"><label for="b-notes">Details <small>(models, condition, location)</small></label><textarea id="b-notes" name="notes" rows="3"></textarea></div><div class="full"><button class="btn lg" type="submit">Request a quote</button></div></form></div></section>''')
+<section class="sec alt" id="bizform"><div class="narrow"><h2 style="font-size:1.6rem;margin-bottom:12px">Tell us about your devices</h2><form class="card form two" data-leadform="business" novalidate><div class="fld"><label for="b-co">Company</label><input id="b-co" name="company" required><p class="err">Enter your company.</p></div><div class="fld"><label for="b-name">Your name</label><input id="b-name" name="name" required><p class="err">Enter your name.</p></div><div class="fld"><label for="b-email">Work email</label><input id="b-email" name="email" type="email" required><p class="err">Enter a valid email.</p></div><div class="fld"><label for="b-phone">Phone</label><input id="b-phone" name="phone" type="tel" data-phone><p class="err">Enter a 10-digit US number.</p></div><div class="fld"><label for="b-type">Phones</label><select id="b-type" name="types"><option>iPhone</option><option>Samsung</option><option>Both</option></select></div><div class="fld"><label for="b-qty">About how many?</label><select id="b-qty" name="qty"><option>10–49</option><option>50–199</option><option>200–999</option><option>1,000+</option></select></div><div class="fld full"><label for="b-notes">Details <small>(models, condition, location)</small></label><textarea id="b-notes" name="notes" rows="3"></textarea></div><div class="full"><button class="btn lg" type="submit">Request a quote</button></div></form></div></section>''')
 page("how-it-works.html", "How it works", "How selling your device to PhoneOffer works, from quote to payment.",
      f'<div class="wrap">{crumbs([("How it works", None)])}<div class="phead c"><h1>How it works</h1><p>From search to payment in three simple steps.</p></div>{HOW}<div style="height:30px"></div></div>' + WHY + faqsec([(q, e(a)) for q, a in HOMEFAQ]))
 

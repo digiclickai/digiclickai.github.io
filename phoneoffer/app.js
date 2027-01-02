@@ -31,10 +31,10 @@ $$("form.srch").forEach(function(f){
   var inp=$("input",f),box=document.createElement("ul");box.className="sugg";box.hidden=true;box.setAttribute("role","listbox");box.id="sg"+Math.random().toString(36).slice(2,7);f.parentNode.appendChild(box);inp.setAttribute("aria-controls",box.id);inp.setAttribute("autocomplete","off");
   var hits=[],on=-1;
   function paint(){var q=norm(inp.value);if(!q){box.hidden=true;return}loadIdx(function(d){var w=q.split(" ");hits=d.filter(function(x){var n=norm(x.n+" "+(x.k||""));return w.every(function(t){return n.indexOf(t)>-1})}).sort(function(x,y){var nx=norm(x.n),ny=norm(y.n);var sx=(nx===q?0:nx.indexOf(q)===0?1:2)+(x.t==="Sell"?0:.5),sy=(ny===q?0:ny.indexOf(q)===0?1:2)+(y.t==="Sell"?0:.5);return sx-sy||nx.length-ny.length}).slice(0,8);on=-1;
-    box.innerHTML=hits.length?hits.map(function(h,i){return '<li><a role="option" href="'+B+h.u+'">'+(h.i?'<img src="'+B+h.i+'" alt="" loading="lazy">':'')+'<span>'+esc(h.n)+'</span><small>'+esc(h.t)+'</small></a></li>'}).join(""):'<li class="none">No exact match. <a href="'+B+'sell/other.html?q='+encodeURIComponent(inp.value)+'">Get a quote for “'+esc(inp.value)+'”</a></li>';box.hidden=false})}
+    box.innerHTML=hits.length?hits.map(function(h,i){return '<li><a role="option" href="'+B+h.u+'">'+(h.i?'<img src="'+B+h.i+'" alt="" loading="lazy">':'')+'<span>'+esc(h.n)+'</span><small>'+esc(h.t)+'</small></a></li>'}).join(""):'<li class="none">No match. We buy iPhone and Samsung phones. <a href="'+B+'sell/iphone.html">Browse iPhone</a> · <a href="'+B+'sell/samsung.html">Browse Samsung</a> · <a href="'+B+'sell/other.html?q='+encodeURIComponent(inp.value)+'">Other model</a></li>';box.hidden=false})}
   inp.addEventListener("input",paint);inp.addEventListener("focus",paint);
   inp.addEventListener("keydown",function(e){var a=$$("a",box);if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!a.length)return;on=(on+(e.key==="ArrowDown"?1:-1)+a.length)%a.length;a.forEach(function(x,i){x.classList.toggle("on",i===on)})}});
-  f.addEventListener("submit",function(e){e.preventDefault();var a=$$("a",box);if(on>-1&&a[on]){location.href=a[on].href;return}if(hits[0]){location.href=B+hits[0].u;return}if(inp.value.trim())location.href=B+"sell/other.html?q="+encodeURIComponent(inp.value.trim())});
+  f.addEventListener("submit",function(e){e.preventDefault();var a=$$("a",box);if(on>-1&&a[on]){location.href=a[on].href;return}if(hits[0]){location.href=B+hits[0].u;return}if(inp.value.trim())location.href=B+"sell/index.html"});
   document.addEventListener("click",function(e){if(!f.parentNode.contains(e.target))box.hidden=true});
 });
 
@@ -165,7 +165,7 @@ if(CH&&CB){var log=$(".log",CH),form=$("form",CH),started=false,wantMsg=0,lead={
    [/track|status|where is|reference|PO-/i,'You can track any request with your reference on the <a href="'+B+'support/track.html">tracking page</a>.'],
    [/refurb|buy|warranty|return/,'Every refurbished device comes with a 12-month warranty, a 25-point inspection, free shipping and 30-day returns. <a href="'+B+'buy/index.html">Shop refurbished</a>'],
    [/data|wipe|erase|privacy|photos/,'Back up and erase your device before you send it. We also wipe every device we receive. See our <a href="'+B+'blog/prepare-iphone-to-sell.html">step-by-step guide</a>.'],
-   [/business|bulk|company|itad|fleet|lots?/,'We handle business and bulk devices too. <a href="'+B+'business/index.html">Tell us about your devices</a> and we\'ll build a quote.'],
+   [/business|bulk|company|itad|fleet|lots?/,'We buy iPhones and Samsungs in bulk too. <a href="'+B+'business/index.html">Tell us about your devices</a> and we\'ll build a quote.'],
    [/hi|hello|hey|good (morning|afternoon|evening)/,'Hi! What are you looking to sell or buy today?']
   ];
   function say(t,who){var d=document.createElement("div");d.className="msg "+(who||"bot");d.innerHTML=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
