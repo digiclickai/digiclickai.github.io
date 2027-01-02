@@ -30,6 +30,27 @@ ART = {
 }
 LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 12h15l-4-4M25 20H10l4 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
+def art_for(m):
+    n = m["name"]
+    G, D, L = "#0f3d2e", "#1b5a45", "#c6f16d"
+    lens = lambda x, y, r=8: f'<circle cx="{x}" cy="{y}" r="{r}" fill="#0a2a20" stroke="{L}" stroke-width="2"/>'
+    if m["brand"] == "Apple":
+        if "SE" in n:
+            body = f'<rect x="12" y="4" width="96" height="192" rx="18" fill="{G}"/><rect x="18" y="10" width="84" height="180" rx="13" fill="{D}"/>' + lens(32, 28, 7)
+        elif "Pro" in n:
+            body = ART["Apple"][ART["Apple"].index(">") + 1:-6]
+        elif "Air" in n:
+            body = f'<rect x="10" y="4" width="100" height="192" rx="22" fill="{G}"/><rect x="15" y="9" width="90" height="182" rx="18" fill="{D}"/><rect x="15" y="16" width="90" height="26" rx="10" fill="{G}"/>' + lens(32, 29, 7)
+        else:
+            body = f'<rect x="8" y="4" width="104" height="192" rx="24" fill="{G}"/><rect x="14" y="10" width="92" height="180" rx="19" fill="{D}"/><rect x="20" y="18" width="40" height="50" rx="12" fill="{G}"/>' + lens(33, 32) + lens(33, 54)
+    else:
+        if "Fold" in n:
+            return '<svg viewBox="0 0 160 200" aria-hidden="true"><rect x="6" y="6" width="148" height="188" rx="12" fill="#0f3d2e"/><rect x="12" y="12" width="66" height="176" rx="8" fill="#1b5a45"/><rect x="82" y="12" width="66" height="176" rx="8" fill="#1b5a45"/><line x1="80" y1="8" x2="80" y2="192" stroke="#0a2a20" stroke-width="3"/>' + lens(100, 30, 7) + lens(100, 50, 7) + lens(100, 70, 7) + '</svg>'
+        if "Flip" in n:
+            body = f'<rect x="14" y="4" width="92" height="192" rx="16" fill="{G}"/><rect x="20" y="10" width="80" height="84" rx="10" fill="#0a2a20"/>' + lens(38, 30, 9) + lens(62, 30, 9) + f'<rect x="20" y="100" width="80" height="90" rx="10" fill="{D}"/><line x1="16" y1="97" x2="104" y2="97" stroke="#0a2a20" stroke-width="3"/>'
+        else:
+            body = ART["Samsung"][ART["Samsung"].index(">") + 1:-6]
+    return f'<svg viewBox="0 0 120 200" aria-hidden="true">{body}</svg>'
 murl = lambda m: f"{B}sell/{m['id']}.html"
 
 FAQ = [
@@ -88,7 +109,37 @@ HOW = f'''<section class="how" id="how"><div class="wrap"><h2>How it works</h2><
 <li><span>2</span><h3>Answer 5 quick questions</h3><p>Condition, storage and network. Takes about two minutes.</p></li>
 <li><span>3</span><h3>Get your quote</h3><p>We text you a quote. Bring the phone in and get paid.</p></li></ol></div></section>'''
 FAQS = '<section class="faq" id="faq"><div class="wrap narrow"><h2>FAQs</h2>' + "".join(
-    f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ) + "</div></section>"
+    f'<details><summary>{e(q)}</summary><div class="fa"><p>{e(a)}</p></div></details>' for q, a in FAQ) + "</div></section>"
+
+def faq_block(title, items):
+    return f'<section class="faq"><div class="wrap narrow"><h2>{e(title)}</h2>' + "".join(f'<details><summary>{e(q)}</summary><div class="fa">{a}</div></details>' for q, a in items) + "</div></section>"
+
+def brand_faq(b, label):
+    if b == "Apple":
+        find = "<p>Open <b>Settings &gt; General &gt; About</b>. The model name and the storage size (Capacity) are both there. The original box shows them too.</p>"
+        prep = "<p>Back up to iCloud, turn off <b>Find My</b> under Settings &gt; your name, sign out of your Apple account, then erase the phone in Settings &gt; General &gt; Transfer or Reset. Take out your SIM.</p>"
+    else:
+        find = "<p>Open <b>Settings &gt; About phone</b> for the model name. Storage is under <b>Settings &gt; Battery and device care &gt; Storage</b>.</p>"
+        prep = "<p>Back up your phone, remove your Samsung account and Google account under Settings &gt; Accounts, then run a factory reset. Take out your SIM.</p>"
+    return faq_block(f"Selling your {label}", [
+        (f"How do I find my exact {label} model?", find),
+        (f"How do I get my {label} ready to sell?", prep),
+        ("What changes the quote?", "<p>Mostly the storage size, the condition, whether it turns on, and whether it's unlocked. Honest answers mean the quote holds when you come in.</p>"),
+        ("Can I sell it if it's cracked or won't turn on?", "<p>Yes. Pick <b>Broken</b> or answer <b>No</b> to the first question and we'll quote it as it is.</p>")])
+
+def model_faq(m):
+    apple = m["brand"] == "Apple"
+    return faq_block(f"{m['name']}: good to know", [
+        (f"How do I check the storage on my {m['name']}?", "<p>" + ("Settings &gt; General &gt; About, then look at <b>Capacity</b>." if apple else "Settings &gt; Battery and device care &gt; <b>Storage</b>.") + " Sizes for this model: " + e(", ".join(m["sizes"])) + ".</p>"),
+        (f"What affects the quote for a {m['name']}?", "<p>Storage, condition, network lock and whether everything works. Unlocked phones in good shape get the strongest quotes.</p>"),
+        ("How do I get paid?", "<p>Send the request, get your quote by text, then bring the phone in. We check it against your answers and pay you on the spot.</p>"),
+        ("Is my data safe?", "<p>" + ("Turn off Find My and erase the phone before you come in." if apple else "Remove your Samsung and Google accounts and factory reset the phone before you come in.") + " If you're stuck, we'll walk you through it at the counter.</p>")])
+
+WHY = '''<section class="why"><div class="wrap"><h2>Why sell with us</h2><ul>
+<li><b>Paid on the spot</b><span>Bring it in, we check it, you leave with your money.</span></li>
+<li><b>Honest checks</b><span>We check against your answers, in front of you.</span></li>
+<li><b>Broken is fine</b><span>Cracked, dead or locked to a network, we still quote it.</span></li>
+<li><b>Real people</b><span>A person reads every request and texts you back.</span></li></ul></div></section>'''
 
 # Home
 page("index.html", "Sell your phone | Swapline (preview)", "Sell your iPhone or Samsung Galaxy. Answer five questions and get a quote.",
@@ -101,22 +152,23 @@ page("sell/index.html", "Sell your phone | Swapline (preview)", "Choose iPhone o
 # Brand pages
 for b, s, label in BRANDS:
     lst = [m for m in MODELS if m["brand"] == b]
-    grid = "".join(f'<li><a href="{murl(m)}"><span class="art sm">{ART[b]}</span><b>{e(m["name"])}</b></a></li>' for m in lst)
+    grid = "".join(f'<li><a href="{murl(m)}"><span class="art sm">{art_for(m)}</span><b>{e(m["name"])}</b></a></li>' for m in lst)
     page(f"sell/{s}.html", f"Sell your {label} | Swapline (preview)", f"Pick your {label} model to get a quote.",
          f'''<section class="pick"><div class="wrap center">{crumbs([("Sell", B), ("Phone", B + "sell/"), (label, None)])}
 <h1>Sell your {e(label)}</h1>{search_box("q3", "Search " + label + " models")}
 <ul class="models">{grid}</ul>
-<p class="note">Don't see your model? <a href="{B}sell/other.html?brand={s}">Ask for a quote anyway</a>.</p></div></section>{HOW}''')
+<p class="note">Don't see your model? <a href="{B}sell/other.html?brand={s}">Ask for a quote anyway</a>.</p></div></section>{HOW}{brand_faq(b, label)}{WHY}''')
 
 # Model pages
 for m in MODELS:
     label = dict((x[0], x[2]) for x in BRANDS)[m["brand"]]
     slugb = dict((x[0], x[1]) for x in BRANDS)[m["brand"]]
     page(f"sell/{m['id']}.html", f"Sell your {m['name']} | Swapline (preview)", f"Answer five questions about your {m['name']} and get a quote.",
-         f'''<section class="flow"><div class="wrap flowin">
-<div class="fhead">{crumbs([("Sell", B), (label, B + "sell/" + slugb + ".html"), (m["name"], None)])}<p>Sell your</p><h1>{e(m["name"])}</h1></div>
-<div id="flow" aria-live="polite"><noscript>This form needs JavaScript turned on.</noscript></div>
-</div></section>{FAQS}''', flow={"model": m, "questions": QUESTIONS})
+         f'''<section class="flow"><div class="wrap flowcols">
+<div class="flowmain"><div class="fhead">{crumbs([("Sell", B), (label, B + "sell/" + slugb + ".html"), (m["name"], None)])}<div class="ftitle"><span class="art xs">{art_for(m)}</span><div><p>Sell your</p><h1>{e(m["name"])}</h1></div></div></div>
+<div id="flow" aria-live="polite"><noscript>This form needs JavaScript turned on.</noscript></div></div>
+<aside class="side" aria-label="Your phone"><span class="art sd">{art_for(m)}</span><h2>{e(m["name"])}</h2><dl id="sum"></dl><p class="sidenote">No price games: we text you a real quote, and you only sell if you like it.</p></aside>
+</div></section>{model_faq(m)}{WHY}''', flow={"model": m, "questions": QUESTIONS})
 
 # Other model
 page("sell/other.html", "Ask for a quote | Swapline (preview)", "Ask for a quote on a phone that isn't listed.",

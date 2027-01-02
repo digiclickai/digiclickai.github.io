@@ -65,7 +65,14 @@
   };
   var go = function (i) { st.step = i; save(); render(true); };
 
+  var paintSum = function () {
+    var dl = q("#sum"); if (!dl) return;
+    var rows = QS.map(function (x, i) { return st.a[x.id] ? "<div><dt>" + SHORT[x.id] + "</dt><dd>" + esc(label(i)) + "</dd></div>" : ""; }).join("");
+    dl.innerHTML = rows || '<div class="muted">Your answers show up here.</div>';
+  };
+  var SHORT = { power: "Turns on", grade: "Condition", size: "Storage", carrier: "Network", lock: "Signed out" };
   var render = function (focus) {
+    paintSum();
     var N = QS.length;
     if (st.step >= N) {
       flow.innerHTML = '<ol class="done">' + done(N) + "</ol>" +
@@ -116,6 +123,7 @@
     var at = st.step; st.a[QS[at].id] = e.target.value; save();
     q("[data-next]", flow).disabled = false;
     var h = q(".help", flow); if (h) h.innerHTML = help(QS[at], e.target.value);
+    paintSum();
     clearTimeout(flow._t); flow._t = setTimeout(function () { if (st.step === at) go(at + 1); }, QS[at].grid ? 900 : 450);
   });
   flow.addEventListener("click", function (e) {

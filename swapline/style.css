@@ -71,3 +71,17 @@ a{color:inherit}img,svg{display:block}
 .thanks{text-align:center}.thanks .tick{width:56px;height:56px;border-radius:50%;background:var(--lime);color:var(--green);display:grid;place-items:center;font-size:1.8rem;font-weight:800;margin:0 auto 12px}.thanks .btn{width:auto;margin-top:12px}
 .ftr{background:var(--green);color:rgba(255,255,255,.85);padding:40px 0}.ftr p{margin-top:12px;max-width:640px}.ftr .small{font-size:.85rem;opacity:.75}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.flowcols{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start;max-width:1080px}
+.flowmain{min-width:0;max-width:720px}
+.flowcols .fhead{text-align:left}.ftitle{display:flex;align-items:center;gap:16px;margin-top:8px}.ftitle .art.xs{width:54px;margin:0;flex:none}
+.side{position:sticky;top:90px;background:#fff;color:var(--ink);border-radius:18px;padding:24px;text-align:center;box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
+.art.sd{width:74px;margin:0 auto 10px}.side h2{font-size:1.2rem;color:var(--green);margin-bottom:12px}
+.side dl{text-align:left;border-top:1px solid var(--line)}.side dl div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.side dt{color:var(--grey)}.side dd{font-weight:700;text-align:right}.side .muted{color:var(--grey);justify-content:center}
+.sidenote{font-size:.88rem;color:var(--grey);margin-top:14px}
+@media (max-width:900px){.flowcols{grid-template-columns:1fr}.side{display:none}.flowcols .fhead{text-align:center}.ftitle{justify-content:center}}
+.fa{padding:0 22px 20px;color:var(--grey)}.fa b{color:var(--ink)}
+.why{background:var(--green);color:#fff;padding:clamp(44px,6vw,72px) 0}.why h2{text-align:center;font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.02em;margin-bottom:28px}
+.why ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.why li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:22px}
+.why b{display:block;color:var(--lime);font-size:1.08rem;margin-bottom:6px}.why span{color:rgba(255,255,255,.82);font-size:.95rem}
+@media (max-width:900px){.why ul{grid-template-columns:1fr 1fr}}@media (max-width:520px){.why ul{grid-template-columns:1fr}}
