@@ -1,0 +1,233 @@
+{
+  "name": "Missed call → instant text back (DigiClick AI)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Missed call → instant text back\n**What it does:** calls to your Twilio number ring your cell first. If nobody answers in 20 seconds, the caller gets a text from your business number within seconds, and you get an alert with their number.\n\n**Setup (about 10 minutes):**\n1. Connect your **Twilio** account on both Twilio nodes (Account SID + Auth Token).\n2. Edit the settings at the top of **Ring your phone** and **Missed? Who to text**: business name, your cell, the text message.\n3. **Activate** the workflow, then copy the Production URL of **Incoming call**.\n4. In Twilio → Phone Numbers → your number → Voice → *A call comes in*: paste that URL, method **HTTP POST**. Save.\n5. Call the number from another phone and don't pick up. You should get the text.\n\n**Important:** US texting from Twilio needs A2P 10DLC registration (Twilio → Messaging → Regulatory compliance). Without it, carriers may block the texts.\n\nFree template by DigiClick AI · digiclickai.whop.site/guides/n8n-missed-call-text-back.html",
+        "height": 640,
+        "width": 520,
+        "color": 5
+      },
+      "id": "e7b564bc-528f-4aef-b697-515a8f31aadc",
+      "name": "Setup notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -620,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "missed-call-incoming",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "6b1c369c-a7cd-4761-b0f6-13fd0fc0c197",
+      "name": "Incoming call",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "5641be9e-adbd-456e-b5e3-c139f9d70ba0"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== YOUR SETTINGS (edit these 3 lines) =====\nconst YOUR_CELL = '+15555550123';      // calls ring this phone first (E.164 format)\nconst RING_SECONDS = 20;               // how long to ring before it counts as missed\nconst GREETING = 'Thanks for calling. Please hold while we connect you.';\n// ==============================================\n\nconst host = ($json.headers && ($json.headers['x-forwarded-host'] || $json.headers.host)) || '';\nconst proto = ($json.headers && $json.headers['x-forwarded-proto']) || 'https';\nconst base = $json.webhookUrl ? $json.webhookUrl.replace(/missed-call-incoming.*$/, '') : `${proto}://${host}/webhook/`;\nconst statusUrl = base + 'missed-call-status';\nconst esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;');\n\nconst twiml = `<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say>${esc(GREETING)}</Say>\n  <Dial timeout=\"${RING_SECONDS}\" action=\"${esc(statusUrl)}\" method=\"POST\">${esc(YOUR_CELL)}</Dial>\n</Response>`;\nreturn [{ json: { twiml } }];"
+      },
+      "id": "5ab7ae81-a203-4062-9b09-10248657aa94",
+      "name": "Ring your phone",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.twiml }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/xml"
+              }
+            ]
+          }
+        }
+      },
+      "id": "45bf6d32-d0c3-422e-a867-9fcbb635a3c3",
+      "name": "Send ring instructions",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "missed-call-status",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "028c3efb-cdfb-44cf-9303-6b44e2d689e8",
+      "name": "Call finished",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        320
+      ],
+      "webhookId": "1dc67824-ad41-421e-8120-3e59ccb12df5"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say>Sorry we missed you. We just sent you a text message, so reply there and we will get right back to you. Goodbye.</Say>\n  <Hangup/>\n</Response>",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/xml"
+              }
+            ]
+          }
+        }
+      },
+      "id": "59a6435f-806f-485c-9dd3-d5d62038c7ca",
+      "name": "End the call",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== YOUR SETTINGS (edit these lines) =====\nconst BUSINESS = 'Your Business Name';\nconst YOUR_CELL = '+15555550123';   // gets an alert for every missed call\nconst TEXT_BACK = `Hi, this is ${BUSINESS}. Sorry we missed your call! We're on a job right now. Reply here with what you need and we'll get right back to you.`;\nconst QUIET_HOURS = 24;              // don't text the same caller twice within this many hours\n// ============================================\n\nconst b = $json.body || {};\nconst status = String(b.DialCallStatus || b.CallStatus || '').toLowerCase();\nconst missed = ['no-answer', 'busy', 'failed', 'canceled'].includes(status);\nconst caller = b.From || '';\nconst ourNumber = b.To || b.Called || '';\n\n// Skip answered calls, hidden numbers and anything that isn't a normal phone number\nif (!missed || !/^\\+\\d{8,15}$/.test(caller)) return [];\n\n// Don't text the same person twice in a short window\nconst memory = $getWorkflowStaticData('global');\nmemory.lastTexted = memory.lastTexted || {};\nconst now = Date.now();\nconst last = memory.lastTexted[caller] || 0;\nif (now - last < QUIET_HOURS * 3600 * 1000) return [];\nmemory.lastTexted[caller] = now;\nfor (const [num, t] of Object.entries(memory.lastTexted)) { if (now - t > 7 * 86400000) delete memory.lastTexted[num]; }\n\nreturn [{ json: {\n  from: ourNumber,\n  to: caller,\n  message: TEXT_BACK,\n  alertTo: YOUR_CELL,\n  alert: `Missed call from ${caller} (${status}). They were just texted back automatically.`,\n} }];"
+      },
+      "id": "4ff8a493-812f-4f8e-a0a7-5ab8572eef70",
+      "name": "Missed? Who to text",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "from": "={{ $json.from }}",
+        "to": "={{ $json.to }}",
+        "message": "={{ $json.message }}",
+        "options": {}
+      },
+      "id": "700f0f88-6537-4620-8854-2a8c93a4a7fc",
+      "name": "Text the caller",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        660,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "from": "={{ $('Missed? Who to text').item.json.from }}",
+        "to": "={{ $('Missed? Who to text').item.json.alertTo }}",
+        "message": "={{ $('Missed? Who to text').item.json.alert }}",
+        "options": {}
+      },
+      "id": "e1d46f41-dee5-49aa-ae1f-6ea870ad6d4f",
+      "name": "Alert you",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        880,
+        320
+      ]
+    }
+  ],
+  "connections": {
+    "Incoming call": {
+      "main": [
+        [
+          {
+            "node": "Ring your phone",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ring your phone": {
+      "main": [
+        [
+          {
+            "node": "Send ring instructions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call finished": {
+      "main": [
+        [
+          {
+            "node": "End the call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "End the call": {
+      "main": [
+        [
+          {
+            "node": "Missed? Who to text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Missed? Who to text": {
+      "main": [
+        [
+          {
+            "node": "Text the caller",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text the caller": {
+      "main": [
+        [
+          {
+            "node": "Alert you",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

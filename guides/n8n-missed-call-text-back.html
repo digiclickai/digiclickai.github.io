@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missed call text back with n8n and Twilio (free template) | DigiClick AI</title>
+<link rel="canonical" href="https://digiclickai.whop.site/guides/n8n-missed-call-text-back.html">
+<meta name="description" content="Never lose a job to voicemail. A free n8n workflow rings your phone first, and when nobody answers it texts the caller back within seconds and alerts you.">
+<meta property="og:title" content="Missed call text back with n8n and Twilio (free template) | DigiClick AI">
+<meta property="og:description" content="Never lose a job to voicemail. A free n8n workflow rings your phone first, and when nobody answers it texts the caller back within seconds and alerts you.">
+<meta property="og:image" content="https://digiclickai.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E3ECFF">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Instrument+Sans:wght@400;500;600&family=Poppins:wght@600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Missed call text back with n8n and Twilio (free template)", "description": "Never lose a job to voicemail. A free n8n workflow rings your phone first, and when nobody answers it texts the caller back within seconds and alerts you.", "author": {"@type": "Organization", "name": "DigiClick AI"}, "publisher": {"@type": "Organization", "name": "DigiClick AI", "logo": {"@type": "ImageObject", "url": "https://digiclickai.github.io/profile.png"}}, "datePublished": "2027-01-02", "mainEntityOfPage": "https://digiclickai.whop.site/guides/n8n-missed-call-text-back.html"}</script>
+<!-- Google tag (GA4) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KW5C7RM7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<link rel="stylesheet" href="../site.css">
+<style>.gwrap{display:grid;grid-template-columns:minmax(0,760px) 280px;justify-content:space-between;gap:60px}.toc{position:sticky;top:30px;align-self:start;margin-top:44px}.toc ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.toc li{border-bottom:1px solid var(--line)}.toc li a{display:block;padding:12px 0;font-size:16px;text-decoration:none;color:var(--muted)}.toc li a:hover{color:var(--bright)}@media (max-width:1080px){.gwrap{grid-template-columns:1fr}.toc{display:none}}</style>
+<link rel="stylesheet" href="/chrome.css">
+<script src="/chrome.js" defer></script>
+</head>
+<body>
+<header class="hdr pad sky"><a class="logo" href="../" aria-label="DigiClick AI home"><svg width="34" height="34" viewBox="18 18 84 84" aria-hidden="true"><path d="M86.8 39.1 A34 34 0 1 0 88.8 78.0" fill="none" stroke="#1F5BFF" stroke-width="11" stroke-linecap="round"/><path d="M95.0 30.1 L94.8 49.3 L76.1 44.9 Z" fill="#1F5BFF" stroke="#1F5BFF" stroke-width="2.5" stroke-linejoin="round"/><circle cx="60" cy="60" r="10" fill="#0B1F5C"/></svg><span>DigiClick<span class="ai"> AI</span></span></a>
+<nav class="navl" aria-label="Main"><a href="../work/">Work</a><a href="../#pricing">Prices</a><a href="../#process">How it works</a><a href="../#faq">FAQ</a><a href="../bots/">Bots</a><a href="../templates/">Free templates</a><a href="../guides/" aria-current="page">Guides</a></nav>
+<a class="pill" href="../#contact" data-plan="Automation Audit">Book an audit</a></header>
+<main>
+<section class="sky pad" style="padding-top:clamp(10px,3vw,40px);padding-bottom:clamp(70px,8vw,110px)">
+<p class="crumb"><a href="../">Home</a> / <a href="./">Guides</a></p>
+<h1 class="d1" style="font-size:clamp(42px,5.6vw,80px);max-width:14em">Missed call text back with n8n and Twilio (free)</h1>
+<p class="lede" style="max-width:38em">Every missed call gets an instant text from your business number, so the customer waits for you instead of calling the next company. Free template, about ten minutes to set up.</p>
+</section>
+<section class="pad gwrap" style="padding-top:20px;padding-bottom:clamp(80px,9vw,130px)"><article class="art"><h2 id="why-it-matters">Why it matters</h2><p>When you're on a roof, under a sink or driving between jobs, the phone rings out. Most people who hit voicemail don't leave a message. They call the next company on the list. A text from you within seconds keeps that job in your hands, and most people answer a text faster than they'd call back.</p><h2 id="how-it-works">How it works</h2><ol><li>A customer calls your business number (a Twilio number).</li><li>n8n tells Twilio to ring your cell for 20 seconds.</li><li>If you answer, it's a normal call and nothing else happens.</li><li>If you don't, the caller hears a short message and gets a text from your business number: <em>"Hi, this is [your business]. Sorry we missed your call! Reply here with what you need."</em></li><li>You get an alert with their number so you can call back.</li></ol><p>It won't text the same person twice in 24 hours, and it skips hidden numbers.</p><h2 id="what-you-need">What you need</h2><ul><li><strong>n8n</strong>, free and open source. Run it on a small cloud server so it works around the clock.</li><li><strong>A Twilio account and phone number.</strong> A local number costs $1.15 a month. Texts cost about a cent each plus carrier fees, and forwarded calls a cent or two per minute (check Twilio's pricing page, it can change).</li><li><strong>A2P 10DLC registration</strong> in Twilio for US texting. Carriers require it for business texts, and without it messages can be blocked. It's a short form in Twilio under Messaging, and approval can take a few days, so start it first.</li></ul><h2 id="step-1-import-the-template">Step 1: import the template</h2><p>Download the free template below. In n8n, open a new workflow, click the ⋯ menu, choose <strong>Import from File</strong> and pick the file. You'll see two short rows: <em>Incoming call</em> and <em>Call finished</em>, plus a yellow setup note.</p><h2 id="step-2-connect-twilio-and-edit-your-settings">Step 2: connect Twilio and edit your settings</h2><p>Open <strong>Text the caller</strong> and <strong>Alert you</strong> and connect your Twilio account with its Account SID and Auth Token (from the Twilio console home page). Then open the two Code nodes and edit the lines at the top:</p><pre><code>const BUSINESS = 'Your Business Name';
+const YOUR_CELL = '+15555550123';
+const RING_SECONDS = 20;</code></pre><p>Write the text message in your own voice. Keep it short and end with a question so people reply.</p><h2 id="step-3-point-your-twilio-number-at-n8n">Step 3: point your Twilio number at n8n</h2><p>Activate the workflow, open <strong>Incoming call</strong> and copy its <strong>Production URL</strong>. In Twilio, go to Phone Numbers, open your number, and under Voice set <em>A call comes in</em> to Webhook, paste the URL and choose HTTP POST. Save.</p><p>The workflow works out the second address (for when the call ends) by itself, so there's nothing else to paste.</p><h2 id="step-4-test-it">Step 4: test it</h2><p>Call your business number from another phone and let it ring out. Within a few seconds the calling phone gets your text and your cell gets the alert. Then call again and answer, to check that answered calls don't send a text. To use the number you already give customers, forward it to the Twilio number when you don't pick up (most carriers call this conditional call forwarding).</p><h2 id="what-changes">What changes</h2><p>Every missed call gets a reply in seconds, even at 9 PM or mid-job. You see who called without digging through voicemail, and customers feel looked after before you've called back.</p><div class="endbox"><h2 class="d3" style="margin:0 0 12px">Get this workflow</h2><p style="margin:0">Download the free n8n template and import it in two minutes, or have us set it up in your accounts, Twilio and texting registration included, for a fixed $350.</p><div class="ctas" style="margin-top:28px"><a class="cta" href="../templates/missed-call-text-back.json" download>Download free template</a><a class="cta o" href="../templates/#setup">Have us set it up ($350)</a></div></div><p class="small" style="margin-top:28px">Built and used in our own businesses. New build every week on <a href="https://www.youtube.com/@digiclickai" target="_blank" rel="noopener">YouTube</a>.</p></article><aside class="toc"><p class="small" style="margin:0 0 14px">On this page</p><ol><li><a href="#why-it-matters">Why it matters</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#what-you-need">What you need</a></li><li><a href="#step-1-import-the-template">Step 1: import the template</a></li><li><a href="#step-2-connect-twilio-and-edit-your-settings">Step 2: connect Twilio and edit your settings</a></li><li><a href="#step-3-point-your-twilio-number-at-n8n">Step 3: point your Twilio number at n8n</a></li><li><a href="#step-4-test-it">Step 4: test it</a></li><li><a href="#what-changes">What changes</a></li></ol><a class="cta" style="margin-top:28px;width:100%" href="../templates/">Free templates</a></aside></section>
+</main>
+<footer class="dcf"><div class="fgrid"><div><div class="fbrand"><svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#EAF1FF"/><path d="M86.8 39.1 A34 34 0 1 0 88.8 78.0" fill="none" stroke="#1F5BFF" stroke-width="11" stroke-linecap="round"/><path d="M95.0 30.1 L94.8 49.3 L76.1 44.9 Z" fill="#1F5BFF" stroke="#1F5BFF" stroke-width="2.5" stroke-linejoin="round"/><circle cx="60" cy="60" r="10" fill="#0B1F5C"/></svg>DigiClick AI</div><p>Automation, AI agents, websites and platforms for growing businesses. Custom-quoted, built in your accounts, yours to keep.</p>
+<div class="social"><a href="https://www.linkedin.com/company/digiclick-ai/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="#C9D6FF"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/></svg></a><a href="https://www.instagram.com/digiclickai/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9D6FF" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#C9D6FF"/></svg></a><a href="mailto:digiclickai@gmail.com" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9D6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></div></div>
+<div><h4>Services</h4><ul><li><a href="/services/workflow-automation.html">Workflow automation</a></li><li><a href="/services/ai-agents.html">AI agents and chatbots</a></li><li><a href="/services/websites-and-stores.html">Websites and stores</a></li><li><a href="/services/automation-audit.html">Automation audit</a></li><li><a href="/services/">All services</a></li></ul></div>
+<div><h4>Work</h4><ul><li><a href="/work/#midas">Midas Technical Solutions</a></li><li><a href="/work/#nexus">Nexus Tech Hub</a></li><li><a href="/work/#dare">Dare</a></li><li><a href="/work/#phoneoffer">PhoneOffer</a></li><li><a href="/work/#cities">3D cities and tours</a></li><li><a href="/work/">All work</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="/bots/">DigiClick Bots</a></li><li><a href="/#process">How we work</a></li><li><a href="/#pricing">Prices</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/templates/">Free templates</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="/#contact">Book an audit</a></li><li><a href="mailto:digiclickai@gmail.com">digiclickai@gmail.com</a></li><li><a href="https://www.linkedin.com/company/digiclick-ai/">LinkedIn</a></li><li><a href="https://www.instagram.com/digiclickai/">Instagram</a></li><li>Boulder, Colorado · Working worldwide</li></ul></div>
+</div><div class="fbottom"><span>© 2027 DigiClick AI L.L.C. All rights reserved.</span><span>Built and operated by DigiClick AI.</span></div></footer>
+<script>
+(function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});els.forEach(function(e){io.observe(e)})})();
+</script>
+<!--Start of Tawk.to Script-->
+<script>
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src='https://embed.tawk.to/6affb40001b60a3cc4c5d431/1k7rde8mf';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0);})();
+</script>
+<!--End of Tawk.to Script-->
+<script>
+/* GA4 lead tracking */
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a,button'); if(!a||typeof gtag!=='function') return;
+  var h=(a.getAttribute('href')||'');
+  if(h.indexOf('mailto:')===0) gtag('event','contact_email',{link_url:h});
+  else if(/linkedin|instagram/.test(h)) gtag('event','social_click',{link_url:h});
+  else if(a.dataset.plan) gtag('event','select_package',{package:a.dataset.plan});
+  else if(/discovery|book a call|get a quote|audit/i.test(a.textContent)) gtag('event','cta_click',{label:a.textContent.trim().slice(0,60)});
+});
+</script>
+</body>
+</html>
