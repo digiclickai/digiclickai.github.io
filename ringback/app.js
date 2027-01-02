@@ -11,6 +11,7 @@
   var murl = function (m) { return B + "sell/" + m.cat + "/" + m.id + ".html"; };
   var condName = function (v) { var c = RB.conds.filter(function (x) { return x[0] === v; })[0]; return c ? c[1] : ""; };
   var ARROW = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var PEN = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg>';
   var CHECK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   var STATES = ["Request received", "Quote sent", "Device checked", "Done"];
 
@@ -74,7 +75,7 @@
       if (!input.value.trim()) return close();
       list.innerHTML = found.length ? found.map(function (m, i) {
         return '<li role="option" id="' + input.id + "-o" + i + '" aria-selected="false"><a href="' + murl(m) + '" tabindex="-1"><b>' + esc(m.name) + "</b><span>" + esc(catOf(m.cat).name) + "</span></a></li>";
-      }).join("") : '<li class="empty">No match. <a href="' + B + "quote.html?cat=" + (catId || "other") + '">Request a quote anyway</a></li>';
+      }).join("") : '<li class="empty">No match. <a href="' + B + "quote.html?cat=" + (catId || "phones") + '">Request a quote anyway</a></li>';
       list.hidden = false; input.setAttribute("aria-expanded", "true"); idx = -1;
     };
     var mark = function () {
@@ -139,7 +140,7 @@
   function quoteForm(pre) {
     pre = pre || {};
     var cats = RB.cats.map(function (c) { return '<option value="' + c.id + '"' + (pre.cat === c.id ? " selected" : "") + ">" + c.name + "</option>"; }).join("") +
-      '<option value="other"' + (pre.cat === "other" ? " selected" : "") + ">Something else</option>";
+      '<option value="other"' + (pre.cat === "other" ? " selected" : "") + ">Another phone</option>";
     var conds = '<option value="">Choose the condition</option>' + RB.conds.map(function (c) { return '<option value="' + c[0] + '"' + (pre.cond === c[0] ? " selected" : "") + ">" + c[1] + "</option>"; }).join("");
     return '<form class="qform" novalidate>' +
       '<div class="pair"><label class="field"><b>Device</b><select name="cat" required><option value="">Choose a type</option>' + cats + '</select><span class="err" role="alert"></span></label>' +
@@ -217,16 +218,16 @@
     var overall = function () {
       var a = st.a;
       if (a.power === "no") return "dead";
-      if (a.power === "issue" || a.screen === "cracked") return "faulty";
-      if (a.body === "heavy") return "worn";
-      if (a.screen === "scratched" || a.body === "light") return "good";
-      return a.power ? "new" : "";
+      if (a.grade === "broken") return "faulty";
+      if (a.grade === "fair") return "worn";
+      if (a.grade === "good" || a.grade === "verygood") return "good";
+      return a.grade ? "new" : "";
     };
-    var shortQ = { size: M.cat === "consoles" ? "Version" : M.cat === "watches" ? "Case size" : "Storage", carrier: "Carrier", conn: "Connection", power: "Works", screen: "Screen", body: "Body", lock: "Reset", charger: "Charger", extras: "Included" };
-    var answeredList = function (cls) {
+    var shortQ = { size: M.cat === "consoles" ? "Version" : M.cat === "watches" ? "Case size" : "Storage", carrier: "Carrier", conn: "Connection", power: "Turns on", grade: "Condition", screen: "Screen", body: "Body", lock: "Reset", charger: "Charger", extras: "Included" };
+    var answeredList = function (cls, upto) {
       var rows = QS.map(function (x, i) {
-        if (!st.a[x.id]) return "";
-        return '<li><span class="aq">' + shortQ[x.id] + '</span><span class="av">' + esc(label(i)) + '</span><button class="edit" type="button" data-edit="' + i + '" aria-label="Edit ' + esc(shortQ[x.id]) + '">Edit</button></li>';
+        if (!st.a[x.id] || (upto != null && i >= upto)) return "";
+        return '<li><span class="aq">' + (i + 1) + ". " + esc(x.q) + '</span><span class="av">' + esc(label(i)) + '</span><button class="edit" type="button" data-edit="' + i + '" aria-label="Edit ' + esc(shortQ[x.id]) + '">' + PEN + 'Edit</button></li>';
       }).join("");
       return rows ? '<ol class="' + cls + '">' + rows + "</ol>" : "";
     };
@@ -240,8 +241,12 @@
       if (fp) {
         var oc = overall(), size = st.a.size ? "<span>" + esc(st.a.size) + "</span>" : "";
         fp.set("<b>" + esc(M.name) + "</b>" + size + (oc ? "<span>" + esc(condName(oc)) + "</span><em>Quote on request</em>" : "<span>Answer the questions</span>"),
-          st.a.power === "no" ? "dead" : st.a.screen === "cracked" ? "cracked" : "");
+          st.a.power === "no" ? "dead" : st.a.grade === "broken" ? "cracked" : "");
       }
+    };
+    var gradeHelp = function (x, v) {
+      var o = x.o.filter(function (o) { return o[0] === v; })[0];
+      return o ? "<b>" + esc(o[1]) + ".</b> " + esc(o[2]) : "Pick the one that fits best. Be honest: the shop checks it when you come in.";
     };
     var go = function (step, focus) { st.step = step; sset(SK, st); render(focus !== false); };
     var render = function (focus) {
@@ -261,11 +266,11 @@
       } else {
         var x = QS[st.step], cur = st.a[x.id];
         flow.innerHTML = '<div class="flowcard"><div class="progress"><span>Question ' + (st.step + 1) + " of " + N + '</span><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + N + '" aria-valuenow="' + st.step + '" aria-label="Progress"><i style="width:' + Math.round(st.step / N * 100) + '%"></i></div></div>' +
-          answeredList("answered-list") +
-          '<fieldset class="question"><legend><h2 class="qh" tabindex="-1">' + (st.step + 1) + ". " + esc(x.q) + "</h2></legend>" +
-          '<div class="opts' + (x.o.length > 3 ? " many" : "") + '">' + x.o.map(function (o) {
-            return '<label class="opt"><input type="radio" name="q" value="' + esc(o[0]) + '"' + (cur === o[0] ? " checked" : "") + '><span class="optin"><b>' + esc(o[1]) + "</b>" + (o[2] ? "<small>" + esc(o[2]) + "</small>" : "") + '<i class="tick">' + CHECK + "</i></span></label>";
-          }).join("") + "</div></fieldset>" +
+          answeredList("answered-list", st.step) +
+          '<fieldset class="question' + (x.grid ? " grade" : "") + '"><legend><h2 class="qh" tabindex="-1">' + (st.step + 1) + ". " + esc(x.q) + "</h2></legend>" +
+          '<div class="opts' + (x.grid ? " gridopts" : x.o.length > 3 ? " many" : "") + '">' + x.o.map(function (o) {
+            return '<label class="opt"><input type="radio" name="q" value="' + esc(o[0]) + '"' + (cur === o[0] ? " checked" : "") + '><span class="optin"><b>' + esc(o[1]) + "</b>" + (o[2] && !x.grid ? "<small>" + esc(o[2]) + "</small>" : "") + '<i class="tick">' + CHECK + "</i></span></label>";
+          }).join("") + "</div>" + (x.grid ? '<div class="gradehelp" aria-live="polite">' + gradeHelp(x, cur) + "</div>" : "") + "</fieldset>" +
           '<div class="navrow">' + (st.step ? '<button class="btn alt" type="button" data-back>Back</button>' : '<a class="btn alt" href="' + B + "sell/" + M.cat + '/">Back</a>') +
           '<button class="btn" type="button" data-next' + (cur ? "" : " disabled") + ">" + (st.step === N - 1 ? "Continue to quote" : "Continue") + " " + ARROW + "</button></div>" +
           '<p class="hint small">' + (cur ? "" : "Pick one answer to continue.") + "</p></div>";
@@ -277,8 +282,10 @@
       st.a[QS[st.step].id] = e.target.value; sset(SK, st);
       var nx = q("[data-next]", flow); nx.disabled = false; q(".hint", flow).textContent = "";
       paintSide();
-      var al = q(".answered-list", flow), html = answeredList("answered-list");
-      if (al) al.outerHTML = html; else q(".progress", flow).insertAdjacentHTML("afterend", html);
+      var gh = q(".gradehelp", flow); if (gh) gh.innerHTML = gradeHelp(QS[st.step], e.target.value);
+      /* Move on by itself after a short beat, so the visitor can see the pick land. */
+      var at = st.step; clearTimeout(flow._adv);
+      flow._adv = setTimeout(function () { if (st.step === at) go(at + 1); }, QS[at].grid ? 900 : 450);
     });
     document.addEventListener("click", function (e) {
       var t = e.target.closest("[data-next],[data-back],[data-edit]");

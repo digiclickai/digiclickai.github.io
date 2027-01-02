@@ -1,11 +1,8 @@
 // Ringback catalogue and question sets. One source for the page builder and the browser (data.js).
 // No prices anywhere: every path ends in "Request a quote".
+// Jan 2027: the shop buys iPhone and Samsung phones only.
 export const CATS = [
-  { id: "phones", name: "Phones", one: "phone", blurb: "iPhone, Galaxy, Pixel and more" },
-  { id: "tablets", name: "Tablets", one: "tablet", blurb: "iPad and Galaxy Tab" },
-  { id: "laptops", name: "Laptops", one: "laptop", blurb: "MacBook, Surface, XPS, ThinkPad" },
-  { id: "watches", name: "Watches", one: "watch", blurb: "Apple Watch and Galaxy Watch" },
-  { id: "consoles", name: "Consoles", one: "console", blurb: "PlayStation, Xbox, Switch" },
+  { id: "phones", name: "Phones", one: "phone", blurb: "iPhone and Samsung Galaxy" },
 ];
 
 const P4 = ["128 GB", "256 GB", "512 GB", "1 TB"], P3 = P4.slice(0, 3), Q3 = P4.slice(1);
@@ -54,8 +51,8 @@ const RAW = [
   ["Nintendo Switch 2", "consoles", "Nintendo", ["256 GB"], 2025], ["Nintendo Switch OLED", "consoles", "Nintendo", ["64 GB"], 2021],
 ];
 export const slug = (s) => s.toLowerCase().replace(/\+/g, " plus").split(/[^a-z0-9]+/).filter(Boolean).join("-");
-export const MODELS = RAW.map(([name, cat, brand, sizes, year]) => ({ id: slug(name), name, cat, brand, sizes, year }));
-export const POPULAR = ["iphone-17-pro-max", "iphone-16-pro", "iphone-15", "galaxy-s25-ultra", "pixel-9-pro", "ipad-air-11-inch-m3", "macbook-air-13-inch-m4", "playstation-5"];
+export const MODELS = RAW.filter(([, cat, brand]) => cat === "phones" && (brand === "Apple" || brand === "Samsung")).map(([name, cat, brand, sizes, year]) => ({ id: slug(name), name, cat, brand, sizes, year }));
+export const POPULAR = ["iphone-17-pro-max", "iphone-16-pro", "iphone-15", "iphone-14", "galaxy-s25-ultra", "galaxy-s24-ultra", "galaxy-z-fold7", "galaxy-s25"];
 
 // One question at a time. "sizes" is filled from the model. Each option: [value, title, help].
 const POWER = { id: "power", q: "Does it turn on and work normally?", o: [["yes", "Yes, it all works", "Turns on, charges, and the screen, buttons, speakers and cameras work."], ["issue", "It turns on, but something's wrong", "For example a weak battery, a dead camera or a button that sticks."], ["no", "It won't turn on", "No picture and no power, even on the charger."]] };
@@ -64,9 +61,17 @@ const BODY = (what) => ({ id: "body", q: "How does the " + what + " look?", o: [
 const LOCK = (acct) => ({ id: "lock", q: "Is it signed out of " + acct + " and reset?", o: [["ready", "Yes, it's reset", "Signed out and wiped. Ready to hand over."], ["notyet", "Not yet", "That's fine. The shop can walk you through it."], ["unsure", "I'm not sure", "The shop will check it with you."]] });
 export const QUESTIONS = {
   phones: [
+    { id: "power", q: "Does your phone turn on and can you unlock it?", o: [["yes", "Yes", "It powers up and you can get past the lock screen."], ["no", "No", "It won't turn on, or it's locked and you can't get in."]] },
+    { id: "grade", q: "How would you describe the phone's condition?", grid: true, o: [
+      ["sealed", "Sealed", "Brand new in the original box, never opened, plastic still on."],
+      ["flawless", "Flawless", "No scratches, dents or marks anywhere. Everything works."],
+      ["verygood", "Very good", "A few light marks you have to look for. Everything works."],
+      ["good", "Good", "Visible scratches or scuffs from normal use. Everything works."],
+      ["fair", "Fair", "Heavy wear, deep scratches or small dents. Everything still works."],
+      ["broken", "Broken", "Cracked glass or back, screen lines, dead spots, or parts that don't work."]] },
     { id: "size", q: "How much storage does it have?", sizes: true },
     { id: "carrier", q: "Which carrier is it locked to?", o: [["unlocked", "Unlocked", "Works with any carrier."], ["att", "AT&T", ""], ["verizon", "Verizon", ""], ["tmobile", "T-Mobile", ""], ["other", "Another carrier", ""], ["unsure", "I'm not sure", "The shop will check."]] },
-    POWER, SCREEN, BODY("back and sides"), LOCK("your Apple or Google account"),
+    LOCK("your Apple or Samsung account"),
   ],
   tablets: [
     { id: "size", q: "How much storage does it have?", sizes: true },

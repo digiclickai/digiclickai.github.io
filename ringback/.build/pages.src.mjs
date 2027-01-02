@@ -55,7 +55,7 @@ function header(active) {
  <div class="hdrin wrap">
   <a class="brand" href="§{B}" aria-label="Ringback home">§{LOGO}<span>Ringback</span></a>
   <nav class="mainnav" id="mainnav" aria-label="Main">
-   <div class="has-menu"><button class="navbtn" type="button" aria-expanded="false" aria-controls="sellmenu"§{active === "sell" ? ' aria-current="page"' : ""}>Sell a device§{ic("down")}</button>
+   <div class="has-menu"><button class="navbtn" type="button" aria-expanded="false" aria-controls="sellmenu"§{active === "sell" ? ' aria-current="page"' : ""}>Sell your phone§{ic("down")}</button>
     <div class="menu" id="sellmenu"><ul>§{CATS.map((c) => `<li><a href="§{curl(c.id)}">§{img(c.id, "", 96, true)}<span><b>§{c.name}</b><small>§{esc(c.blurb)}</small></span></a></li>`).join("")}</ul><a class="menu-all" href="§{B}sell/">See every device §{ic("arrow")}</a></div></div>
    §{nav(B + "how-it-works.html", "How it works", "how")}§{nav(B + "why-ringback.html", "Why Ringback", "why")}§{nav(B + "faq.html", "FAQ", "faq")}§{nav(B + "contact.html", "Contact", "contact", "navcontact")}
    <a class="navtrack" href="§{B}track.html">Track a request</a>
@@ -63,7 +63,7 @@ function header(active) {
   <div class="hdr-r"><a class="trk" href="§{B}track.html"§{active === "track" ? ' aria-current="page"' : ""}>Track a request</a><a class="btn sm" href="§{B}quote.html">Request a quote</a>
    <button class="menubtn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Open menu">§{ic("menu", "ic m-open")}§{ic("close", "ic m-close")}</button></div>
  </div>
- <nav class="catbar" aria-label="Device types"><div class="wrap">§{CATS.map((c) => `<a href="§{curl(c.id)}"§{active === c.id ? ' aria-current="page"' : ""}>§{c.name}</a>`).join("")}<a href="§{B}quote.html?cat=other">Something else</a></div></nav>
+ <nav class="catbar" aria-label="Brands"><div class="wrap"><a href="§{B}sell/phones/iphone.html">iPhone</a><a href="§{B}sell/phones/samsung.html">Samsung Galaxy</a></div></nav>
 </header>`;
 }
 
@@ -74,7 +74,7 @@ function footer() {
  <div class="wrap ftrgrid">
   <div class="ftrbrand">
    <a class="brand" href="§{B}">§{LOGO}<span>Ringback</span></a>
-   <p>A local shop that buys used phones, tablets, laptops, watches and consoles. Ask for a quote online, then sell in person.</p>
+   <p>A local shop that buys used iPhone and Samsung phones. Ask for a quote online, then sell in person.</p>
    <ul class="contact">
     <li>§{ic("call")}<span data-shop="phone">Phone number §{ph()}</span></li>
     <li>§{ic("pin")}<span data-shop="address">Shop address §{ph()}</span></li>
@@ -125,7 +125,7 @@ function page(path, { title, desc, active, body, scripts = [] }) {
 
 // Shared sections
 const STEPS = [
-  ["tap", "Pick your device", "Find the model in the list or search for it. Phones, tablets, laptops, watches and consoles."],
+  ["tap", "Pick your phone", "Choose iPhone or Samsung Galaxy, then your model, or search for it."],
   ["list", "Answer a few questions", "One question at a time: storage, whether it works, the screen and the body. About a minute."],
   ["chat", "Get a quote from the shop", "Send your request. Someone at the shop looks at it and replies by text or call with a quote."],
 ];
@@ -159,34 +159,27 @@ const GENERAL_FAQ = [
 ];
 
 // ---------- Home ----------
+const ART = {
+  Apple: '<svg viewBox="0 0 120 200" aria-hidden="true"><rect x="8" y="4" width="104" height="192" rx="22" class="ph-body"/><rect x="14" y="10" width="92" height="180" rx="17" class="ph-glass"/><rect x="20" y="18" width="46" height="46" rx="12" class="ph-bump"/><circle cx="33" cy="31" r="8" class="ph-lens"/><circle cx="53" cy="31" r="8" class="ph-lens"/><circle cx="33" cy="51" r="8" class="ph-lens"/><circle cx="53" cy="51" r="3" class="ph-dot"/></svg>',
+  Samsung: '<svg viewBox="0 0 120 200" aria-hidden="true"><rect x="10" y="4" width="100" height="192" rx="14" class="ph-body"/><rect x="16" y="10" width="88" height="180" rx="10" class="ph-glass"/><circle cx="32" cy="30" r="9" class="ph-lens"/><circle cx="32" cy="54" r="9" class="ph-lens"/><circle cx="32" cy="78" r="9" class="ph-lens"/><circle cx="50" cy="30" r="3" class="ph-dot"/></svg>',
+};
+const BRANDS = [["Apple", "iphone", "iPhone"], ["Samsung", "samsung", "Samsung Galaxy"]];
+const brandTiles = () => `<ul class="brandtiles">§{BRANDS.map(([b, slugb, label]) => `<li><a href="§{B}sell/phones/§{slugb}.html"><span class="bt-art">§{ART[b]}</span><b>§{label}</b><small>§{MODELS.filter((m) => m.brand === b).length} models</small></a></li>`).join("")}</ul>`;
+
+// ---------- Home: one job, pick the phone ----------
 page("index.html", {
-  title: "Ringback: sell your phone, tablet or laptop to a local shop (preview)",
-  desc: "Pick your device, answer a few questions and get a quote from a local shop. Preview built by DigiClick.",
+  title: "Sell your phone | Ringback (preview)",
+  desc: "Sell your iPhone or Samsung Galaxy to a local shop. Pick your phone, answer a few questions, get a quote.",
   active: "home",
-  scripts: ["phone.js"],
-  body: `<section class="hero"><div class="wrap heroin">
- <div class="herotext">
-  <p class="eyebrow">Phones, tablets, laptops, watches, consoles</p>
-  <h1>Sell your old tech to a local shop.</h1>
-  <p class="lead">Pick your device, answer a few quick questions, and the shop replies with a quote. Nothing to guess, nothing to ship.</p>
-  §{search("hs")}
-  <p class="popular"><span>Popular:</span> §{POPULAR.slice(0, 4).map((id) => `<a href="§{murl(model(id))}">§{esc(model(id).name)}</a>`).join("")}</p>
- </div>
- <div class="heroart"><div class="disc" aria-hidden="true"></div><div class="phone" id="heroPhone" data-screen="<b>Your phone</b><span>Pick a model</span><em>Quote on request</em>"></div>
-  <ul class="herochips" aria-hidden="true"><li>§{ic("check")}Broken is fine</li><li>§{ic("check")}No obligation</li><li>§{ic("check")}A real person replies</li></ul></div>
+  body: `<section class="sellhome"><div class="wrap center">
+ <p class="eyebrow">iPhone &amp; Samsung only</p>
+ <h1>Sell your phone</h1>
+ <p class="lead">Pick your phone, answer a few quick questions, and the shop replies with a quote.</p>
+ §{search("hs", "Search for your phone, e.g. iPhone 15 Pro")}
+ §{brandTiles()}
+ <p class="popular"><span>Popular:</span> §{POPULAR.slice(0, 4).map((id) => `<a href="§{murl(model(id))}">§{esc(model(id).name)}</a>`).join("")}</p>
 </div></section>
-<section class="sec"><div class="wrap"><div class="sechead row"><div><p class="eyebrow">Start here</p><h2>What are you selling?</h2></div><a class="more" href="§{B}sell/">See every device §{ic("arrow")}</a></div>
-<ul class="cats">§{CATS.map((c) => `<li><a href="§{curl(c.id)}">§{img(c.id)}<h3>§{c.name}</h3><p>§{esc(c.blurb)}</p><span class="go">Choose a model §{ic("arrow")}</span></a></li>`).join("")}</ul></div></section>
 §{steps()}
-<section class="sec soft"><div class="wrap split">
- <div><p class="eyebrow">Why Ringback</p><h2>Selling should feel easy</h2>
-  <ul class="why two">§{WHY.map(([i, h, p]) => `<li>§{ic(i, "ic big")}<h3>§{h}</h3><p>§{p}</p></li>`).join("")}</ul>
-  <p><a class="more" href="§{B}why-ringback.html">Why sell to Ringback §{ic("arrow")}</a></p></div>
- §{promise()}
-</div></section>
-<section class="sec"><div class="wrap"><div class="sechead row"><div><p class="eyebrow">Most asked about</p><h2>Popular models</h2></div><a class="more" href="§{B}sell/phones/">All phones §{ic("arrow")}</a></div>
-<ul class="models">§{POPULAR.map((id) => modelCard(model(id))).join("")}</ul></div></section>
-§{reviews()}
 <section class="sec soft"><div class="wrap narrow"><div class="sechead"><p class="eyebrow">Questions</p><h2>Good to know</h2></div>§{faq(GENERAL_FAQ.slice(0, 5), 0)}<p class="center"><a class="more" href="§{B}faq.html">All questions §{ic("arrow")}</a></p></div></section>`,
 });
 
@@ -196,27 +189,25 @@ function modelCard(m) {
 
 // ---------- Sell index ----------
 page("sell/index.html", {
-  title: "Sell a device | Ringback (preview)",
-  desc: "Choose what you'd like to sell: phone, tablet, laptop, watch or console.",
+  title: "Sell your phone | Ringback (preview)",
+  desc: "Choose iPhone or Samsung Galaxy to request a quote from Ringback.",
   active: "sell",
-  body: `<section class="pagehead"><div class="wrap center">§{crumbs([["Home", B], ["Sell a device"]])}<h1>What would you like to sell?</h1><p class="lead">Search for your model, or pick a type below.</p>§{search("ss")}
-<div class="results" id="sresults" hidden><h2 class="sr">Search results</h2><ul class="models"></ul><p class="none" hidden>No model matches that. <a href="§{B}quote.html?cat=other">Request a quote for it anyway</a>.</p></div></div></section>
-<section class="sec"><div class="wrap"><ul class="cats">§{CATS.map((c) => `<li><a href="§{curl(c.id)}">§{img(c.id)}<h3>§{c.name}</h3><p>§{MODELS.filter((m) => m.cat === c.id).length} models listed</p><span class="go">Choose a model §{ic("arrow")}</span></a></li>`).join("")}</ul>
-<p class="center note">Not listed? <a href="§{B}quote.html?cat=other">Request a quote for something else</a>.</p></div></section>
-<section class="sec soft"><div class="wrap"><div class="sechead"><h2>Popular right now</h2></div><ul class="models">§{POPULAR.map((id) => modelCard(model(id))).join("")}</ul></div></section>
+  body: `<section class="sellhome"><div class="wrap center">§{crumbs([["Home", B], ["Sell your phone"]])}<h1>Sell your phone</h1><p class="lead">Search for your model, or pick the brand.</p>§{search("ss")}
+<div class="results" id="sresults" hidden><h2 class="sr">Search results</h2><ul class="models"></ul><p class="none" hidden>No model matches that. <a href="§{B}quote.html?cat=phones">Request a quote for it anyway</a>.</p></div>
+§{brandTiles()}</div></section>
 §{steps()}`,
 });
 
 // ---------- Category pages ----------
 const FIND = {
-  phones: "<p><b>iPhone:</b> Settings &gt; General &gt; About shows the model name and capacity.<br><b>Android:</b> Settings &gt; About phone shows the model, and Settings &gt; Storage shows the size.</p>",
+  phones: "<p><b>iPhone:</b> Settings &gt; General &gt; About shows the model name and capacity.<br><b>Samsung:</b> Settings &gt; About phone shows the model, and Settings &gt; Battery and device care &gt; Storage shows the size.</p>",
   tablets: "<p><b>iPad:</b> Settings &gt; General &gt; About.<br><b>Galaxy Tab:</b> Settings &gt; About tablet.</p>",
   laptops: "<p><b>Mac:</b> Apple menu &gt; About This Mac shows the model, chip and storage.<br><b>Windows:</b> Settings &gt; System &gt; About.</p>",
   watches: "<p><b>Apple Watch:</b> on the iPhone, open the Watch app &gt; General &gt; About.<br><b>Galaxy Watch:</b> Settings &gt; About watch. The case size is also printed on the back.</p>",
   consoles: "<p>The model and storage are on the label on the back or bottom of the console, and in the console's System settings.</p>",
 };
 const RESET = {
-  phones: "Back up, turn off Find My (iPhone) or remove your Google account (Android), take out the SIM, then erase all content and settings.",
+  phones: "Back up, turn off Find My (iPhone) or remove your Samsung and Google accounts (Samsung), take out the SIM, then erase all content and settings.",
   tablets: "Back up, turn off Find My (iPad) or remove your Google account (Galaxy Tab), then erase all content and settings.",
   laptops: "Back up your files, sign out of your Apple ID or Microsoft account, then erase the drive and reinstall the system, or let the shop help.",
   watches: "Unpair it from your phone. That turns off the activation lock and erases the watch.",
@@ -242,6 +233,19 @@ for (const c of CATS) {
       ["Why doesn't the site show a price?", GENERAL_FAQ[0][1]],
       [`Can I sell a broken §{c.one}?`, GENERAL_FAQ[3][1]],
     ])}</div></section>`,
+  });
+}
+
+for (const [b, slugb, label] of BRANDS) {
+  const list = MODELS.filter((m) => m.brand === b);
+  page(`sell/phones/§{slugb}.html`, {
+    title: `Sell your §{label} | Ringback (preview)`,
+    desc: `Pick your §{label} model to request a quote from Ringback.`,
+    active: "phones",
+    body: `<section class="pagehead"><div class="wrap center">§{crumbs([["Home", B], ["Sell", B + "sell/"], [label]])}<h1>Which §{label} do you have?</h1><p class="lead">Pick your model to start.</p>§{search("bs", `Search §{label} models`, "phones")}</div></section>
+<section class="sec tight"><div class="wrap"><div class="brandgroup"><ul class="models">§{list.map(modelCard).join("")}</ul></div>
+<p class="none" hidden>No §{label} matches that. <a href="§{B}quote.html?cat=phones">Request a quote for it anyway</a>.</p>
+<div class="notlisted">§{ic("box", "ic big")}<div><h2>Don't see your model?</h2><p>Older §{label} models can still get a quote.</p></div><a class="btn alt" href="§{B}quote.html?cat=phones">Request a quote</a></div></div></section>`,
   });
 }
 
@@ -298,7 +302,7 @@ page("how-it-works.html", {
  §{promise()}
 </div></section>
 <section class="sec" id="prepare"><div class="wrap"><div class="sechead"><p class="eyebrow">Before you come in</p><h2>Prepare your device</h2><p class="lead">Five minutes now saves time at the counter. The shop can help if you get stuck.</p></div>
-<ol class="prep">§{[["reset", "Back it up", "Save your photos, messages and files to the cloud or a computer."], ["shield", "Sign out of your account", "Turn off Find My on Apple devices. On Android, remove your Google account. On consoles, sign out and deactivate."], ["tap", "Take out the SIM", "Remove the SIM card or delete the eSIM, and any memory card."], ["reset", "Reset it", "Erase all content and settings so it starts fresh for the next owner."], ["box", "Bring the extras", "The charger, cables and controllers if you still have them."]].map(([i, h, p], n) => `<li><span class="stepno">§{n + 1}</span><div><h3>§{h}</h3><p>§{p}</p></div></li>`).join("")}</ol></div></section>
+<ol class="prep">§{[["reset", "Back it up", "Save your photos, messages and files to the cloud or a computer."], ["shield", "Sign out of your account", "On iPhone, turn off Find My. On Samsung, remove your Samsung and Google accounts."], ["tap", "Take out the SIM", "Remove the SIM card or delete the eSIM, and any memory card."], ["reset", "Reset it", "Erase all content and settings so it starts fresh for the next owner."], ["box", "Bring the extras", "The charger, cables and controllers if you still have them."]].map(([i, h, p], n) => `<li><span class="stepno">§{n + 1}</span><div><h3>§{h}</h3><p>§{p}</p></div></li>`).join("")}</ol></div></section>
 <section class="sec soft"><div class="wrap narrow"><div class="sechead"><h2>Mail-in and payment</h2></div>§{faq([GENERAL_FAQ[6], GENERAL_FAQ[5], GENERAL_FAQ[4], GENERAL_FAQ[7]])}</div></section>`,
 });
 
@@ -320,7 +324,7 @@ page("why-ringback.html", {
 // ---------- FAQ ----------
 const FAQ_GROUPS = [
   ["Quotes", [GENERAL_FAQ[0], GENERAL_FAQ[1], GENERAL_FAQ[2], GENERAL_FAQ[4], ["Can the quote change at the shop?", "<p>Only if the device doesn't match your answers, for example a crack you didn't mention. The shop explains any change, and you can still say no.</p>"]]],
-  ["Devices", [GENERAL_FAQ[3], ["Which devices can I sell?", `<p>Phones, tablets, laptops, watches and consoles. If yours isn't in the list, <a href="§{B}quote.html?cat=other">request a quote for something else</a>.</p>`], ["My phone is locked to a carrier. Is that OK?", "<p>Yes. Tell the shop which carrier when you answer the questions.</p>"], ["What if my device is still signed in to my account?", "<p>It needs to be signed out before it can be sold. The shop can walk you through it at the counter.</p>"]]],
+  ["Devices", [GENERAL_FAQ[3], ["Which devices can I sell?", `<p>iPhone and Samsung Galaxy phones. If your model isn't in the list, <a href="§{B}quote.html?cat=phones">request a quote for it anyway</a>.</p>`], ["My phone is locked to a carrier. Is that OK?", "<p>Yes. Tell the shop which carrier when you answer the questions.</p>"], ["What if my device is still signed in to my account?", "<p>It needs to be signed out before it can be sold. The shop can walk you through it at the counter.</p>"]]],
   ["Selling and payment", [GENERAL_FAQ[7], GENERAL_FAQ[5], GENERAL_FAQ[6], GENERAL_FAQ[8]]],
   ["Your request", [["How do I check on my request?", `<p>Use <a href="§{B}track.html">Track a request</a> with the reference number you were given and your phone number.</p>`], GENERAL_FAQ[9]]],
 ];
@@ -340,7 +344,7 @@ page("about.html", {
   active: "about",
   body: `<section class="pagehead"><div class="wrap center">§{crumbs([["Home", B], ["About"]])}<h1>About Ringback</h1><p class="lead">A local counter for selling the tech you've stopped using.</p></div></section>
 <section class="sec"><div class="wrap split"><div class="prose"><h2>Who we are</h2>
-<p>Ringback buys used phones, tablets, laptops, watches and consoles from people nearby. You tell the shop what you have, the shop tells you what it would offer, and you decide.</p>
+<p>Ringback buys used iPhone and Samsung phones from people nearby. You tell the shop what you have, the shop tells you what it would offer, and you decide.</p>
 <p>The shop's own story goes here: who runs it, how long it has been open and what it's known for. §{ph("Shop to write")}</p>
 <h2>What happens to devices</h2><p>Devices that still have life in them get a second owner. The rest are taken apart for parts or recycled. §{ph("Shop to confirm")}</p></div>
 <div class="aboutcard"><div class="mapph" role="img" aria-label="Map placeholder">§{ic("pin", "ic big")}<span>Map of the shop §{ph()}</span></div>
